@@ -10,7 +10,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Exhaustion of the divisor incidence profile
 
-The limit argument in §3 of docs/461/gap-escape.md. The transfer,
+The limit argument in §3 of notes/gap-escape.md. The transfer,
 subsequence extraction, sparse estimate and shift estimate enter as explicit
 hypotheses on interval masses.
 -/

@@ -8,7 +8,7 @@ public section
 # Finite counting in the exceptional-position argument for Erdős Problem 461
 
 These lemmas formalize the deficient-index and optional-prime-choice steps in
-`docs/461/gap-escape-crowding.md`, §§2–3, including the bound that keeps the
+`notes/gap-escape-crowding.md`, §§2–3, including the bound that keeps the
 auxiliary progression long. The probabilistic profile bound and the harmonic
 sums used in that argument are separate inputs.
 -/

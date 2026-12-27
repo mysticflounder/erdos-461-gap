@@ -80,7 +80,7 @@ noncomputable def gapScale (T : ℕ) : ℝ :=
 noncomputable def logGap (n T : ℕ) (i : Fin T) : ℝ :=
   Real.log ((T : ℝ) / (label n T i : ℝ))
 
-/-- The sequence hypotheses in Theorem 1 of docs/461/gap-escape.md. -/
+/-- The sequence hypotheses in Theorem 1 of notes/gap-escape.md. -/
 def Normalized (n T : ℕ → ℕ) : Prop :=
   Tendsto T atTop atTop ∧
   Tendsto (fun j => (distinctCount (n j) (T j) : ℝ) / (T j : ℝ)) atTop (𝓝 0) ∧
@@ -89,7 +89,7 @@ def Normalized (n T : ℕ → ℕ) : Prop :=
       ε ≤ |Real.log (label (n j) (T j) i : ℝ) / Real.log (T j : ℝ) - 1|))
       atTop (𝓝 0)
 
-/-- The conclusion in Theorem 1 of docs/461/gap-escape.md. -/
+/-- The conclusion in Theorem 1 of notes/gap-escape.md. -/
 def GapEscapes (n T : ℕ → ℕ) : Prop :=
   ∀ K : ℝ, 0 < K →
     Tendsto (fun j => rowProbability (T j) (fun i =>
@@ -104,7 +104,7 @@ section GapEscape
 open Filter Set
 open scoped Topology
 
-/-- The sequence-level statement of Theorem 1 of docs/461/gap-escape.md. -/
+/-- The sequence-level statement of Theorem 1 of notes/gap-escape.md. -/
 def NormalizedGapStatement : Prop :=
   ∀ n T : ℕ → ℕ, Normalized n T → GapEscapes n T
 
@@ -194,7 +194,7 @@ noncomputable def totalProfile (k : ℕ) (S : Set ℝ) : ℝ :=
 noncomputable def classProfile (cl : ExceptionalClass) (k : ℕ) (S : Set ℝ) : ℝ :=
   (family k).mass (A k) S (fun j => (family k).exceptional j ∧ (family k).classOf j = cl)
 
-/-- Interval-mass estimates needed in §3 of docs/461/gap-escape.md. In the paper
+/-- Interval-mass estimates needed in §3 of notes/gap-escape.md. In the paper
 these are supplied by transfer, signed cancellation, sparse counting and shifts. -/
 structure ProfileEstimates (C c : ℝ) : Prop where
   totalOpen : ∀ a b : ℝ, a < b → b < c →

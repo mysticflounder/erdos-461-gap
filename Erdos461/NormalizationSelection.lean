@@ -10,7 +10,7 @@ import Mathlib.Tactic
 # Selection of normalized quotient intervals for Erdős Problem #461
 
 This module proves the weighted selection and diagonal argument in §7 of
-`docs/461/rough-divisors.md`. The arithmetic estimates that supply the finite
+`notes/rough-divisors.md`. The arithmetic estimates that supply the finite
 weighted families are explicit inputs to the sequence theorem.
 -/
 

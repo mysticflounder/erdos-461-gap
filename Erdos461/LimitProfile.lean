@@ -6,7 +6,7 @@ public import Mathlib
 # The contribution with vanishing moments
 
 This formalizes the constant-profile argument in the proof of Proposition 3 in
-`docs/461/gap-escape.md`. The inputs are test-function limits and moment cancellation.
+`notes/gap-escape.md`. The inputs are test-function limits and moment cancellation.
 -/
 
 open Filter Function MeasureTheory Polynomial Set

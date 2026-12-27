@@ -10,7 +10,7 @@ import Mathlib.Tactic
 /-!
 # Averaging the logarithmic deficit over quotient intervals
 
-This is the weighted-deficit estimate in §7 of `docs/461/rough-divisors.md`.
+This is the weighted-deficit estimate in §7 of `notes/rough-divisors.md`.
 Quotient rows are mapped to their original positions. The multiplicity of
 this map controls the exceptional contribution by finite Hölder inequalities.
 -/

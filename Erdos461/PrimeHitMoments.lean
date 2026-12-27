@@ -6,7 +6,7 @@ public import Erdos461.CRTTransfer
 /-!
 # A second-moment bound for missed primes
 
-The finite bound used in §4 of `docs/461/gap-escape.md`. A single inclusion
+The finite bound used in §4 of `notes/gap-escape.md`. A single inclusion
 test or a test at two distinct primes differs from its independent-model
 prediction by at most the reciprocal of the interval length.
 -/

@@ -9,7 +9,7 @@ import Mathlib.Tactic
 /-!
 # Capturing ordinary rows with a small logarithmic gap
 
-The finite assignment in §4 of docs/461/gap-escape.md. Removing the small
+The finite assignment in §4 of notes/gap-escape.md. Removing the small
 prime powers gives the candidate divisor. This file keeps the events lost
 from the count explicit.
 -/

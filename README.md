@@ -55,9 +55,9 @@ only and restates every definition they use. It is the one Lean file to read.
 
 `ProfileEstimates` collects the interval-mass estimates used in Section 3 of the paper. In the
 paper they are supplied by transfer, signed cancellation, sparse counting and shifts (Appendices
-D to I). Section 2 of the paper names the theorem `gapEscapes_of_transfer_and_capture`; the
-first headline theorem is derived from it and also discharges the prime-hit and small-part terms of
-the capture loss, so only the discarded mass remains as a capture hypothesis.
+D to I). The first headline theorem is derived from `gapEscapes_of_transfer_and_capture` and also
+discharges the prime-hit and small-part terms of the capture loss, so only the discarded mass
+remains as a capture hypothesis. Section 2 of the paper names the three headline theorems.
 
 What is checked and what remains, by part of the paper:
 
@@ -76,10 +76,13 @@ What is checked and what remains, by part of the paper:
 | Label capture (§3.4, Corollary 2) | [`Capture.lean`](Erdos461/Capture.lean) bounds the small-gap row count by incidences plus errors. [`CapturePrimeBounds.lean`](Erdos461/CapturePrimeBounds.lean) bounds the small-prime-power error. [`PrimeHitMoments.lean`](Erdos461/PrimeHitMoments.lean) and [`CapturePrimeRanges.lean`](Erdos461/CapturePrimeRanges.lean) control missing-prime errors. [`GapEscape.lean`](Erdos461/GapEscape.lean) deduces gap escape from profile estimates and a capture bound. [`Reduction.lean`](Erdos461/Reduction.lean) derives gap escape from the selected profile and discarded incidence mass. [`Multiplicity.lean`](Erdos461/Multiplicity.lean) gives multiplicity from gap escape. | Prove that the guards discard vanishing incidence mass in each fixed capture window. |
 
 The Lean files were written in a larger development repository, where the library was
-`ErdosFormal.P0461`; the bibliography entry `LeanDevelopment` of the paper refers to that module.
-This repository holds the same files with the module prefix renamed to `Erdos461`; declaration names
-are unchanged. Comments in the Lean files that cite `docs/461/*.md` refer to working notes of that
-repository, which are not included here; the paper contains the arguments.
+`ErdosFormal.P0461`. This repository holds the same files with the module prefix renamed to
+`Erdos461`; declaration names are unchanged. Comments in the Lean files cite the working notes in
+[`notes/`](notes/), which hold the arguments section by section before they were collected into the
+paper. The AI review reports on those notes are in [`notes/reviews/`](notes/reviews/). The notes also
+cover side results on the problem (upper-bound constructions and the threshold criterion) that the
+paper does not include; [`notes/prior-art-2026-12-26.md`](notes/prior-art-2026-12-26.md) is the
+literature search.
 
 ### Build and check
 
@@ -99,11 +102,12 @@ with two kernels (nanoda and Lean). The commands and the pinned tool versions ar
 ## How this was produced and checked
 
 - AI agents wrote the pen-and-paper arguments, the manuscript and the Lean development in December
-  2026, during a sweep of the Erdős problems. The agents used Anthropic (Claude) and OpenAI (Codex)
-  models; the records do not name the model behind each part.
+  2026, during a sweep of the Erdős problems, using OpenAI Codex. The Codex session logs record OpenAI `gpt-6.3-astra` for most turns, `gpt-6.2-sol` for
+  the rest, and Codex automatic review turns. No Claude session log mentions the #461 notes or
+  reviews before the packaging step below.
 - Separate AI review agents checked the pen-and-paper arguments. Lean checks the formal deductions;
   whether the definitions say what they should is for the reader to judge from `Challenge.lean`.
-- An AI agent (Anthropic Claude) assembled this repository on 2026-12-27 from the development
+- An AI agent (Claude Opus 5.5) assembled this repository on 2026-12-27 from the development
   repository and wrote the comparator gate.
 - No human has reviewed the manuscript or the Lean development.
 

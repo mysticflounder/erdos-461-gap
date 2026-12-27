@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # Normalized gap and multiplicity for Erdős Problem #461
 
-Definitions for Theorem 1 and proof of Corollary 2 in docs/461/gap-escape.md.
+Definitions for Theorem 1 and proof of Corollary 2 in notes/gap-escape.md.
 The corollary takes the conclusion about the logarithmic gap as a hypothesis.
 -/
 
@@ -37,7 +37,7 @@ noncomputable def gapScale (T : ℕ) : ℝ :=
 noncomputable def logGap (n T : ℕ) (i : Fin T) : ℝ :=
   Real.log ((T : ℝ) / (label n T i : ℝ))
 
-/-- The sequence hypotheses in Theorem 1 of docs/461/gap-escape.md. -/
+/-- The sequence hypotheses in Theorem 1 of notes/gap-escape.md. -/
 def Normalized (n T : ℕ → ℕ) : Prop :=
   Tendsto T atTop atTop ∧
   Tendsto (fun j => (distinctCount (n j) (T j) : ℝ) / (T j : ℝ)) atTop (𝓝 0) ∧
@@ -46,7 +46,7 @@ def Normalized (n T : ℕ → ℕ) : Prop :=
       ε ≤ |Real.log (label (n j) (T j) i : ℝ) / Real.log (T j : ℝ) - 1|))
       atTop (𝓝 0)
 
-/-- The conclusion in Theorem 1 of docs/461/gap-escape.md. -/
+/-- The conclusion in Theorem 1 of notes/gap-escape.md. -/
 def GapEscapes (n T : ℕ → ℕ) : Prop :=
   ∀ K : ℝ, 0 < K →
     Tendsto (fun j => rowProbability (T j) (fun i =>
@@ -194,7 +194,7 @@ theorem few_occurrences_probability_le (n T : ℕ) (hT : 0 < T) (K : ℝ) :
         rowProbability_small_labels_few_occurrences_le n T B M (by dsimp [B]; positivity)
           (by dsimp [M]; positivity)
 
-/-- Corollary 2 of docs/461/gap-escape.md. The multiplicity at a uniformly
+/-- Corollary 2 of notes/gap-escape.md. The multiplicity at a uniformly
 sampled position exceeds every fixed exponential in the gap scale with
 probability tending to one. -/
 theorem multiplicity_tends_to_one_of_gapEscapes {n T : ℕ → ℕ}

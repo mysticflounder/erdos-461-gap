@@ -6,7 +6,7 @@ public import Erdos461.Multiplicity
 /-!
 # Gap escape under interval profile estimates
 
-The conclusion of Theorem 1 in docs/461/gap-escape.md follows once the
+The conclusion of Theorem 1 in notes/gap-escape.md follows once the
 selected divisor families satisfy the interval estimates and capture the small
 gap event up to arbitrarily small errors. Both inputs are explicit here.
 -/
@@ -18,7 +18,7 @@ namespace Erdos461
 
 public section
 
-/-- The sequence-level statement of Theorem 1 of docs/461/gap-escape.md. -/
+/-- The sequence-level statement of Theorem 1 of notes/gap-escape.md. -/
 @[expose] def NormalizedGapStatement : Prop :=
   ∀ n T : ℕ → ℕ, Normalized n T → GapEscapes n T
 

@@ -28,15 +28,19 @@ sequences remains open.
 
 \subsection*{Lean verification}
 
-The accompanying Lean development checks the exceptional-row bound,
-construction of finite divisor families, finite divisibility comparisons,
-the shift involution, and the limiting-profile argument
-\cite{LeanDevelopment}. Its theorem
-\texttt{gapEscapes\_of\_transfer\_and\_capture} proves the normalized
-gap conclusion from explicit transfer and capture hypotheses. The
-formal profile argument uses smooth-test transfer, cancellation on the
-failed class, vanishing late mass, and a shift inequality. The final
-reduction also requires a bound on rows missed by the selected divisors.
-The multiplicity conclusion is formalized from the gap limit. The
-written proof supplies the remaining arithmetic estimates and the
-selection of the shorter normalized intervals.
+The accompanying Lean development \cite{LeanDevelopment} checks three
+deductions, each with its analytic inputs stated as explicit hypotheses.
+The theorem
+\texttt{gapEscapes\_of\_selected\_profile\_and\_discarded\_mass} derives
+the conclusion of Theorem~\ref{thm:main} from the interval-mass
+estimates for the selected divisor family (smooth-test transfer,
+cancellation on the failed class, vanishing late mass and a shift
+inequality) and from the bound on the discarded incidence mass in each
+fixed window. The theorem \texttt{multiplicity\_tends\_to\_one\_of\_gapEscapes}
+derives the multiplicity conclusion from the gap limit. The theorem
+\texttt{exists\_quotients\_with\_gap\_limits} derives the selection of the
+shorter normalized intervals of Corollary~\ref{cor:normalized} from the
+finite weighted quotient estimate and the normalized gap statement. The
+three statements are checked with the leanprover comparator against a
+file that imports only Mathlib. The written proof supplies the analytic
+estimates that the Lean statements take as hypotheses.

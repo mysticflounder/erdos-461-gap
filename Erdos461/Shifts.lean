@@ -6,7 +6,7 @@ public import Mathlib
 # Paired shifts and weighted ratio estimates
 
 The paired involution, product estimate, weighted convergence of ratios and reverse
-counting from `docs/461/gap-escape-shifts.md`, §§3–6.
+counting from `notes/gap-escape-shifts.md`, §§3–6.
 The arithmetic identification of the weights, averaging over matchings and resulting
 shift of the incidence profile are separate obligations.
 -/

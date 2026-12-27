@@ -13,7 +13,7 @@ public section
 # The selected divisor family for Erdős problem 461
 
 This encodes the divisor selection rules in §1 of
-`docs/461/gap-escape-transfer.md`. Membership in the set of good primes is
+`notes/gap-escape-transfer.md`. Membership in the set of good primes is
 supplied as a relation on the upper part and the distinguished prime. The
 construction here does not estimate or construct that set. The row class used
 for exceptional positions is also supplied separately.

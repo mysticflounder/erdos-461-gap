@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 /-!
 # Finite divisor incidences
 
-The pool in §3 of docs/461/gap-escape.md is an input. The counts retain both
+The pool in §3 of notes/gap-escape.md is an input. The counts retain both
 distinguished primes and distinguish the three classes on exceptional rows.
 -/
 
@@ -131,7 +131,7 @@ noncomputable def classProfile (cl : ExceptionalClass) (k : ℕ) (S : Set ℝ) :
 noncomputable def ordinaryProfile (k : ℕ) (S : Set ℝ) : ℝ :=
   (family k).mass (A k) S (fun j => ¬(family k).exceptional j)
 
-/-- Interval-mass estimates needed in §3 of docs/461/gap-escape.md. In the paper
+/-- Interval-mass estimates needed in §3 of notes/gap-escape.md. In the paper
 these are supplied by transfer, signed cancellation, sparse counting and shifts. -/
 structure ProfileEstimates (C c : ℝ) : Prop where
   totalOpen : ∀ a b : ℝ, a < b → b < c →

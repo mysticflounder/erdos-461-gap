@@ -1,5 +1,4 @@
 # formalization.yaml (v0.3): metadata for the Lean formalization in this repository.
-# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill in.
 
 version: "v0.3"
 
@@ -76,17 +75,17 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Anthropic Claude models", "OpenAI Codex models"]
+      models: ["OpenAI gpt-6.3-astra", "OpenAI gpt-6.2-sol", "Claude Opus 5.5 (packaging only)"]
       framework: "Claude Code and Codex"
       tool_setup: >
         AI agents wrote the pen-and-paper arguments, the manuscript and the Lean development
-        (December 2026), and the packaging in this repository (2026-12-27). The records do not
-        name the model behind each part.
+        (25-27 December 2026), and the packaging in this repository (2026-12-27, Claude Opus 5.5).
+        The Codex logs record gpt-6.3-astra for most turns and gpt-6.2-sol for the rest.
       cost:
-        wall_time: "{{NEEDS_ADAM_INPUT}}"
-        spend_usd: "{{NEEDS_ADAM_INPUT}}"
-        hardware: "{{NEEDS_ADAM_INPUT}}"
-        tokens: "{{NEEDS_ADAM_INPUT}}"
+        wall_time: "about 27 hours (2026-12-25 21:14 to 2026-12-27 00:15 PST), first to last logged turn of the coordinating Codex session"
+        spend_usd: "not recorded (subscription plans)"
+        hardware: "Apple M3 Ultra, 256 GB RAM; GitHub Actions ubuntu-latest for CI"
+        tokens: "coordinating Codex session 362.6M total (361.7M input, 358.0M of them cached; 0.97M output). All 131 Codex sessions that touched the #461 files: 2.42B total, 6.1M output (an upper bound: some of those sessions also did other work)"
 
 fidelity:
   divergences: >

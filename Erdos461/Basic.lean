@@ -9,7 +9,7 @@ public import Mathlib.Order.Interval.Finset.Nat
 # Smooth components and exceptional positions for Erdős problem 461
 
 The prime cutoff is strict. The finite counting results below support the exceptional positions
-argument in `docs/461/gap-escape.md`, including the passage from small labels to high multiplicity.
+argument in `notes/gap-escape.md`, including the passage from small labels to high multiplicity.
 -/
 
 @[expose] public section

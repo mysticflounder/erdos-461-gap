@@ -5,7 +5,7 @@ public import Mathlib
 /-!
 # Adaptive trials for the signed sum
 
-The conditional survival estimate from `docs/461/gap-escape-signs.md`, §5.
+The conditional survival estimate from `notes/gap-escape-signs.md`, §5.
 The shell trial construction and its readiness and success bounds are separate inputs.
 -/
 

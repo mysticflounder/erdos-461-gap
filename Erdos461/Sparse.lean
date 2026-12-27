@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Finite counts for sparse positions in Erdős problem 461
 
-The weighted counts are from `docs/461/gap-escape-sparse.md` §3. The endpoint
+The weighted counts are from `notes/gap-escape-sparse.md` §3. The endpoint
 and its reconstruction implement the pair count in §6 on the finite set of
 actual prime marks. The prime reciprocal estimates and limits used in those
 sections are separate obligations.

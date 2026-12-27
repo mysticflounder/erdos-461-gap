@@ -7,7 +7,7 @@ public import Erdos461.LimitProfile
 # From smooth incidence tests to interval profiles
 
 Apply the vanishing-moment argument to the finite incidence measures of §3
-of docs/461/gap-escape.md. The smooth-test estimate itself remains a premise.
+of notes/gap-escape.md. The smooth-test estimate itself remains a premise.
 -/
 
 open Filter MeasureTheory Set

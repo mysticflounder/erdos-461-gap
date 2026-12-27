@@ -6,7 +6,7 @@ public import Erdos461.Basic
 /-!
 # Divisibility moments for Erdős problem 461
 
-The finite arithmetic comparisons in `docs/461/gap-escape-profile.md` §4,
+The finite arithmetic comparisons in `notes/gap-escape-profile.md` §4,
 using a starting point and an invertible step in each prime modulus.
 Unnormalized counts have error at most one per joint inclusion test.
 -/
@@ -285,7 +285,7 @@ theorem abs_exactPatternMass_sub_independent_le (a b N : ℕ) (present absent : 
 
 /-- Comparing a shifted interval to the first `T` integers costs at most one
 hit per candidate, including candidates that need not be squarefree. This is
-the rounding step in `docs/461/gap-escape-sparse.md` §1. -/
+the rounding step in `notes/gap-escape-sparse.md` §1. -/
 theorem selected_divisor_counts (n T : ℕ) (candidates : Finset ℕ)
     (pos : ∀ d ∈ candidates, 0 < d)
     (smooth : ∀ d ∈ candidates, ∀ p ∈ d.primeFactors, p < T) :
