@@ -26,3 +26,5 @@ keywords:
   - "Lean 4"
   - "mathlib"
   - "formal verification"
+version: "1.0.0"
+date-released: "2026-12-27"
