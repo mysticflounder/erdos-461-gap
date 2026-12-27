@@ -1,8 +1,15 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxtext,newpxmath}
+\usepackage{microtype}
 \usepackage[margin=1in]{geometry}
-\usepackage{booktabs,tabularx,xcolor}
+\usepackage{booktabs,tabularx,xcolor,array}
+\usepackage[font=small,labelfont=bf,margin=1em]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,fit}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -10,8 +17,17 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
-\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Recurring notation.
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Exp}{\mathbb{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\dTV}{d_{\mathrm{TV}}}
 \allowdisplaybreaks[2]
+% Let a figure share a page with text rather than stand alone.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
 \emergencystretch=1.4em
 \setcounter{tocdepth}{1}
 \title{Logarithmic gaps for distinct smooth components in short intervals}
@@ -40,11 +56,11 @@ incidences in each fixed scaled window just below \(T\).
 \input{context}
 \input{gap-proof}
 \appendix
+\numberwithin{equation}{section}
 \input{auxiliary}
 \input{normalization}
 \input{inverse-sieve}
 \input{technical-proofs}
-\clearpage
 \input{proof-dependencies}
 \input{references}
 \end{document}

@@ -1,0 +1,40 @@
+% Figure 2: schematic of the scales of the gap g = log(T/X).
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  % axis
+  \draw[-{Stealth[length=2.5mm]}] (-0.4,0) -- (14.6,0) node[right] {\(g\)};
+  \draw[densely dotted] (-1.4,0) -- (-0.4,0);
+  % ticks
+  \foreach \x/\lab in {2.2/{0},6.2/{K(\log\log T)^2},10.4/{\varepsilon\log T},13.6/{\log T}}
+    \draw (\x,0.12) -- (\x,-0.12) node[below=2pt] {\(\lab\)};
+  % region where the typical gap lies under the hypotheses
+  \fill[black!15] (6.2,-0.07) rectangle (10.4,0.07);
+  \draw[decorate,decoration={brace,amplitude=5pt}] (6.25,0.3) -- (10.35,0.3)
+    node[midway,above=6pt,align=center,font=\footnotesize]
+    {all but \(o(T)\) positions,\\ for each fixed \(K\) and \(\varepsilon>0\)};
+  \draw[decorate,decoration={brace,amplitude=5pt}] (-1.3,0.3) -- (6.15,0.3)
+    node[midway,above=6pt,align=center,font=\footnotesize]
+    {\(o(T)\) positions\\ (Theorem~\ref{thm:main})};
+  \draw[decorate,decoration={brace,amplitude=5pt}] (10.45,0.3) -- (13.55,0.3)
+    node[midway,above=6pt,align=center,font=\footnotesize]
+    {\(o(T)\) positions\\ (normalization)};
+  % negative side
+  \draw[decorate,decoration={brace,amplitude=5pt,mirror}] (-1.3,-0.75) -- (2.15,-0.75)
+    node[midway,below=6pt,align=center,font=\footnotesize]
+    {\(g_i<0\): \(X_i>T\), \(i\in E\);\\ at most \(f(n,T)\) positions};
+  \node[font=\footnotesize,align=center] at (12.0,-1.25)
+    {\(g_i\le\log T\) always,\\ since \(X_i\ge1\)};
+  \node[font=\footnotesize\itshape,anchor=west] at (-1.4,-2.0) {schematic, not to scale};
+\end{tikzpicture}
+\caption{Schematic of the gap \(g_i=\log(T/X_i)\) at the scales in
+Theorem~\ref{thm:main}, not to scale. The gap is negative exactly on the
+exceptional set \(E\), which has at most \(f(n,T)\) elements, and never
+exceeds \(\log T\). Under the hypotheses of Theorem~\ref{thm:main}, the
+normalization \(\log X_I/\log T\to1\) in probability excludes gaps above
+\(\varepsilon\log T\), and the theorem excludes gaps at most
+\(K(\log\log T)^2\), each for all but \(o(T)\) positions. Whether any
+sequence with \(f(n,T)/T\to0\) exists is open; the figure describes what
+such a sequence would have to satisfy.}
+\label{fig:gap-scale}
+\end{figure}

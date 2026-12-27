@@ -1,0 +1,80 @@
+% Figure: dependency diagram of the proof. Edges follow the references in
+% the text (Section 3, the appendices and Appendix J).
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,fill=white},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+  % Appendix A: used almost everywhere
+  \node[box,minimum width=15.4cm,fill=black!8] (A) at (7.6,-0.55)
+    {App.~\ref{app:auxiliary} (Lemmas~\ref{lem:prime-sums}--\ref{lem:small-part}):
+     prime sums, divisor weights, large prime factors. Used in
+     Section~\ref{sec:gap-proof} and Appendices~\ref{app:transfer}--\ref{app:shifts}.};
+  % inputs
+  \node[box,text width=2.3cm] (C) at (1.25,2.05)
+    {App.~\ref{app:inverse-sieve}\\ Lemma~\ref{lem:inverse-sieve},
+     Prop.~\ref{prop:polynomial-progression-criterion}\\ inverse sieve};
+  \node[font=\scriptsize,align=center] (ext) at (1.25,0.65)
+    {\cite[Thm.~1]{Lopez2026}, \cite{CochranePinner}, \cite{Mertens1874}};
+  \node[box,text width=2.3cm] (D) at (5.3,2.05)
+    {App.~\ref{app:profile}\\ Prop.~\ref{prop:profile}\\ subset sums};
+  \node[box,text width=1.9cm,minimum height=5.0cm] (E) at (1.25,5.75)
+    {App.~\ref{app:transfer}\\ Theorem~\ref{thm:transfer}\\ transfer};
+  \node[box,text width=2.3cm] (F) at (5.3,4.0)
+    {App.~\ref{app:crowding}\\ Prop.~\ref{prop:crowding}\\ failed tests,\\ activity};
+  \node[box,text width=2.3cm] (H) at (7.9,5.95)
+    {App.~\ref{app:sparse}\\ Theorem~\ref{thm:sparse}\\ late onset};
+  \node[box,text width=2.3cm] (I) at (10.9,5.95)
+    {App.~\ref{app:shifts}\\ Prop.~\ref{prop:shifts}\\ shifts};
+  \node[box,text width=2.3cm] (G) at (14.1,4.0)
+    {App.~\ref{app:signs}\\ Theorem~\ref{thm:signs}\\ signed sums};
+  % groups
+  \node[draw,densely dashed,rounded corners=3pt,fit=(H)(I),inner sep=5pt] (HI) {};
+  \node[draw,dotted,rounded corners=4pt,fit=(F)(HI),inner xsep=7pt,inner ysep=7pt] (FHI) {};
+  % main line
+  \node[box,text width=9.6cm] (S) at (8.1,8.55)
+    {Section~\ref{sec:gap-proof}: Proposition~\ref{prop:exceptional-exhaustion}
+     (exhaustion) and capture of small gaps\\
+     {\scriptsize parameters from Lemma~\ref{lem:inverse-sieve} and
+     Proposition~\ref{prop:profile}}};
+  \node[box,thick] (T1) at (8.1,10.0) {Theorem~\ref{thm:main}};
+  \node[box] (C2) at (5.1,11.3) {Corollary~\ref{cor:multiplicity}};
+  \node[box] (C3) at (11.1,11.3) {Corollary~\ref{cor:normalized}};
+  \node[box,text width=2.3cm] (B) at (14.1,10.0)
+    {App.~\ref{app:normalization}\\ Theorem~\ref{thm:normalization}\\ quotient selection};
+  % edges
+  \draw[arr] (ext) -- (C);
+  \draw[arr] (C) -- (E);
+  \draw[arr] (D) -- (F);
+  \draw[arr] (E.east |- FHI.west) -- (FHI.west)
+    node[lab,midway,above=2pt,align=center] {independent\\ model};
+  \draw[arr] (E.north) |- (S.west)
+    node[lab,pos=0.75,above=2pt] {\eqref{eq:gap-full-profile}, enlargement};
+  \draw[arr] (F.east) -| ([xshift=0.5cm]HI.south west);
+  \draw[arr] (G.north) |- (HI.east);
+  \draw[arr] (F.north) -- (F.north |- S.south)
+    node[lab,pos=0.78] {\eqref{eq:gap-failed-cancellation}};
+  \draw[arr] (H.north) -- (H.north |- S.south)
+    node[lab,midway] {\eqref{eq:gap-sparse-negligible}};
+  \draw[arr] (I.north) -- (I.north |- S.south)
+    node[lab,midway] {\eqref{eq:gap-shift}};
+  \draw[arr] (S) -- (T1);
+  \draw[arr] (T1) -- (C2);
+  \draw[arr] (T1) -- (C3);
+  \draw[arr] (B) -- (C3);
+\end{tikzpicture}
+\caption{How the parts of the proof depend on each other. An arrow points
+from a result to a result whose proof uses it; labels name the estimate of
+Section~\ref{sec:gap-proof} that the arrow supplies. The dotted box
+groups the appendices that use the comparison of
+Theorem~\ref{thm:transfer} with an independent prime model, and the dashed
+box groups the two appendices that use Proposition~\ref{prop:crowding} and
+Theorem~\ref{thm:signs} (late and upper cases in
+Appendix~\ref{app:sparse}, early case in Appendix~\ref{app:shifts}).
+Appendix~\ref{app:inverse-sieve} uses the cited external results. The
+prime estimates of Appendix~\ref{app:auxiliary} are used throughout and
+are not drawn as separate arrows.
+Appendix~\ref{app:obligations} lists the same dependencies as a table.}
+\label{fig:proof-map}
+\end{figure}

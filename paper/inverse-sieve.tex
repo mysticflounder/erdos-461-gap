@@ -11,6 +11,15 @@
 % - Foundation2026, Section 5, supplies attribution for the row construction.
 \section{An inverse sieve for prime representatives}\label{app:inverse-sieve}
 
+This appendix proves Lemma~\ref{lem:inverse-sieve}. In
+Appendix~\ref{app:transfer} it removes the primes \(p\) whose
+representatives \((p,r_p)\) fall into too many listed residue pairs, which
+produces the restricted sets \(\mathcal P_d^*\). The proof covers such
+points by few polynomial progressions and then applies
+Proposition~\ref{prop:polynomial-progression-criterion}, which rests on
+L\'opez's agreement theorem \cite[Theorem~1]{Lopez2026} and a bound of
+Cochrane and Pinner for complete exponential sums \cite{CochranePinner}.
+
 \begin{lemma}\label{lem:inverse-sieve}
 Fix \(0<\delta<1/2\) and put
 \[
@@ -281,20 +290,20 @@ it follows from
  m_2\alpha'+2x'\le
  2(1-x-\gamma+\alpha)+3\alpha'-(1-\gamma/3)+2x'<1.
 \]
-Consequently \(\mathbb E H_0^{m_0}\),
-\(\mathbb E H_0^{m_2}H_{\mathcal B}^2\), and
-\(\mathbb E H_{\mathcal B}^2\) are bounded. Upon expansion each
+Consequently \(\Exp H_0^{m_0}\),
+\(\Exp H_0^{m_2}H_{\mathcal B}^2\), and
+\(\Exp H_{\mathcal B}^2\) are bounded. Upon expansion each
 product \(d\) of distinct primes in a term is at most \(T\)
 and has divisibility probability at most \(2/d\). Grouping
 repeated slots gives finitely many products of bounded
 reciprocal sums. Cauchy--Schwarz bounds
-\(\mathbb E H_0^{h+1}H_{\mathcal B}\) by the square root of
+\(\Exp H_0^{h+1}H_{\mathcal B}\) by the square root of
 the product of the first two moment bounds. On \(H_0\le K_0\)
 apply Cauchy--Schwarz to \(\mathbf 1_{\mathcal E_{\rm rad}}\)
 and \(H_{\mathcal B}\), and on \(H_0>K_0\) bound
 \(\binom{H_0}{h}\) by \(H_0^{h+1}/K_0\). We obtain
 \begin{equation}\label{eq:inverse-overlap}
- \mathbb E\!\left[\mathbf 1_{\mathcal E_{\rm rad}}
+ \Exp\!\left[\mathbf 1_{\mathcal E_{\rm rad}}
           \binom{H_0}{h}H_{\mathcal B}\right]
  \ll K_0^h\sqrt{|\mathcal E_{\rm rad}|/T}+K_0^{-1}.
 \end{equation}
@@ -479,7 +488,7 @@ prime sets factor and terms with a shared prime vanish.
 Thus the covariance is nonpositive. Uniformly in \(k\),
 the comparison model gives
 \[
- \mathbb E[(Z_s-\mu_s)^2]\ll M^{-1}+T^{-2\gamma}.
+ \Exp[(Z_s-\mu_s)^2]\ll M^{-1}+T^{-2\gamma}.
 \]
 
 In the actual model expand \((Z_s-\mu_s)^2\) into terms

@@ -9,21 +9,49 @@ Suppose that \(T\to\infty\) through integers, with
 where \(X_i=s_T(n+i)\) and \(I\) is uniform on \(\{1,\ldots,T\}\).
 Write \(L=\log T\), \(W=\log L\), \(A=W^2\), \(U=L/A\), and
 \(g_i=\log(T/X_i)\). The conclusion of Theorem~\ref{thm:main} is that
-\(\Pr(g_I\le KA)\to 0\) for every fixed \(K>0\).
+\(\Prob(g_I\le KA)\to 0\) for every fixed \(K>0\).
 
-Let \(E=\{i:X_i>T\}\) be the exceptional rows and call the rest ordinary.
+We refer to the positions \(i\) as rows. Let \(E=\{i:X_i>T\}\) be the
+exceptional rows and call the rest ordinary.
 If \(X_i=X_j\) with \(i\ne j\), then \(X_i\)
 divides both \(n+i\) and \(n+j\), so \(X_i\le |i-j|<T\). The labels
 on \(E\) are therefore distinct and
 \begin{equation}\label{eq:gap-exceptional-rows}
-  \Pr(I\in E)\le f(n,T)/T=o(1).
+  \Prob(I\in E)\le f(n,T)/T=o(1).
 \end{equation}
 For each positive integer \(b\) put \(x(b)=\log b/A\), and for a divisor
 \(h\) put \(t(h)=x(h)-U\). Every incidence \(h\mid X_i\) with
-\(t(h)>0\) lies on \(E\). The argument first determines how much
-incidence mass lies outside \(E\) for bounded negative \(t(h)\).
+\(t(h)>0\) lies on \(E\), since then \(X_i\ge h>T\). The argument first
+determines how much incidence mass lies outside \(E\) for bounded
+negative \(t(h)\).
 
-\subsection{The selected incidences}
+The proof has four steps.
+\begin{enumerate}
+  \item Section~\ref{sec:gap-selected} defines a family of selected
+  divisor incidences. Its measure in the coordinate \(t\) has a constant
+  limiting density on both sides of zero (Appendix~\ref{app:transfer}).
+  \item Section~\ref{sec:gap-partition} splits the incidences on \(E\)
+  into three classes and records the estimate that the appendices prove
+  for each.
+  \item Section~\ref{sec:gap-exhaustion} combines these estimates: the
+  incidences off \(E\) have vanishing mass in every fixed window below
+  zero (Proposition~\ref{prop:exceptional-exhaustion}).
+  \item Section~\ref{sec:gap-capture} shows that a typical row with gap
+  at most \(KA\) would supply such an incidence off \(E\), which proves
+  Theorem~\ref{thm:main}.
+\end{enumerate}
+Table~\ref{tab:notation} collects the notation,
+Figure~\ref{fig:shells} shows the ranges of the parameters on the
+logarithmic scale, and Figure~\ref{fig:proof-map} shows which appendix
+supplies each estimate.
+
+\input{notation}
+\input{figures/fig-proof-map}
+
+\subsection{The selected incidences}\label{sec:gap-selected}
+
+The family is defined in three steps: marks and shells, two distinguished
+prime factors, and the remaining red choices.
 
 A mark is a prime \(\ell<T\) with \(x(\ell)\ge 1\). At row \(i\), an
 actual mark is one dividing \(X_i\). The prime factors of a squarefree
@@ -45,7 +73,9 @@ primes are marks because \(A=o(L)\). By \eqref{eq:prime-reciprocal},
 each range has reciprocal sum \(\lambda+o(1)\). The integral of
 \(1/(u\log u)\) on either full range is \(\lambda\), and in
 \(\mathcal Q\) at most the two end blocks are lost, each of which
-has reciprocal sum \(O(1/L)\) by the same estimate.
+has reciprocal sum \(O(1/L)\) by the same estimate. In
+Section~\ref{sec:gap-capture} the rows with no prime factor in one of the
+two ranges are discarded.
 
 Use the parameters
 \[
@@ -78,7 +108,11 @@ shells used for \(Z\) since \(Ae^{r_2}=o(L)\).
 Put \(J=(-\infty,c)\). Each selected incidence contributes mass \(1/T\)
 at \(t(h)\), if this coordinate belongs to \(J\). Denote the total
 measure by \(\mathcal M_T\), and the contribution of a class \(D\) of
-incidences by \(\mathcal M_T[D]\). The transfer theorem of
+incidences by \(\mathcal M_T[D]\). Thus, for a Borel set \(B\subseteq\mathbb R\),
+\[
+  \mathcal M_T(B)=\frac1T\,\#\bigl\{(i,h,p,q)\ \text{selected}:
+     t(h)\in B\cap J\bigr\}.
+\] The transfer theorem of
 Appendix~\ref{app:transfer} gives a constant \(0<C<\infty\) with
 \begin{equation}\label{eq:gap-full-profile}
   \mathcal M_T\longrightarrow C\,dt
@@ -92,7 +126,16 @@ adds mass \(o(1)\). The enlarged family still requires \(h\) to be a
 squarefree product of marks and retains the distinguished prime
 conditions.
 
-\subsection{The partition on exceptional rows}
+\subsection{The partition on exceptional rows}\label{sec:gap-partition}
+
+\input{figures/fig-shells}
+
+We split the incidences on \(E\) according to the density of actual marks
+in an initial range of shells. The density is tested along a mesh of
+scales \(j\). At each mesh point where the row is weakly dense, certain
+red marks in a short window of shells above \(j\) are tested for
+activity.
+Figure~\ref{fig:shells} shows these ranges.
 
 Set \(\delta=10^{-8}\). Use the subset-sum estimate of
 Appendix~\ref{app:profile} at density excess \(\delta/2\) to choose
@@ -109,7 +152,7 @@ Start the mesh at an integer \(j_0=j_0(T)\to\infty\) with
 original sequence. Specifically, for every fixed \(a',b'>0\), its
 choice satisfies
 \[
-  e^{10j_0}\,\mathbb E[\mathbf 1_{\{I\in E\}}B_I(a',b')]
+  e^{10j_0}\,\Exp[\mathbf 1_{\{I\in E\}}B_I(a',b')]
   \longrightarrow 0,
 \]
 where \(B_i(a',b')\) counts the squarefree divisors of \(X_i\) at most
@@ -163,7 +206,7 @@ estimates for these exact classes.
   The shifts change red choices within a row, so the row stays in \(E\).
 \end{enumerate}
 
-\subsection{Incidence mass on exceptional rows}
+\subsection{Incidence mass on exceptional rows}\label{sec:gap-exhaustion}
 
 \begin{proposition}\label{prop:exceptional-exhaustion}
 Under \eqref{eq:gap-normalization}, for the selected incidence family
@@ -174,6 +217,12 @@ above and every fixed \(M>0\),
 \end{proposition}
 
 \begin{proof}
+We first show that, along a further subsequence of any subsequence,
+\(\mathcal M_T[F]\) has a constant limiting density \(\beta\) with
+\(0\le\beta\le C\). Then \(\mathcal M_T[H]\) has density \(C-\beta\) on
+\((0,c)\), and the shift inequality \eqref{eq:gap-shift} bounds the
+ordinary mass on intervals below zero.
+
 Start with an arbitrary subsequence. Take a nonnegative smooth function
 \(b\) compactly supported in \(J\) and positive on an open interval.
 For \(0\le u,v<m_0\) the moment matrix
@@ -236,7 +285,16 @@ there would be a subsequence with the mass bounded away from zero,
 contradicting the same extraction on that subsequence.
 \end{proof}
 
-\subsection{Capturing rows with a small gap}
+\subsection{Capturing rows with a small gap}\label{sec:gap-capture}
+
+We bound the probability of \(g_I\le KA\) by \(1/R+2/\lambda+o(1)\) for
+fixed \(R>0\) and \(\lambda\ge4\). Besides the exceptional rows, three
+kinds of rows are set aside: rows whose part on primes below \(e^A\) is
+large, rows with a repeated mark, and rows with no prime factor in one of
+the distinguished ranges. Every other row with gap at most \(KA\)
+supplies an incidence of the enlarged family off \(E\) in the window
+\([-(K+R),0]\). Proposition~\ref{prop:exceptional-exhaustion} and the
+enlargement estimate show that these rows have probability \(o(1)\).
 
 Fix \(K,R>0\). For \(i\notin E\), let \(s_i\) be the part of \(X_i\)
 supported on primes \(\ell<e^A\), including their full powers. Set
@@ -245,7 +303,7 @@ supported on primes \(\ell<e^A\), including their full powers. Set
 \(\ell^r\mid X_i\) implies both \(\ell^r\mid n+i\) and \(\ell^r\le T\).
 Expanding the logarithm of the small part into prime-power hits gives
 \begin{equation}\label{eq:gap-small-part-mean}
-  \mathbb E[\mathbf 1_{\{I\notin E\}}\log s_I]
+  \Exp[\mathbf 1_{\{I\notin E\}}\log s_I]
   \le \sum_{\substack{\ell< e^A\\\ell\ \mathrm{prime}}}
        \ \sum_{\substack{r\ge 1\\\ell^r\le T}}
           (\log\ell)\left(\frac1{\ell^r}+\frac1T\right)
@@ -274,9 +332,9 @@ The multiple counts give the single-hit probabilities
 \(1/p+O(1/T)\) and the pair-hit probabilities \(1/(pq)+O(1/T)\) for
 distinct \(p,q\in\mathcal D\). Thus
 \[
-  \mathbb E N_{\mathcal D}=\lambda+o(1),\qquad
-  \operatorname{Var}(N_{\mathcal D})
-  \le \mathbb E N_{\mathcal D}+O(|\mathcal D|^2/T)=\lambda+o(1).
+  \Exp N_{\mathcal D}=\lambda+o(1),\qquad
+  \Var(N_{\mathcal D})
+  \le \Exp N_{\mathcal D}+O(|\mathcal D|^2/T)=\lambda+o(1).
 \]
 Indeed, each indicator has variance at most its mean, and its
 covariance with a distinct indicator is \(O(1/T)\) by subtracting
@@ -302,7 +360,7 @@ Proposition~\ref{prop:exceptional-exhaustion} and the enlargement
 estimate of Appendix~\ref{app:transfer}. Adding the excluded row
 probabilities, including \eqref{eq:gap-exceptional-rows}, gives
 \[
-  \limsup_{T\to\infty}\Pr(g_I\le KA)\le \frac1R+\frac2\lambda.
+  \limsup_{T\to\infty}\Prob(g_I\le KA)\le \frac1R+\frac2\lambda.
 \]
 The parameters \(R>0\) and \(\lambda\ge4\) can be any fixed constants.
 Taking them arbitrarily large proves Theorem~\ref{thm:main}.

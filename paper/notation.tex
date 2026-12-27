@@ -1,0 +1,74 @@
+% Table of the notation of Section 3, referenced from Sections 1 and 3.
+\begin{table}[tbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm}X l@{}}
+\toprule
+Symbol & Meaning & Where \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Interval and gap}}\\
+\(n,T\) & the interval \(n+1,\ldots,n+T\); \(T\to\infty\) through integers,
+  \(n=n(T)\ge0\) & \S\ref{sec:introduction}\\
+\(s_t(m)\) & \(\prod_{p<t}p^{v_p(m)}\), the \(t\)-smooth component, with
+  the strict cutoff \(p<t\) & \S\ref{sec:introduction}\\
+\(f(n,T)\) & number of distinct values of \(s_T(n+i)\), \(1\le i\le T\)
+  & \S\ref{sec:introduction}\\
+\(X_i\), \(I\) & \(s_T(n+i)\); a uniform random position in
+  \(\{1,\ldots,T\}\) & \S\ref{sec:introduction}\\
+\(L,W,A\) & \(\log T\), \(\log\log T\), \((\log\log T)^2\)
+  & \S\ref{sec:introduction}\\
+\(g_i\) & \(\log(T/X_i)\), the gap at position \(i\)
+  & \S\ref{sec:introduction}\\
+\(E\) & \(\{i:X_i>T\}\), the exceptional rows; \(|E|\le f(n,T)\)
+  & \S\ref{sec:gap-proof}\\
+\(U\), \(x(b)\), \(t(h)\) & \(L/A\); \(\log b/A\); \(x(h)-U\), the
+  coordinate of an incidence \(h\mid X_i\) & \S\ref{sec:gap-proof}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Selected incidences}}\\
+mark & prime \(\ell<T\) with \(x(\ell)\ge1\); actual at row \(i\) if
+  \(\ell\mid X_i\); the prime factors of \(h\) are red & \S\ref{sec:gap-selected}\\
+shell \(r\), bin & \(e^r\le x<e^{r+1}\); bins of width
+  \(2^{-\lceil100r\rceil}\) from the left; a red mark is active if its bin
+  has at least \(e^{100r}\) actual marks & \S\S\ref{sec:gap-selected}--\ref{sec:gap-partition}\\
+\(\mathcal P,\mathcal Q\) & primes in \((T^{\delta_*},T^{1/3}]\); primes in
+  the dyadic blocks \((Q,2Q]\subseteq(T^{a_0},T^a]\) & \S\ref{sec:gap-selected}\\
+\(h=pqdzZ\) & selected divisor: \(p\in\mathcal P_d^*\), \(q\in\mathcal Q\),
+  \(d\) in shells \(r\ge r_2\), \(z\) in shells \(r<r_1\), \(Z\) one prime
+  from each reserved batch in shells \(r_1\le r<r_2\)
+  (Figure~\ref{fig:shells}) & \S\ref{sec:gap-selected}\\
+\(\mathcal M_T\), \(\mathcal M_T[D]\) & mass \(1/T\) per selected incidence
+  at \(t(h)\in J=(-\infty,c)\); the part from a class \(D\) & \S\ref{sec:gap-selected}\\
+\(C\) & the limiting density in \eqref{eq:gap-full-profile} & \S\ref{sec:gap-selected}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Classes of exceptional incidences}}\\
+mesh, \(j_0\) & integers from \(j_0\to\infty\), \(j_0\le\sqrt W\), with
+  successor \(\lceil(1+\eta/100)j\rceil\), ending before \((1-\tau)W\)
+  & \S\ref{sec:gap-partition}\\
+dense, onset & a row is weakly (strongly) dense at \(j\) if it has at least
+  \((1+\delta/2)j\) (\((1+\delta)j\)) actual marks with \(1\le x<e^j\);
+  the onset is the first strongly dense mesh point & \S\ref{sec:gap-partition}\\
+\(F,H,S\) & incidences on \(E\): with a failed test; outside \(F\) with
+  onset \(j_0\); outside \(F\) with a later onset or none & \S\ref{sec:gap-partition}\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Fixed parameters}}\\
+\(\lambda,\delta_*,a,a_0\) & \(\lambda\ge4\), \(\delta_*=\tfrac13e^{-\lambda}\),
+  \(0<a<\min(\delta_*/3,\epsilon_*/3)\), \(a_0=ae^{-\lambda}\) & \S\ref{sec:gap-selected}\\
+\(\tau,\kappa,c\) & \(10^{-6}\), \(\tau/10\), \(\tau^2/10^5\) & \S\ref{sec:gap-selected}\\
+\(r_1,r_2\) & \(\lceil(1-\tau/2)W\rceil\), \(\lceil(1-\tau/4)W\rceil\)
+  & \S\ref{sec:gap-selected}\\
+\(\delta,\epsilon,c_0,m_0\) & \(10^{-8}\); the constants of
+  Proposition~\ref{prop:profile} at density excess \(\delta/2\), reduced so that \(\epsilon\le1/4\), \(c_0\le1\) & \S\ref{sec:gap-partition}\\
+\(\eta,m\) & \(0<\eta<10^{-8}\min(\delta,\kappa,\epsilon,c_0)\);
+  \(m\in\mathbb Z_{>0}\) with \((c_0/3)2^m>400\) & \S\ref{sec:gap-partition}\\
+\bottomrule
+\end{tabularx}
+\caption{Notation of Section~\ref{sec:gap-proof}. Appendices~\ref{app:transfer},
+\ref{app:crowding}, \ref{app:sparse} and~\ref{app:shifts} use the same
+notation for marks, shells and incidences. Several
+letters have local meanings elsewhere, for example \(L(m)=s_T(m)\) and an
+interval \(I\) in Appendix~\ref{app:normalization}, a set of primes \(A\)
+in the proof of Lemma~\ref{lem:inverse-sieve}, and \(B,D,H,J,M,R,U\) in
+several appendices; each appendix states its own notation.}
+\label{tab:notation}
+\end{table}

@@ -1,5 +1,20 @@
 \section{Prime estimates and divisor weights}\label{app:auxiliary}
 
+This appendix collects the prime estimates (Lemma~\ref{lem:prime-sums}),
+a bound for reciprocal sums of squarefree integers with large prime
+factors in a logarithmic window (Lemma~\ref{lem:rough-window}), the
+comparison of the large prime factors of \(X_I\) with those of a uniform
+integer (Lemma~\ref{lem:large-parts}), the choice of the first mesh point
+\(j_0\) (Lemma~\ref{lem:sparse-prefix}), and bounds for small prime powers
+(Lemma~\ref{lem:small-part}). Section~\ref{sec:gap-proof} and
+Appendices~\ref{app:transfer}--\ref{app:shifts} use
+Lemma~\ref{lem:prime-sums}, and Appendix~\ref{app:crowding} uses
+Lemma~\ref{lem:rough-window};
+Lemma~\ref{lem:large-parts} gives Lemma~\ref{lem:sparse-prefix}, which
+fixes \(j_0\) in Section~\ref{sec:gap-partition}.
+Section~\ref{sec:gap-capture} repeats the estimates of
+Lemma~\ref{lem:small-part} in the form used there.
+
 % The prime estimates are those audited for gap-dispersion.md, Lemma 2,
 % and gap-escape-profile.md, (8). The rough window bound is the audited
 % estimate of gap-escape-sparse.md, (3).
@@ -97,15 +112,15 @@ have $x$ between $y$ and $v$, so
 % but needs only unit-interval terminal mass bounds.
 \begin{lemma}[Exact large prime factors]\label{lem:large-parts}
 Take $I,V$ uniform on $\{1,\ldots,T\}$. Let $X_i=s_T(n+i)$,
-$g_i=\log(T/X_i)$ and $\rho=\mathbb P(X_I>T)$.
+$g_i=\log(T/X_i)$ and $\rho=\Prob(X_I>T)$.
 For $1\le B<\log T$ define
 $D_B(m)=\prod_{p>e^B}p^{v_p(m)}$.
 For each $b\ge0$,
 \begin{equation}\label{eq:large-parts-tv}
- d_{\mathrm{TV}}\big(\mathcal L(D_B(X_I)),\mathcal L(D_B(V))\big)
- \ll \rho+\mathbb P(g_I>b)+\frac{b+1}{B}.
+ \dTV\big(\mathcal L(D_B(X_I)),\mathcal L(D_B(V))\big)
+ \ll \rho+\Prob(g_I>b)+\frac{b+1}{B}.
 \end{equation}
-Here $d_{\mathrm{TV}}$ is the supremum of the absolute difference in probabilities
+Here $\dTV$ is the supremum of the absolute difference in probabilities
 over all events. In particular, if $\rho\to0$ and
 $\log X_I/\log T\to1$ in probability, the distance tends to zero for
 $B=\alpha\log T$ with any fixed $0<\alpha<1$.
@@ -177,7 +192,7 @@ reach that vertex is at most
 $w(\pi)(T/d+1)/T\le2\mu(\pi)$ since $d\mid X_i$ implies $d\mid n+i$
 and $d\le T$. Thus the mass of failures in these rows is $O(b/B)$
 by \eqref{eq:large-parts-tree}. The other rows have total probability
-$\rho+\mathbb P(g_I>b)$. For the reference array $X_i=i$, the same
+$\rho+\Prob(g_I>b)$. For the reference array $X_i=i$, the same
 walk fails with probability $O(B^{-1})$. In fact the sum of its
 gaps over multiples of $d$ is at most $T/d$, since
 \[
@@ -197,13 +212,13 @@ $w(\pi)/T=\mu(\pi)e^{-R_\pi}$, since the number of multiples in the
 interval differs from $T/d$ by at most one. By
 \eqref{eq:large-parts-tree} and \eqref{eq:large-parts-rounding}, the
 total extended mass is $1+O(B^{-1})$. The added mass is therefore
-$O(\rho+\mathbb P(g_I>b)+(b+1)/B)$. This extension permits counting
+$O(\rho+\Prob(g_I>b)+(b+1)/B)$. This extension permits counting
 all $d\mid n+i$ without imposing the strict prime cutoff on $d$.
 Push the extended measure to $D_B(d)$. By the estimate on each path,
 its difference on every event from the image of the path weights
 $\mu$ is $O(B^{-1})$. By the bound on failures and on added mass, its
 difference on every event from the law of $D_B(X_I)$ is
-$O(\rho+\mathbb P(g_I>b)+(b+1)/B)$.
+$O(\rho+\Prob(g_I>b)+(b+1)/B)$.
 
 For the reference array the extended pairs have $d\mid i$ and the
 same masses. Their pushforward differs from the image of $\mu$ by
@@ -223,14 +238,14 @@ divisors $d\mid X_i$ with $d\le T^{1-b}$ and with all prime factors
 greater than $T^a$. There is an integer $j_0\to\infty$ with
 $j_0\le\sqrt{\log\log T}$ such that for each fixed $a,b>0$,
 \begin{equation}\label{eq:sparse-prefix}
- e^{10j_0}\mathbb E\big[\mathbf1_{\{I\in E\}} B_I(a,b)\big]\longrightarrow0 .
+ e^{10j_0}\Exp\big[\mathbf1_{\{I\in E\}} B_I(a,b)\big]\longrightarrow0 .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 A label exceeding $T$ occurs at most once, since two occurrences
 would make it divide a nonzero difference of positions of size less
-than $T$. Hence $\mathbb P(I\in E)\le f(n,T)/T=o(1)$.
+than $T$. Hence $\Prob(I\in E)\le f(n,T)/T=o(1)$.
 Fix $0<a,b<1$ for now and consider the same divisor count on the
 reference integer $V$. All candidate divisors are less than $T$, so
 each is present in $X_I$ exactly when it divides $n+I$. Its probability
@@ -246,10 +261,10 @@ of this bounded function under the two laws differ by $o(1)$ by
 Lemma~\ref{lem:large-parts}, since the expectation can be expressed as
 the integral of the probabilities of its upper level sets. The
 contribution from $I\in E$ to the truncated expectation is at most
-$2^{\lceil1/a\rceil}\mathbb P(I\in E)=o(1)$. Subtracting the matching
+$2^{\lceil1/a\rceil}\Prob(I\in E)=o(1)$. Subtracting the matching
 contributions from $I\notin E$ and from $V$ in the original
 expectation comparison proves
-$\mathbb E[\mathbf1_{\{I\in E\}}B_I(a,b)]=o(1)$.
+$\Exp[\mathbf1_{\{I\in E\}}B_I(a,b)]=o(1)$.
 
 For each integer $k\ge1$ choose a threshold beyond which this
 expectation is at most $e^{-11k}$ for each pair
@@ -269,8 +284,8 @@ Put $L=\log T$, $W=\log L$ and $A=W^2$. For $X_i\le T$ let $s_i$
 be its part supported on primes $p<e^A$, retaining their full powers,
 and put $s_i=1$ for $X_i>T$. Then
 \begin{equation}\label{eq:small-part}
- \mathbb E\log s_I\le A+O(1),\qquad
- \mathbb P\big(X_I\le T,\ p^2\mid X_I\text{ for some }p\ge e^A\big)=o(1).
+ \Exp\log s_I\le A+O(1),\qquad
+ \Prob\big(X_I\le T,\ p^2\mid X_I\text{ for some }p\ge e^A\big)=o(1).
 \end{equation}
 For a set $\mathcal R$ of primes at most $T^{1/3}$ with
 $\sum_{p\in\mathcal R}1/p=\lambda+o(1)$ and fixed $\lambda>0$, the
@@ -282,7 +297,7 @@ $\lambda^{-1}+o(1)$.
 If $X_i\le T$ and $p^k\mid X_i$, then $p^k\le T$ and $p^k\mid n+i$.
 Counting multiples of $p^k$ gives
 \[
- \mathbb E\log s_I
+ \Exp\log s_I
  \le\sum_{p<e^A}\sum_{\substack{k\ge1\\p^k\le T}}
           \log p\left(\frac1{p^k}+\frac1T\right)
  \le A+O(1).

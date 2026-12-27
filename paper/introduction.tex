@@ -21,20 +21,24 @@ For \(1\leq i\leq T\), write
  g_i=\log(T/X_i).
 \]
 The position \(I\) is uniform on \(\{1,\ldots,T\}\).
-All logarithms are natural.
+All logarithms are natural. We call \(g_i\) the gap at position \(i\);
+it is negative exactly when \(X_i>T\). Figure~\ref{fig:example} shows
+these quantities on a small interval.
+
+\input{figures/fig-example}
 
 \begin{theorem}[Normalized gap]\label{thm:main}
 Suppose \(f(n,T)/T\to 0\) and \(\log X_I/\log T\to 1\) in
 probability. For every fixed \(K>0\),
 \begin{equation}\label{eq:main-gap}
- \mathbb P(g_I\leq K A)\longrightarrow 0 .
+ \Prob(g_I\leq K A)\longrightarrow 0 .
 \end{equation}
 \end{theorem}
 
 \begin{corollary}[Multiplicity]\label{cor:multiplicity}
 Under the hypotheses of Theorem~\ref{thm:main}, for every fixed \(K>0\),
 \[
- \mathbb P\bigl(\#\{i:X_i=X_I\}>\exp(KA)\bigr)\longrightarrow 1 .
+ \Prob\bigl(\#\{i:X_i=X_I\}>\exp(KA)\bigr)\longrightarrow 1 .
 \]
 \end{corollary}
 
@@ -58,15 +62,79 @@ This gives the first limit. Apply Theorem~\ref{thm:main} to the selected
 intervals for the second.
 \end{proof}
 
-A value \(X_i>T\) occurs at most once, since a common value at two positions
-divides their difference. Thus the exceptional set \(E=\{i:X_i>T\}\)
-has size \(o(T)\). We count a selected family of divisor incidences
-\(h\mid X_i\) in the coordinate \(\log(h/T)/A\). The full incidence
-measure has a constant limiting density through zero, and all incidences
-above zero lie on \(E\). The argument transports the density on \(E\)
-to the negative side. Positions with gap at most \(KA\) would contribute
-a positive mass below zero outside \(E\), giving a contradiction.
+\subsection*{What the results say}
 
-The unrestricted bound remains open. The two limits in
+A statement ``\(Z\to0\) in probability'' for a quantity \(Z\) at the
+uniform position \(I\) says that, for each fixed \(\varepsilon>0\), all
+but \(o(T)\) of the positions \(i\) satisfy \(|Z_i|\le\varepsilon\). The
+hypothesis \(\log X_I/\log T\to1\) thus says that a typical smooth
+component is \(T^{1+o(1)}\). Since \(g_i/\log T=1-\log X_i/\log T\), the
+hypothesis can also be written as \(g_I/\log T\to0\) in probability.
+Theorem~\ref{thm:main} adds that the gap is also large on
+the scale \((\log\log T)^2\): for each fixed \(K\), all but \(o(T)\)
+positions have
+\[
+  X_i<T\exp\bigl(-K(\log\log T)^2\bigr).
+\]
+So under the two hypotheses the typical gap lies above every
+\(K(\log\log T)^2\) and below every \(\varepsilon\log T\), as in
+Figure~\ref{fig:gap-scale}. Corollary~\ref{cor:multiplicity} deduces
+from this a statement about multiplicity: a typical value \(X_I\) is shared by more than
+\(\exp(K(\log\log T)^2)\) positions. Corollary~\ref{cor:normalized}
+shows that a failure of the linear bound produces sequences of intervals
+to which Theorem~\ref{thm:main} applies.
+
+\input{figures/fig-gap-scale}
+
+The unrestricted bound remains open, and so does the existence of any
+sequence with \(f(n,T)/T\to0\). The two limits in
 Corollary~\ref{cor:normalized} leave room for gaps whose scale lies
 between \((\log\log M)^2\) and \(\log M\).
+
+\subsection*{Idea of the proof}
+
+A value \(X_i>T\) occurs at most once, since a common value at two
+positions divides their difference. Thus the exceptional set
+\(E=\{i:X_i>T\}\) has size \(o(T)\). We count a selected family of
+divisor incidences \(h\mid X_i\) in the coordinate \(\log(h/T)/A\). The
+full incidence measure has a constant limiting density through zero
+(Appendix~\ref{app:transfer}), and all incidences above zero lie on
+\(E\). The argument transports the density on \(E\) to the negative side
+(Appendices~\ref{app:crowding}--\ref{app:shifts}). Then the incidences on
+\(E\) already account for the full density below zero
+(Proposition~\ref{prop:exceptional-exhaustion}). Positions with gap at
+most \(KA\) would contribute a positive mass below zero outside \(E\),
+giving a contradiction (Section~\ref{sec:gap-proof}).
+
+\subsection*{Organization}
+
+Section~\ref{sec:context} discusses related work and the companion Lean
+development. Section~\ref{sec:gap-proof} proves Theorem~\ref{thm:main}
+and Corollary~\ref{cor:multiplicity} from estimates proved in the
+appendices. Table~\ref{tab:notation} lists the notation and parameters,
+and Figure~\ref{fig:proof-map} shows how the appendices enter the proof.
+\begin{itemize}
+  \item Appendix~\ref{app:auxiliary}: prime sums, divisor weights, and
+  the comparison of large prime factors with those of a uniform integer.
+  \item Appendix~\ref{app:normalization}: selection of quotient intervals
+  (Theorem~\ref{thm:normalization}), used for
+  Corollary~\ref{cor:normalized}.
+  \item Appendix~\ref{app:inverse-sieve}: an inverse sieve for prime
+  representatives (Lemma~\ref{lem:inverse-sieve}), used to construct the
+  restricted primes of Appendix~\ref{app:transfer}.
+  \item Appendix~\ref{app:profile}: cancellation for subset-sum profiles
+  (Proposition~\ref{prop:profile}).
+  \item Appendix~\ref{app:transfer}: the transfer theorem
+  (Theorem~\ref{thm:transfer}), giving the limiting density of selected
+  incidences on both sides of zero.
+  \item Appendix~\ref{app:crowding}: cancellation on incidences with a
+  failed activity test, and propagation of activity
+  (Proposition~\ref{prop:crowding}).
+  \item Appendix~\ref{app:signs}: signed sums with prescribed slots
+  (Theorem~\ref{thm:signs}).
+  \item Appendix~\ref{app:sparse}: negligible mass of exceptional
+  incidences with a late onset (Theorem~\ref{thm:sparse}).
+  \item Appendix~\ref{app:shifts}: the shift inequality
+  (Proposition~\ref{prop:shifts}).
+  \item Appendix~\ref{app:obligations}: the list of proof dependencies.
+\end{itemize}

@@ -1,5 +1,17 @@
 \section{Normalization by quotient intervals}\label{app:normalization}
 
+This appendix proves Theorem~\ref{thm:normalization}, which supplies the
+intervals of Corollary~\ref{cor:normalized}. From a sequence with
+\(f(n,T)/T\to0\) it selects, for each sufficiently late interval, a
+squarefree \(d\) and the
+quotient interval of length \(\lfloor T/d\rfloor\), on which both
+hypotheses of Theorem~\ref{thm:main} hold.
+Section~\ref{app:norm-cover} proves prime estimates and a covering lemma,
+Section~\ref{app:norm-select} makes the selection, and
+Section~\ref{app:norm-transfer} proves the last assertion of the theorem,
+the transfer of both properties, in reciprocal-weighted mean, to the
+quotient intervals of the minimal rough divisors.
+
 \begin{theorem}\label{thm:normalization}
 Suppose the uniform lower bound in Erd\H{o}s Problem~461 fails. Then there
 is a sequence of intervals $[n+1,n+T]$, with $T\to\infty$, such that
@@ -29,7 +41,7 @@ since all occurrences of a label $l$ are multiples of $l$. There are
 at most $cT$ different labels below $cT$. In particular $f(n,T)=o(T)$
 implies $\#\{m:s_T(m)>T\}=o(T)$.
 
-\subsection{Prime estimates and rough covering}
+\subsection{Prime estimates and rough covering}\label{app:norm-cover}
 
 We will use the elementary estimates, for real $x\ge2$,
 \begin{equation}\label{eq:norm-primes}
@@ -78,7 +90,7 @@ We prove the estimates for large $T$.
 If $d<e$ are rough at $T$ and $d\nmid e$, a prime in $d$ has larger
 multiplicity than in $e$. Consequently
 \begin{equation}\label{eq:norm-lcm}
-  \operatorname{lcm}(d,e)\ge eP^-(d)>eT/d>T.
+  \lcm(d,e)\ge eP^-(d)>eT/d>T.
 \end{equation}
 This applies to distinct minimal rough divisors. Both divide $L(m)$
 when they divide $m$, since they are below $T$. Thus the progressions
@@ -132,7 +144,7 @@ $N/a-1$ and $N/a+1$, hence at least $T^{1/2}/2$ for large $T$.
 Its sifted count divided by $N$ is $O(1/(a\log z))$.
 
 At each prime $p<Y$ take an independent valuation $V_p$ with
-$\mathbb P(V_p\ge j)=p^{-j}$ for every integer $j\ge0$. In this model
+$\Prob(V_p\ge j)=p^{-j}$ for every integer $j\ge0$. In this model
 the probability of the same stopped product is exactly
 $a^{-1}\prod_{p<z}(1-1/p)$. By \eqref{eq:norm-primes}, the interval
 probability of any event determined by $a$ is at most a constant times
@@ -143,7 +155,7 @@ recorded, and any product including the crossing prime is at least $Y$.
 \paragraph{The survival bound.}
 Write $H=\log Y$ and $S(t)=\sum_{p<Y,\,p\le\exp(t)}V_p\log p$
 for $0\le t\le H$. By \eqref{eq:norm-primes},
-$\mathbb E S(t)=t+O(1)$ uniformly, including the limits from the left,
+$\Exp S(t)=t+O(1)$ uniformly, including the limits from the left,
 because $\sum_p(\log p)/(p(p-1))$ converges.
 For deterministic $t_0\le H/2$ and $h\ge0$, the event
 \begin{equation}\label{eq:norm-survival}
@@ -157,7 +169,7 @@ at most $h+O(1)$. Indeed, inclusion of each jump is decided before
 seeing its size. By independence the expected sum of the included jumps
 equals the expected sum of their means over the included times. On
 each path this latter sum differs by $O(1)$ from the elapsed time, by
-the uniform estimate for $\mathbb E S$ at both endpoints.
+the uniform estimate for $\Exp S$ at both endpoints.
 
 On \eqref{eq:norm-survival} the enlarged balance survives to time $H$.
 If four distinct primes in $(Y^{2/3},Y^{5/6}]$ have
@@ -188,7 +200,7 @@ $S(\tau)-\tau<b+(V_q-1)\log q$, since the sum before $q$ is below $b$.
 The expected extra term, restricted to crossings under consideration,
 is bounded by
 \[
- \mathbb E\sum_{p<Y}\max(V_p-1,0)\log p
+ \Exp\sum_{p<Y}\max(V_p-1,0)\log p
        =\sum_{p<Y}\frac{\log p}{p(p-1)}=O(1).
 \]
 Conditioning on the crossing prime and the valuations through it
@@ -225,7 +237,7 @@ enlarged, since $T-1$ is rough at $T$ and therefore has a divisor in
 $\mathcal D(T)$.
 \end{proof}
 
-\subsection{Selecting quotient intervals}
+\subsection{Selecting quotient intervals}\label{app:norm-select}
 
 Write $I=[n+1,n+T]$ for the original interval of integers and
 $E=\{m\in I:L(m)>T\}$. For integers $r\ge0$ and $K\ge2$ define
@@ -265,10 +277,10 @@ divide $m$, let $H(m)=\#\{d\in\mathcal A:d\mid m\}$, and put
 \[
  Z(m)=\frac1{\log T}\sum_{\substack{p\le\sqrt T\\p\mid m}}\log p.
 \]
-With $\mathbb E$ denoting the average over $I$,
+With $\Exp$ denoting the average over $I$,
 \begin{equation}\label{eq:norm-moments}
- \mathbb E H^{2+1/h}\le\mathbb E Q^{2h+1}\ll_\delta1,
- \qquad \mathbb E Z^2\ll1.
+ \Exp H^{2+1/h}\le\Exp Q^{2h+1}\ll_\delta1,
+ \qquad \Exp Z^2\ll1.
 \end{equation}
 For the first bound use $H\le Q^h$ and expand the moment of $Q$.
 In each term the product $b$ of the distinct primes is at most $T$ by
@@ -300,7 +312,7 @@ in each quotient interval is
 \]
 uniformly, since $M_d\ge T^{1/2+\delta}/2$. Because $Z(v)\le Z(dv)$,
 the sum of $Z(v)$ over pairs with $dv\in E$ is at most
-$T\mathbb E[\mathbf1_E HZ]=o(T)$. In H\"older's inequality the
+$T\Exp[\mathbf1_E HZ]=o(T)$. In H\"older's inequality the
 exponents $2+1/h$ for $H$ and $2$ for $Z$ leave the positive reciprocal
 exponent $1-1/(2+1/h)-1/2$ for the indicator. The bounds
 \eqref{eq:norm-moments} and $|E|=o(T)$ yield the estimate. The count of
@@ -326,7 +338,7 @@ infinity and $\log M_d/\log T\to1/2$ by the constraints on $ha,ha'$.
 Both summands tend to zero, proving the selection in
 Theorem~\ref{thm:normalization}.
 
-\subsection{Transfer along the minimal rough divisors}
+\subsection{Transfer along the minimal rough divisors}\label{app:norm-transfer}
 
 For $d\in\mathcal D_B(T)$ the full quotient interval
 $J_d=\{v\in\mathbb Z:dv\in I\}$ starts at $n_d+1$ and has $M_d$ or
