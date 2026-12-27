@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,tabularx,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\allowdisplaybreaks[2]
+\emergencystretch=1.4em
+\setcounter{tocdepth}{1}
+\title{Logarithmic gaps for distinct smooth components in short intervals}
+\author{Adam McKenna\thanks{\texttt{adam-apple@flounder.net}}}
+\date{December 26, 2026}
+\hypersetup{pdftitle={Logarithmic gaps for distinct smooth components in short intervals},
+ pdfauthor={Adam McKenna},bookmarksnumbered=true}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(f(n,T)\) count the distinct \(T\)-smooth components of
+\(n+1,\ldots,n+T\), retaining prime powers with prime base strictly
+below \(T\). Suppose \(f(n,T)=o(T)\) along a sequence of intervals
+and that the logarithm of the smooth component \(X\) at a uniform
+position is \((1+o(1))\log T\) in probability. We prove that
+\(\log(T/X)/(\log\log T)^2\) tends to infinity in probability.
+Selection by quotient intervals gives such a normalized sequence
+from any failure of the uniform linear bound in Erd\H{o}s Problem~461.
+The proof counts selected divisor incidences on both sides of \(T\)
+and shows that the vanishing fraction of positions with smooth
+component above \(T\) accounts for asymptotically all of the selected
+incidences in each fixed scaled window just below \(T\).
+\end{abstract}
+\input{introduction}
+\tableofcontents
+\input{context}
+\input{gap-proof}
+\appendix
+\input{auxiliary}
+\input{normalization}
+\input{inverse-sieve}
+\input{technical-proofs}
+\clearpage
+\input{proof-dependencies}
+\input{references}
+\end{document}

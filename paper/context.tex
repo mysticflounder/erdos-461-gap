@@ -1,0 +1,42 @@
+\section{Related work and verification}
+\label{sec:context}
+
+The problem originates in Erd\H{o}s and Graham's monograph, which reports
+the uniform lower bound $f(n,T)\gg T/\log T$ \cite[pp.~91--92]{EG1980}.
+\"{O}zta\c{s}'s Lean development proves a lower bound of order
+$T^{1-\varepsilon}$ uniformly in $n$ for each fixed $\varepsilon>0$
+\cite{Oztas2026}. Foundation-0 obtains a lower bound on the proportion of
+positions whose smooth component is at least $T^{1-\varepsilon}$ even
+with the prime cutoff reduced to $T^\theta$, for fixed $\varepsilon$ and
+$\theta$ in the stated ranges. Its density bound depends on those
+parameters \cite[Theorem~1]{Foundation2026}.
+
+For every fixed $K$, the polynomial-height results of Davis and Open Math
+Agents give $f(n,T)\gg_K T$ throughout $n\le T^K$
+\cite{Davis2026,OMAQuadratic,OMALayers}. L\'opez obtains a linear bound
+when the primes \(T^\delta<p<T\) dividing \(bn-a\) have
+reciprocal sum bounded below by a fixed positive constant. The integers
+\(a,b\) are coprime, with \(1\le b\le\sqrt T\) and \(|a|\le T^K\)
+for fixed \(0<\delta<1\) and \(K\ge2\) \cite[Theorem~1]{Lopez2026}. This condition can hold for
+starts of arbitrary size.
+The concentration results of Davis and Yu estimate the frequency of
+exceptional starts in residue classes or progression segments
+\cite{DavisDensity2026,YuDensity2026,YuSecond2026,YuFinite2026}.
+Theorem~\ref{thm:main} and Corollary~\ref{cor:normalized} give
+constraints on sequences with $f(n,T)/T\to0$. The existence of such
+sequences remains open.
+
+\subsection*{Lean verification}
+
+The accompanying Lean development checks the exceptional-row bound,
+construction of finite divisor families, finite divisibility comparisons,
+the shift involution, and the limiting-profile argument
+\cite{LeanDevelopment}. Its theorem
+\texttt{gapEscapes\_of\_transfer\_and\_capture} proves the normalized
+gap conclusion from explicit transfer and capture hypotheses. The
+formal profile argument uses smooth-test transfer, cancellation on the
+failed class, vanishing late mass, and a shift inequality. The final
+reduction also requires a bound on rows missed by the selected divisors.
+The multiplicity conclusion is formalized from the gap limit. The
+written proof supplies the remaining arithmetic estimates and the
+selection of the shorter normalized intervals.

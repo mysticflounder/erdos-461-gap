@@ -1,0 +1,116 @@
+name: comparator
+
+# Auditability gate for the headline theorems in comparator/Headline/.
+#
+#   conformance: builds the project and the Headline group and runs
+#                comparator/check-conformance.sh (axiom audit).
+#   comparator:  the leanprover/comparator run: the statements in Challenge and
+#                Solution agree, only permitted axioms are used, and the proofs
+#                are rechecked by nanoda and by the Lean kernel. It ends with
+#                "Your solution is okay!".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'comparator/**'
+      - 'Erdos461/**'
+      - 'Erdos461.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - '.github/workflows/comparator.yml'
+  pull_request:
+  workflow_dispatch:
+
+env:
+  COMPARATOR_COMMIT: 865edc14486c3388e9225daa971da8e157488c3e
+  NANODA_COMMIT: 7aa17cf6d5aca6a298db935f5a317076db2d1e25
+
+jobs:
+  conformance:
+    name: build + axiom audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz \
+            | tar xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch mathlib build cache
+        run: lake exe cache get
+
+      - name: Build project + comparator group
+        run: lake build Erdos461 Headline
+
+      - name: Axiom audit
+        run: comparator/check-conformance.sh
+
+  comparator:
+    name: leanprover/comparator (nanoda + Lean kernel)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz \
+            | tar xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch mathlib build cache
+        run: lake exe cache get
+
+      - name: Build project + comparator group
+        # With a finished build the comparator does not compile Solution.lean again.
+        run: lake build Erdos461 Headline
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+
+      - name: Build landrun
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/Zouuup/landrun "$RUNNER_TEMP/landrun"
+          ( cd "$RUNNER_TEMP/landrun" && go build -o landrun ./cmd/landrun )
+          echo "COMPARATOR_LANDRUN=$RUNNER_TEMP/landrun/landrun" >> "$GITHUB_ENV"
+
+      - name: Build comparator and lean4export
+        # There is no v4.37 tag. The pinned commit is built with the toolchain of
+        # this repository. The first build fetches lean4export and fails in
+        # Export/Parse.lean, which uses a function that Lean v4.37.0 no longer has.
+        # The replacement below repairs it (see comparator/README.md).
+        run: |
+          set -euo pipefail
+          CMP="$RUNNER_TEMP/cmp"
+          PARSE="$CMP/.lake/packages/lean4export/Export/Parse.lean"
+          git clone https://github.com/leanprover/comparator "$CMP"
+          git -C "$CMP" checkout "$COMPARATOR_COMMIT"
+          cp lean-toolchain "$CMP/lean-toolchain"
+          ( cd "$CMP" && lake build ) || echo "first build failed, as expected before the replacement"
+          sed -i 's/Json\.Parser\.anyCore\.run line/Json.parse line/' "$PARSE"
+          grep -F 'Json.parse line' "$PARSE"
+          ( cd "$CMP" && lake build comparator lean4export )
+          echo "COMPARATOR_BIN=$CMP/.lake/build/bin/comparator" >> "$GITHUB_ENV"
+          echo "COMPARATOR_LEAN4EXPORT=$CMP/.lake/packages/lean4export/.lake/build/bin/lean4export" >> "$GITHUB_ENV"
+
+      - name: Build nanoda
+        run: |
+          set -euo pipefail
+          git clone https://github.com/ammkrn/nanoda_lib "$RUNNER_TEMP/nanoda"
+          git -C "$RUNNER_TEMP/nanoda" checkout "$NANODA_COMMIT"
+          ( cd "$RUNNER_TEMP/nanoda" && cargo build --release )
+          echo "COMPARATOR_NANODA=$RUNNER_TEMP/nanoda/target/release/nanoda_bin" >> "$GITHUB_ENV"
+
+      - name: Run comparator
+        run: lake env "$COMPARATOR_BIN" comparator/Headline/config.json

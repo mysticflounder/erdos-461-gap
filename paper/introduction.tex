@@ -1,0 +1,72 @@
+\section{Problem and results}\label{sec:introduction}
+\begin{quote}
+Let \(s_t(n)\) be the \(t\)-smooth component of \(n\) - that is, the
+product of all primes \(p\) (with multiplicity) dividing \(n\) such that
+\(p<t\). Let \(f(n,t)\) count the number of distinct possible values for
+\(s_t(m)\) for \(m\in[n+1,n+t]\). Is it true that
+\[
+ f(n,t)\gg t
+\]
+(uniformly, for all \(t\) and \(n\))?
+\end{quote}
+This is the current formulation of Erd\H{o}s Problem~461
+\cite{Erdos461}, from Erd\H{o}s and Graham~\cite[pp.~91--92]{EG1980}.
+We establish a restriction on sequences along which the linear bound
+would fail.
+
+Let \(n=n(T)\geq 0\) be integral, with \(T\to\infty\) through integers.
+For \(1\leq i\leq T\), write
+\[
+ X_i=s_T(n+i),\qquad L=\log T,\qquad W=\log L,\qquad A=W^2,\qquad
+ g_i=\log(T/X_i).
+\]
+The position \(I\) is uniform on \(\{1,\ldots,T\}\).
+All logarithms are natural.
+
+\begin{theorem}[Normalized gap]\label{thm:main}
+Suppose \(f(n,T)/T\to 0\) and \(\log X_I/\log T\to 1\) in
+probability. For every fixed \(K>0\),
+\begin{equation}\label{eq:main-gap}
+ \mathbb P(g_I\leq K A)\longrightarrow 0 .
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Multiplicity]\label{cor:multiplicity}
+Under the hypotheses of Theorem~\ref{thm:main}, for every fixed \(K>0\),
+\[
+ \mathbb P\bigl(\#\{i:X_i=X_I\}>\exp(KA)\bigr)\longrightarrow 1 .
+\]
+\end{corollary}
+
+\begin{corollary}[Restriction on a failure of the linear bound]\label{cor:normalized}
+From any sequence with \(f(n,T)/T\to 0\) one can select quotient intervals
+\([m+1,m+M]\) with \(\log M/\log T\to 1/2\) and \(f(m,M)/M\to 0\).
+If \(J\) is uniform on \(\{1,\ldots,M\}\) and \(G=\log(M/s_M(m+J))\), then
+\[
+ \frac{G}{\log M}\longrightarrow 0,\qquad
+ \frac{G}{(\log\log M)^2}\longrightarrow+\infty
+ \quad\text{in probability}.
+\]
+In particular, a failure of the uniform linear bound would produce
+intervals with both gap limits.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:normalization} supplies the quotient intervals and
+convergence of \(\log s_M(m+J)/\log M\) to \(1\) in probability.
+This gives the first limit. Apply Theorem~\ref{thm:main} to the selected
+intervals for the second.
+\end{proof}
+
+A value \(X_i>T\) occurs at most once, since a common value at two positions
+divides their difference. Thus the exceptional set \(E=\{i:X_i>T\}\)
+has size \(o(T)\). We count a selected family of divisor incidences
+\(h\mid X_i\) in the coordinate \(\log(h/T)/A\). The full incidence
+measure has a constant limiting density through zero, and all incidences
+above zero lie on \(E\). The argument transports the density on \(E\)
+to the negative side. Positions with gap at most \(KA\) would contribute
+a positive mass below zero outside \(E\), giving a contradiction.
+
+The unrestricted bound remains open. The two limits in
+Corollary~\ref{cor:normalized} leave room for gaps whose scale lies
+between \((\log\log M)^2\) and \(\log M\).

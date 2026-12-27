@@ -1,0 +1,125 @@
+# formalization.yaml (v0.3): metadata for the Lean formalization in this repository.
+# {{NEEDS_ADAM_INPUT}} marks values that only the project owner can fill in.
+
+version: "v0.3"
+
+project:
+  name: "erdos-461-gap"
+  authors: ["Adam McKenna"]
+  license: "Apache-2.0"
+
+arxiv_categories: ["math.NT"]
+msc2020: ["11N25"]
+
+sources:
+  - title: "Erdős Problem #461"
+    authors: ["T. F. Bloom (site editor)"]
+    id: "https://www.erdosproblems.com/461"
+    type: "web page"
+    note: "The problem. The uniform linear bound it asks for remains open; this repository does not settle it."
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors: ["P. Erdős", "R. L. Graham"]
+    id: "Monographies de L'Enseignement Mathématique 28 (1980), pp. 91-92"
+    type: "book"
+    note: "Source of the problem."
+  - title: "Logarithmic gaps for distinct smooth components in short intervals (paper/erdos-461-gap.pdf)"
+    authors: ["Adam McKenna"]
+    id: "paper/erdos-461-gap.tex in this repository"
+    type: "unrefereed manuscript, written by AI agents"
+    note: "The pen-and-paper proof. The Lean development checks its deductions with the analytic estimates as hypotheses."
+
+status:
+  scope: >
+    Three deductions from the manuscript, each with its analytic inputs as explicit hypotheses.
+    (1) On a normalized sequence (lengths tend to infinity, distinct count o(T), and
+    log X_I / log T -> 1 in probability), the gap log(T/X_I) escapes every fixed multiple of
+    (log log T)^2 in probability, assuming the interval-mass estimates ProfileEstimates for the
+    selected divisor family and that its discarded ordinary incidence mass in each fixed window
+    tends to zero. (2) Multiplicity of the sampled label above exp(K (log log T)^2) with
+    probability tending to one, assuming the gap conclusion. (3) Selection of quotient intervals
+    with both gap limits, assuming the finite weighted quotient estimate and the normalized gap
+    statement. The normalized gap theorem itself is not proved in Lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  sorry_note: "Challenge.lean contains three sorry stubs by design; the project and Solution.lean contain none."
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  external_hypotheses:
+    - "ProfileEstimates for the selected divisor family (smooth-test transfer, failed-class cancellation, vanishing late mass, shift inequality)"
+    - "the discarded ordinary incidence mass of the selected family tends to zero in each fixed window"
+    - "GapEscapes (hypothesis of the multiplicity theorem)"
+    - "HasWeightedQuotients for every ε > 0, eventually (hypothesis of the quotient theorem)"
+    - "NormalizedGapStatement (hypothesis of the quotient theorem)"
+  theorems:
+    - "Headline.gapEscapes_of_selected_profile_and_discarded_mass"
+    - "Headline.multiplicity_tends_to_one_of_gapEscapes"
+    - "Headline.exists_quotients_with_gap_limits"
+  main_results:
+    - declaration: "Erdos461.gapEscapes_of_selected_profile_and_discarded_mass"
+      file: "Erdos461/Reduction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+    - declaration: "Erdos461.multiplicity_tends_to_one_of_gapEscapes"
+      file: "Erdos461/Multiplicity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+    - declaration: "Erdos461.exists_quotients_with_gap_limits"
+      file: "Erdos461/QuotientGap.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator/Headline/config.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Anthropic Claude models", "OpenAI Codex models"]
+      framework: "Claude Code and Codex"
+      tool_setup: >
+        AI agents wrote the pen-and-paper arguments, the manuscript and the Lean development
+        (December 2026), and the packaging in this repository (2026-12-27). The records do not
+        name the model behind each part.
+      cost:
+        wall_time: "{{NEEDS_ADAM_INPUT}}"
+        spend_usd: "{{NEEDS_ADAM_INPUT}}"
+        hardware: "{{NEEDS_ADAM_INPUT}}"
+        tokens: "{{NEEDS_ADAM_INPUT}}"
+
+fidelity:
+  divergences: >
+    The interval is n+1, ..., n+T and the prime cutoff is strict (p < T), as in the problem.
+    rowProbability T P is the fraction of the T rows satisfying P (zero when T = 0). gapScale T is
+    (log log T)^2 and logGap n T i is log(T / X_i), which may be negative. The selected divisor
+    family is built from parameters (lambda, a, tau) and a relation `good` supplied as input; the
+    construction does not estimate or construct the set of good primes, and the exceptional class
+    of each incidence is also supplied.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >
+    The pen-and-paper arguments were checked by separate AI review agents. No human peer review of
+    the manuscript or of the formalization.
+
+alignment:
+  namespace: "Erdos461 (restated under Headline for the comparator)"
+  statements:
+    - source: "Manuscript, Theorem 1 (normalized gap), with the profile estimates and the discarded-mass bound as hypotheses"
+      lean: "Erdos461.gapEscapes_of_selected_profile_and_discarded_mass"
+      module: "Erdos461.Reduction"
+      status: "proved from explicit hypotheses"
+    - source: "Manuscript, Corollary 2 (multiplicity), from the conclusion of Theorem 1"
+      lean: "Erdos461.multiplicity_tends_to_one_of_gapEscapes"
+      module: "Erdos461.Multiplicity"
+      status: "proved from explicit hypotheses"
+    - source: "Manuscript, Corollary 3 (quotient selection), from the weighted quotient estimate and Theorem 1"
+      lean: "Erdos461.exists_quotients_with_gap_limits"
+      module: "Erdos461.QuotientGap"
+      status: "proved from explicit hypotheses"
+
+acknowledgements: >
+  Built on Lean 4 and mathlib. The packaging follows leanprover/comparator and the
+  mathlib-initiative formalization.yaml format.

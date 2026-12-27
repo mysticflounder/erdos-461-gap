@@ -1,0 +1,404 @@
+\section{Normalization by quotient intervals}\label{app:normalization}
+
+\begin{theorem}\label{thm:normalization}
+Suppose the uniform lower bound in Erd\H{o}s Problem~461 fails. Then there
+is a sequence of intervals $[n+1,n+T]$, with $T\to\infty$, such that
+\begin{equation}\label{eq:norm-limits}
+  \frac{f(n,T)}{T}\longrightarrow0,
+  \qquad \frac{\log s_T(m)}{\log T}\longrightarrow1
+  \quad\text{in probability for uniform }m\in[n+1,n+T].
+\end{equation}
+More precisely, from any sequence with $f(n,T)/T\to0$, one can select a
+squarefree positive integer $d$ for each sufficiently late interval.
+The quotient intervals of length $M_d=\lfloor T/d\rfloor$ starting
+after $n_d=\lfloor n/d\rfloor$ satisfy both limits in
+\eqref{eq:norm-limits}, with $\log M_d/\log T\to1/2$.
+For a sequence satisfying both limits in \eqref{eq:norm-limits}, the two
+properties also pass in reciprocal-weighted mean to quotient intervals
+associated with the minimal rough divisors defined below.
+\end{theorem}
+
+Here $s_u(m)=\prod_{p<u}p^{v_p(m)}$ uses the strict prime cutoff, and
+$f(n,T)$ counts its distinct values at $u=T$ in the given interval.
+The question of Erd\H{o}s and Graham asks for an absolute positive lower
+bound on $f(n,T)/T$ \cite[pp.~91--92]{EG1980}. For a fixed $c>0$,
+\begin{equation}\label{eq:norm-threshold}
+  \#\{n<m\le n+T:s_T(m)\ge cT\}\le (1+1/c)f(n,T),
+\end{equation}
+since all occurrences of a label $l$ are multiples of $l$. There are
+at most $cT$ different labels below $cT$. In particular $f(n,T)=o(T)$
+implies $\#\{m:s_T(m)>T\}=o(T)$.
+
+\subsection{Prime estimates and rough covering}
+
+We will use the elementary estimates, for real $x\ge2$,
+\begin{equation}\label{eq:norm-primes}
+  \sum_{p\le x}\frac{\log p}{p}=\log x+O(1),\qquad
+  \sum_{p\le x}\frac1p=\log\log x+c_0+O(1/\log x),\qquad
+  \prod_{p<x}(1-1/p)\asymp\frac1{\log x}.
+\end{equation}
+The product of primes in $(j,2j]$ divides $\binom{2j}{j}\le4^j$, so
+dyadic summation gives $\sum_{p\le x}\log p=O(x)$. In the prime-power
+expansion of $\log(\lfloor x\rfloor !)$, the powers of exponent at least
+two contribute $O(x)$, since $\sum_p(\log p)/(p(p-1))<\infty$.
+Replacing floors by $x/p$ at the primes costs $O(x)$ by the same dyadic
+bound. Integral comparison for the log factorial gives the first
+estimate. Partial summation gives the second, because the bounded
+error in the first estimate is integrated against the integrable weight
+$1/(t\log^2 t)$. Expanding the logarithm of the product gives the third.
+In particular, for fixed $0<a<b$ the sum of $1/p$ over
+$Y^a<p\le Y^b$ tends to $\log(b/a)$ as $Y\to\infty$.
+
+For an integer $d>1$, let $P^-(d)$ be its least prime factor. Say that
+$d$ is rough at $T$ when $dP^-(d)>T$. Let $\mathcal D(T)$ be the set of
+$d$ with $1<d<T$ that are rough at $T$ and have no proper divisor
+greater than one rough at $T$. Put
+$\mathcal D_B(T)=\{d\in\mathcal D(T):d\le T/B\}$.
+
+\begin{lemma}[Rough covering]\label{lem:norm-cover}
+Let $T\ge4$ be integral, and let $I$ be any interval of $N\ge T^{9/10}$
+consecutive positive integers. Write $L(m)=s_T(m)$. For $2\le U\le T$
+and $1\le B\le T$,
+\begin{equation}\label{eq:norm-cover}
+  \#\{m\in I:T/U\le L(m)\le T,\ d\nmid m\text{ for all }d\in\mathcal D_B(T)\}
+     \ll N\frac{\log(UB)}{\log T}.
+\end{equation}
+The progressions of multiples of members of $\mathcal D(T)$ are
+disjoint on $L(m)\le T$. Each member exceeds $\sqrt T$, and
+\begin{equation}\label{eq:norm-reciprocal}
+  |\mathcal D(T)|\asymp T/\log T,
+  \qquad \sum_{d\in\mathcal D_B(T)}\frac1d
+      =1+O\!\left(\frac{\log(2B)}{\log T}\right).
+\end{equation}
+All implicit constants are absolute.
+\end{lemma}
+
+\begin{proof}
+We prove the estimates for large $T$.
+If $d<e$ are rough at $T$ and $d\nmid e$, a prime in $d$ has larger
+multiplicity than in $e$. Consequently
+\begin{equation}\label{eq:norm-lcm}
+  \operatorname{lcm}(d,e)\ge eP^-(d)>eT/d>T.
+\end{equation}
+This applies to distinct minimal rough divisors. Both divide $L(m)$
+when they divide $m$, since they are below $T$. Thus the progressions
+are disjoint on $L(m)\le T$. Also $P^-(d)\le d$ gives $d>\sqrt T$.
+
+Put $Y=T^{1/5}$. If $T/U\le L(m)\le T$ and some $1\le x\le Y$
+satisfies $s_x(m)\ge B$ and $Us_x(m)<x$, then $d=L(m)/s_x(m)$
+satisfies $T/x<d\le T/B$ and $P^-(d)\ge x$. Thus $d$ is rough at $T$.
+For $d<T$, a divisibility-minimal rough divisor of $d$ lies in
+$\mathcal D_B(T)$. The endpoint $d=T$ costs at most $N/T+1$ positions,
+since $T\mid m$. We are left to bound the probability, for uniform
+$m\in I$, of the event
+\begin{equation}\label{eq:norm-survive-event}
+  Us_x(m)\ge x\quad\text{whenever }1\le x\le Y\text{ and }s_x(m)\ge B.
+\end{equation}
+It suffices to take $B\le T^{1/10}$, since otherwise the right side of
+\eqref{eq:norm-cover} with a constant of ten bounds $N$.
+
+\paragraph{An upper sieve.}
+For $2\le z\le Y$, in any interval of length $M\ge T^{1/2}/2$ the
+fraction of integers having no prime factor below $z$ is $O(1/\log z)$.
+To see this, let $Q=z^{1/3}$ and use the M\"obius function $\mu$ and
+Euler's totient $\varphi$. Set
+\[
+  c_d(v)=\sum_{\substack{1\le a\le d\\(a,d)=1}}
+             \exp(2\pi\mathrm{i}av/d),
+  \quad W(v)=\sum_{d\le Q}\frac{\mu(d)c_d(v)}{\varphi(d)},
+  \quad G=\sum_{d\le Q}\frac{\mu(d)^2}{\varphi(d)}.
+\]
+Expanding the coprimality indicator gives
+$c_d(v)=\sum_{k\mid(d,v)} k\mu(d/k)$, so $W(v)=G$ on the sifted
+integers. Distinct reduced fractions in the sum for $W$ have circular
+distance at least $Q^{-2}$. The interval average of their difference
+exponential is $O(Q^2/M)$ by geometric summation. The sum of the
+absolute coefficients is at most $Q$, and the diagonal sum of their
+squares is $G$. Hence the mean of $|W|^2$ is $G+O(Q^4/M)$.
+The union bound over multiples of $j^2$ for $j\ge2$ gives a positive
+proportion of squarefree integers up to any integer $D\ge1$, since
+$\sum_{j\ge2}j^{-2}<1$. Partial summation of their reciprocals yields
+$G\gg\log z$. As $Q^4/M=O(1)$, division by $G^2$ proves the estimate.
+
+\paragraph{A comparison with independent valuations.}
+Expose the prime factors of $m$ below $Y$ in increasing order with
+multiplicities. Stop at the first partial product $a\ge Y$, or take
+$a=s_Y(m)$ if the factors are exhausted earlier. Let $z$ be the last
+prime exposed at a crossing, and $z=Y$ otherwise. Then $a<Y^2$, and for
+each possible $a$ its occurrence requires exactly $a\mid m$ and no
+prime factor of $m/a$ below $z$. The latter condition allows further
+copies of the crossing prime. The quotient interval has length between
+$N/a-1$ and $N/a+1$, hence at least $T^{1/2}/2$ for large $T$.
+Its sifted count divided by $N$ is $O(1/(a\log z))$.
+
+At each prime $p<Y$ take an independent valuation $V_p$ with
+$\mathbb P(V_p\ge j)=p^{-j}$ for every integer $j\ge0$. In this model
+the probability of the same stopped product is exactly
+$a^{-1}\prod_{p<z}(1-1/p)$. By \eqref{eq:norm-primes}, the interval
+probability of any event determined by $a$ is at most a constant times
+its probability in this model. Event \eqref{eq:norm-survive-event}
+is determined by $a$. The partial products before the crossing are
+recorded, and any product including the crossing prime is at least $Y$.
+
+\paragraph{The survival bound.}
+Write $H=\log Y$ and $S(t)=\sum_{p<Y,\,p\le\exp(t)}V_p\log p$
+for $0\le t\le H$. By \eqref{eq:norm-primes},
+$\mathbb E S(t)=t+O(1)$ uniformly, including the limits from the left,
+because $\sum_p(\log p)/(p(p-1))$ converges.
+For deterministic $t_0\le H/2$ and $h\ge0$, the event
+\begin{equation}\label{eq:norm-survival}
+ h+S(t)-S(t_0)-(t-t_0)\ge0\qquad(t_0\le t\le H),
+\end{equation}
+including the left limits at jumps after $t_0$, has probability
+$O((h+1)/H)$. Start the balance at $h+1$ and stop when linear descent
+first reaches zero, including just before a jump. Use the final balance
+if it does not stop. The resulting nonnegative balance has expectation
+at most $h+O(1)$. Indeed, inclusion of each jump is decided before
+seeing its size. By independence the expected sum of the included jumps
+equals the expected sum of their means over the included times. On
+each path this latter sum differs by $O(1)$ from the elapsed time, by
+the uniform estimate for $\mathbb E S$ at both endpoints.
+
+On \eqref{eq:norm-survival} the enlarged balance survives to time $H$.
+If four distinct primes in $(Y^{2/3},Y^{5/6}]$ have
+positive valuations, the final balance exceeds $H$, since these jumps
+contribute at least $8H/3$. Split the exponent interval into four
+equal parts and require a hit in each. The reciprocal prime sums from
+\eqref{eq:norm-primes} and independence bound this probability below
+by an absolute positive constant for large $Y$. Both events
+are increasing in the valuations. Their intersection has probability
+at least the product of the probabilities. For one coordinate this
+follows by taking the expectation of
+$(f(V)-f(V'))(g(V)-g(V'))\ge0$ for increasing $f,g$ and an independent
+copy $V'$. Induction by conditioning on coordinates gives the bound
+for the finite product. The expected balance bound now proves the
+asserted probability estimate.
+
+For $B=1$, apply this with $t_0=0$ and $h=\log U$. For $B>1$, set
+$b=\log B$ and let $\tau$ be the first time $S$ reaches $b$, with
+$\tau=\infty$ if there is no such time. If $\tau>H/2$, all primes in
+$(\max(2,B),Y^{1/2}]$ have valuation zero. This costs
+$O((1+b)/H)$ by \eqref{eq:norm-primes}, with the bound also valid
+when the prime interval is empty. On $\tau\le H/2$ let $q=\exp(\tau)$.
+Event \eqref{eq:norm-survive-event} implies \eqref{eq:norm-survival}
+with $t_0=\tau$ and $h=\log U+S(\tau)-\tau$. At the crossing the limit
+from the right uses the full valuation at $q$, and later the left
+limits encode the strict cutoff. Here $h\ge\log U$ and
+$S(\tau)-\tau<b+(V_q-1)\log q$, since the sum before $q$ is below $b$.
+The expected extra term, restricted to crossings under consideration,
+is bounded by
+\[
+ \mathbb E\sum_{p<Y}\max(V_p-1,0)\log p
+       =\sum_{p<Y}\frac{\log p}{p(p-1)}=O(1).
+\]
+Conditioning on the crossing prime and the valuations through it
+leaves the later valuations independent with their original laws.
+Averaging the survival bound and adding the late-crossing probability
+give $O(\log(UB)/H)$. The interval comparison and the possible
+endpoint $d=T$ prove \eqref{eq:norm-cover}.
+
+\paragraph{Reciprocal weight.}
+Consider the dyadic intervals $(T/2^{j+1},T/2^j]$ for $j\ge0$ with
+$2^{j+2}\le T^{1/10}$. For large $T$ each has length at least $T^{9/10}$
+and $L(m)=m$ there except possibly at $T$ itself. Using
+$U=2^{j+1}$ and $B_j=2^{j+2}$ in \eqref{eq:norm-cover} counts each
+member of $\mathcal D(T)$ in that interval, since none has a divisor
+in $\mathcal D_{B_j}(T)$. Summing gives
+\[
+ |\mathcal D(T)|\ll \frac{T}{\log T}\sum_{j\ge0}2^{-j}(j+2)
+                  +T^{9/10}\ll T/\log T.
+\]
+The tail term accounts for the rest of the dyadic partition. For the
+lower bound, take a fixed $C>1$ sufficiently large that
+\eqref{eq:norm-primes} yields $\sum_{T/C<p<T}(\log p)/p\ge1$ for
+large $T$. Each summand is at most $C\log T/T$, and each such prime is
+in $\mathcal D(T)$ when $T>C^2$.
+
+Applying \eqref{eq:norm-cover} in the same intervals with the original
+$B$ bounds the integers up to $T$ outside the union of the multiples
+by $O(T\log(2B)/\log T)$, including the tail and the endpoint.
+Distinct members contribute disjoint multiples up to $T$ by
+\eqref{eq:norm-lcm}. Replacing $\lfloor T/d\rfloor$ by $T/d$
+costs at most $|\mathcal D(T)|$ in total. This gives
+\eqref{eq:norm-reciprocal}. For bounded $T\ge4$ the constants can be
+enlarged, since $T-1$ is rough at $T$ and therefore has a divisor in
+$\mathcal D(T)$.
+\end{proof}
+
+\subsection{Selecting quotient intervals}
+
+Write $I=[n+1,n+T]$ for the original interval of integers and
+$E=\{m\in I:L(m)>T\}$. For integers $r\ge0$ and $K\ge2$ define
+\[
+ \Delta(r,K)=\frac1K\sum_{r<v\le r+K}
+           \max\!\left(0,1-\frac{\log s_K(v)}{\log K}\right),
+ \qquad \Delta(r,1)=0.
+\]
+The summands lie in $[0,1]$, so logarithmic convergence implies
+$\Delta(r,K)\to0$. If $f(r,K)/K\to0$, the upper tail $s_K(v)>K$
+has probability tending to zero by \eqref{eq:norm-threshold}, and
+$\Delta(r,K)\to0$ bounds the lower tail by Markov's inequality.
+
+Failure of the uniform bound supplies a sequence with $f(n,T)/T\to0$
+and $T\to\infty$, since $f(n,T)\ge1$. To select intervals from any such
+sequence, fix $0<\delta<1/8$. Choose an integer $h\ge1$ and real
+$0<a<a'$ such that
+\[
+ \tfrac12-2\delta<ha<ha'<\tfrac12-\delta,
+ \qquad (2h+1)a'<1.
+\]
+One can first choose $ha,ha'$ strictly inside the indicated interval
+and then take $h$ sufficiently large. Let $\mathcal A$ consist of
+products of $h$ distinct primes in $(T^a,T^{a'}]$. Then
+\[
+ \sum_{d\in\mathcal A}\frac1d\longrightarrow
+   \lambda=\frac{(\log(a'/a))^h}{h!}>0.
+\]
+In the expansion of the $h$th power of the reciprocal prime sum,
+tuples with a repeated prime contribute $O_h(T^{-a})$, since the prime
+reciprocal sum is bounded and $\sum_{p>T^a,\,p\le T^{a'}}p^{-2}$
+is at most $T^{-a}$ times that sum. The remaining tuples count each
+$d$ exactly $h!$ times.
+
+For $m\in I$, let $Q(m)$ count the primes in $(T^a,T^{a'}]$ that
+divide $m$, let $H(m)=\#\{d\in\mathcal A:d\mid m\}$, and put
+\[
+ Z(m)=\frac1{\log T}\sum_{\substack{p\le\sqrt T\\p\mid m}}\log p.
+\]
+With $\mathbb E$ denoting the average over $I$,
+\begin{equation}\label{eq:norm-moments}
+ \mathbb E H^{2+1/h}\le\mathbb E Q^{2h+1}\ll_\delta1,
+ \qquad \mathbb E Z^2\ll1.
+\end{equation}
+For the first bound use $H\le Q^h$ and expand the moment of $Q$.
+In each term the product $b$ of the distinct primes is at most $T$ by
+$(2h+1)a'<1$, and divisibility by $b$ has probability at most $2/b$.
+Group the terms by the partition of the slots into equal primes and
+use the bounded reciprocal prime sum in the band. For $Z^2$, the two
+distinct primes in an off-diagonal term have product at most $T$.
+The off-diagonal sum is bounded by twice the square of the normalized
+first sum in \eqref{eq:norm-primes}. In the diagonal sum use
+$(\log p/\log T)^2\le\log p/\log T$ and the same estimate.
+
+Average over pairs $d\in\mathcal A$ and $n_d<v\le n_d+M_d$.
+Each pair has $dv\in I$, and there are $(\lambda+o(1))T$ pairs since
+$|\mathcal A|\le\sqrt T$ and $M_d=T/d+O(1)$. In the following limits
+$\delta$ is fixed. For fixed $c>0$, the positions with $L(m)\ge cT/2$
+have proportion $o(1)$ by \eqref{eq:norm-threshold}. They have
+proportion $o(1)$ among the pairs as well, by H\"older's inequality
+with $H$ and \eqref{eq:norm-moments}. Each pair with
+$s_{M_d}(v)\ge cM_d$ gives such a position, because
+$d\,s_{M_d}(v)\le L(dv)$ and $dM_d\ge T/2$. The number of different
+labels below $cM_d$ is at most $cM_d$. Letting $c\downarrow0$ proves
+that the pair average of $f(n_d,M_d)/M_d$ tends to zero.
+
+By interval counting and \eqref{eq:norm-primes}, the average of $Z(v)$
+in each quotient interval is
+\[
+ \frac1{\log T}\sum_{p\le\sqrt T}\frac{\log p}{p}
+        +O(\sqrt T/M_d)=\tfrac12+o(1)
+\]
+uniformly, since $M_d\ge T^{1/2+\delta}/2$. Because $Z(v)\le Z(dv)$,
+the sum of $Z(v)$ over pairs with $dv\in E$ is at most
+$T\mathbb E[\mathbf1_E HZ]=o(T)$. In H\"older's inequality the
+exponents $2+1/h$ for $H$ and $2$ for $Z$ leave the positive reciprocal
+exponent $1-1/(2+1/h)-1/2$ for the indicator. The bounds
+\eqref{eq:norm-moments} and $|E|=o(T)$ yield the estimate. The count of
+pairs with $dv\in E$ is also $o(T)$ by H\"older's inequality with $H$.
+On all other pairs, for large $T$ we have
+\[
+ Z(v)\le\frac{\log s_{M_d}(v)}{\log T}
+        \le\frac{\log(T/d)}{\log T}\le\tfrac12+2\delta.
+\]
+The first inequality uses $M_d>\sqrt T$ and the middle one uses
+$d\,s_{M_d}(v)\le L(dv)\le T$. Since $\log M_d/\log T\ge1/2$ for
+large $T$, the local positive deficit at such a pair is bounded by
+$2(1/2+2\delta-Z(v))$. On pairs above $E$ it is bounded by one.
+Thus the pair average of $\Delta(n_d,M_d)$ is at most $4\delta+o(1)$.
+
+Some $d$ therefore satisfies
+$\Delta(n_d,M_d)+f(n_d,M_d)/M_d\le4\delta+o(1)$.
+Take $\delta_j\downarrow0$ and strictly increasing indices $N_j$ such
+that for $\delta=\delta_j$ the error is at most $\delta_j$ on all
+original intervals of index at least $N_j$. Use this choice of
+$\delta$ from $N_j$ through $N_{j+1}-1$. The selected lengths tend to
+infinity and $\log M_d/\log T\to1/2$ by the constraints on $ha,ha'$.
+Both summands tend to zero, proving the selection in
+Theorem~\ref{thm:normalization}.
+
+\subsection{Transfer along the minimal rough divisors}
+
+For $d\in\mathcal D_B(T)$ the full quotient interval
+$J_d=\{v\in\mathbb Z:dv\in I\}$ starts at $n_d+1$ and has $M_d$ or
+$M_d+1$ terms. If $dv\notin E$, then
+$s_T(v)=L(dv)/d\le M_d$, so
+\begin{equation}\label{eq:norm-label}
+ L(dv)=d\,s_{M_d+1}(v).
+\end{equation}
+There is also a correspondence for larger rough divisors on this
+progression. By \eqref{eq:norm-lcm} all rough divisors at $T$ of
+$L(dv)$ are ordered by divisibility, so every such divisor $e>d$
+has the form $da$ with $a>1$ dividing $s_{M_d+1}(v)$. Conversely $da$
+is rough at $T$ exactly when $a$ is rough at $M_d$, since
+$P^-(d)>T/d\ge M_d\ge P^-(a)$ and $aP^-(a)$ is integral.
+
+Let $C_B$ count positions in $I\setminus E$ having no divisor in
+$\mathcal D_B(T)$. By disjointness the number of pairs $(d,v)$ with
+$d\in\mathcal D_B(T)$, $v\in J_d$, and $dv\notin E$ is $T-|E|-C_B$.
+Counting all pairs by \eqref{eq:norm-reciprocal}, then subtracting,
+gives
+\begin{equation}\label{eq:norm-exceptions}
+ \begin{aligned}
+  \sum_{d\in\mathcal D_B(T)}\#\{v\in J_d:dv\in E\}
+      &= |E|+C_B+O\!\left(\frac{T\log(2B)}{\log T}\right),\\
+  C_B&\le\#\{m\in I:L(m)<T/U\}
+                 +O\!\left(\frac{T\log(UB)}{\log T}\right)
+                 \qquad(2\le U\le T),
+ \end{aligned}
+\end{equation}
+where the second bound uses \eqref{eq:norm-cover}.
+
+Suppose now both limits in \eqref{eq:norm-limits} hold. We prove
+\begin{equation}\label{eq:norm-transfer}
+ \sum_{d\in\mathcal D_B(T)}\frac{1}{d}
+          \left(\frac{f(n_d,M_d)}{M_d}+\Delta(n_d,M_d)\right)=o(1)
+ \qquad\text{uniformly for }1\le B\le T.
+\end{equation}
+It suffices to consider $B=1$ by nonnegativity. We have $|E|=o(T)$ by
+\eqref{eq:norm-threshold}. In \eqref{eq:norm-exceptions}, taking
+$U=T^\xi$ for any fixed $0<\xi<1$ and then letting $\xi\downarrow0$
+shows that $C_1=o(T)$ by logarithmic convergence. Thus there are
+$o(T)$ pairs above $E$.
+
+The number of distinct local labels below $cM_d$ is at most $cM_d$.
+Every local position with $s_{M_d}(v)\ge cM_d$ satisfies
+$L(dv)\ge cdM_d\ge cT/2$. Such pairs above $I\setminus E$ number
+$o(T)$ by disjointness and \eqref{eq:norm-threshold}. Including the
+pairs above $E$ preserves this count. Weighting each by
+$1/(dM_d)\le2/T$, the weighted sum of the local label counts is at
+most $c\sum_{d\in\mathcal D(T)}1/d+o(1)$. Letting $c\downarrow0$
+proves the first part of \eqref{eq:norm-transfer}.
+
+For the deficit part, it suffices that $\Delta(n,T)\to0$ and
+$|E|=o(T)$. These assumptions still give $C_1=o(T)$ from
+\eqref{eq:norm-exceptions}, since for fixed $\xi>0$ the count of
+$L(m)<T^{1-\xi}$ is at most $T\Delta(n,T)/\xi$.
+Fix $0<\eta<1/10$. The contribution of $d$ with $M_d<T^\eta$ is
+$O(\eta)+o(1)$ by subtracting the reciprocal sums in
+\eqref{eq:norm-reciprocal} with $B=2T^\eta$ and $B=1$, because such
+$d$ satisfy $T/d<M_d+1<2T^\eta$. Among the remaining pairs discard
+those above $E$. Also discard the cases where $M_d$ is prime and
+$L(dv)/d=M_d$, as there are at most two such positions per $d$ by
+divisibility of $v$ by $M_d$. These two exclusions cost $o(T)$ pairs
+by \eqref{eq:norm-exceptions} and \eqref{eq:norm-reciprocal}.
+For every remaining pair, \eqref{eq:norm-label} gives
+$s_{M_d}(v)=L(dv)/d$, so the positive deficit is at most
+\[
+ \frac{\log(T/L(dv))}{\eta\log T},
+\]
+using $M_d\le T/d$ and $\log M_d\ge\eta\log T$. Each original position
+is counted at most once by disjointness. The sum of these bounds is
+at most $T\Delta(n,T)/\eta=o(T)$ for fixed $\eta$. Weight by
+$1/(dM_d)\le2/T$, and let $\eta\downarrow0$. This proves the deficit
+part of \eqref{eq:norm-transfer} and completes
+Theorem~\ref{thm:normalization}.

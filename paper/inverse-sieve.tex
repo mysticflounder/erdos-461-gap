@@ -1,0 +1,532 @@
+% Sources: docs/461/inverse-sieve.md, Theorem 1 (2), Sections 1--2,
+% the first paragraph of Section 3, and Corollary 4;
+% docs/461/progression-criterion.md, Theorem 1 and Sections 2--6.
+% Proof obligations (pen-and-paper scope):
+% - Sample capture and interpolation: proved in Lemma~\ref{lem:inverse-sieve}.
+% - Graph cuts, derivative bound and covering: proved in the same lemma.
+% - Overlap, admissibility, distribution and capture: proved in
+%   Proposition~\ref{prop:polynomial-progression-criterion}.
+% - External inputs: Lopez2026, Theorem 1 (admissibility), Mertens1874
+%   (reciprocal prime sums), and CochranePinner, Theorem 1.1 (local sums).
+% - Foundation2026, Section 5, supplies attribution for the row construction.
+\section{An inverse sieve for prime representatives}\label{app:inverse-sieve}
+
+\begin{lemma}\label{lem:inverse-sieve}
+Fix \(0<\delta<1/2\) and put
+\[
+ D=\lceil 4/\delta\rceil,\qquad \eta=\delta^2/100,\qquad
+ J=\max\{D,\lceil 4/\eta\rceil\},\qquad
+ \epsilon=\frac{\eta}{300000J2^J}.
+\]
+Let \(T\to\infty\) along a sequence on which \(f(n,T)/T\to0\).
+For each prime \(T^\delta<p\le\sqrt T\), choose an integer
+\(r_p\in[0,T]\) with \(p\mid n+r_p\). Fix \(a>0\) and \(b\ge0\)
+with \(a+b\le\epsilon\). In each dyadic block \([P,2P)\), partition
+the primes of this range into at most \(T^b\) groups. For each group
+\(C\), choose an integer \(2\le Q_C\le T^a\) and sets
+\(U_{C,q}\subseteq(\mathbb Z/q\mathbb Z)^2\) at the primes
+\(Q_C<q\le2Q_C\). Write \(L=\log T\) and set
+\[
+\begin{gathered}
+ M_C=\frac{1}{Q_C}\sum_{Q_C<q\le2Q_C}(\log q)|U_{C,q}|,
+ \qquad
+ \theta_C=100\left(\frac{L^2 M_C}{Q_C^2}\right)^{1/3},\\
+ W_p=\frac{1}{Q_C}
+ \sum_{\substack{Q_C<q\le2Q_C\\(p,r_p)\bmod q\in U_{C,q}}}\log q
+ \quad(p\in C).
+\end{gathered}
+\]
+Then the primes with \(W_p\ge\theta_C>0\) have reciprocal sum \(o(1)\),
+uniformly in the representatives, groups and sets along the given
+sequence.
+\end{lemma}
+
+We use a criterion for a family of polynomial progressions. In a
+dyadic block \([P,2P)\), a progression of the required form consists
+of the points \((u_0+k,F(k)/B)\) with \(1\le k\le R\) and
+\(P\le u_0+k<2P\), where \(u_0\) is an integer and \(F\) has integer
+coefficients.
+
+\begin{proposition}\label{prop:polynomial-progression-criterion}
+Use the parameters and sequence of Lemma~\ref{lem:inverse-sieve},
+and put \(R=\lfloor T^\eta\rfloor\). In each dyadic block choose
+a family of at most \(P T^{-\eta+\epsilon}\) progressions with
+\[
+ \deg F\le D,\qquad 1\le B\le\sqrt T,\qquad
+ \max_{\ell}|[k^\ell]F|\le T^3
+\]
+and \(B\) an integer. Then the primes \(T^\delta<p\le\sqrt T\)
+whose points \((p,r_p)\) lie on the chosen progressions have
+reciprocal sum \(o(1)\).
+\end{proposition}
+
+\begin{proof}[Proof of Lemma~\ref{lem:inverse-sieve}]
+The primes in \(Q<q\le2Q\) divide \(\binom{2Q}{Q}\le4^Q\), so
+\(\sum_{Q<q\le2Q}\log q\le Q\log 4\). In a dyadic block with
+\(P>T^\delta/2\), this gives reciprocal sum \(O_\delta(1/L)\)
+for the primes of the specified range. There are \(O(L)\) such
+blocks, giving reciprocal sum \(O_\delta(1)\) over the range.
+
+Fix a nonempty subset \(A\) of the selected primes from one group and
+write \(Q=Q_C\), \(M=M_C\), and \(\theta=\theta_C\). Take
+\(s=\lceil 8M/\theta\rceil\) independent uniform points of \(A\)
+with replacement. A listed pair occupied by a fraction \(v\) of
+\(A\) contributes \(v(1-v)^s\le1/(s+1)\) to the expected fraction
+missed in this pair. Summing with weights \((\log q)/Q\) gives a
+sample whose average missed weight is at most \(M/(s+1)\le\theta/8\).
+At least half the points of \(A\) therefore agree with sampled
+points modulo primes \(q\) of total logarithm at least \(\theta Q/2\).
+
+Put \(d=\lceil2\sqrt s\rceil\) and \(N=(d+1)(d+2)/2>2s\). Since
+\(M\ge\theta\), we have \(s\le 9M/\theta\) and \(d\le3\sqrt s\).
+Thus
+\[
+ 6dL\le54L\sqrt{M/\theta}=\frac{54}{1000}\theta Q<\theta Q/2,
+ \qquad d=O(Q/L),
+\]
+where the last bound uses \(\theta\le W_p\le\log4\).
+With \(H_0=T^{3d}\), the \((H_0+1)^N\) polynomials on the
+\(N\) monomials of degree at most \(d\) with coefficients from
+\(0\) to \(H_0\) have at most \((1+NH_0T^d)^s<H_0^{2s}\)
+evaluation vectors on the sample for large \(T\). Both coordinates
+are in \([0,T]\), and \(N<T^{2d}/2\) for large \(T\).
+The difference between two polynomials with equal vectors is
+nonzero, vanishes on the sample, and has absolute value at most
+\(NH_0 T^d\le e^{6dL}\) at each point of \(A\). At each of the
+points with the stated modular agreements its value is divisible by
+a product of distinct primes of size at least \(e^{\theta Q/2}\).
+It consequently vanishes on at least half of \(A\).
+
+Repeat this step on the remaining points of each group for at most
+\(\lceil3\log_2 L\rceil\) rounds. In a group at most a fraction
+\(L^{-3}\) of the selected points can remain uncovered. Since the
+abscissas in a group differ by a factor of at most two, the
+uncovered reciprocal sum is at most \(2L^{-3}\) times the
+selected reciprocal sum, hence \(o(1)\).
+
+We now cover the points on these polynomials by the progressions of
+Proposition~\ref{prop:polynomial-progression-criterion}. Set
+\(H=T^{\delta/2}\), so \(R<H\). Consider one real irreducible factor
+\(G\) of degree \(h\) of a polynomial in \([P,2P)\). Factors in
+\(x\) alone cost at most \(h\) discarded abscissas. Factors in \(y\)
+alone cover integer ordinates by at most \(h\) constant
+progressions per interval of \(R\) abscissas. Assume \(G\) depends
+on both variables.
+
+If \(B_0\) is a nonzero polynomial of degree \(O_D(h)\) coprime to
+\(G\), the common zeros have \(O_D(h^2)\) different abscissas.
+Indeed, writing \(u=\deg_y G\) and \(v=\deg_y B_0\), the map
+\((A_0,A_1)\mapsto A_0G+A_1B_0\) with \(\deg_y A_0<v\) and
+\(\deg_y A_1<u\) is injective over \(\mathbb R(x)\).
+Clearing denominators in a relation forces \(G\) to divide the
+cleared \(A_1\), so \(A_1=0\) and then \(A_0=0\). When
+\(v=0\) the domain has no \(A_0\) component. The square matrix of
+this map has a nonzero determinant in \(\mathbb R[x]\) of degree
+\(O_D(h^2)\). At a common
+zero the specialized image consists of polynomials vanishing at
+its ordinate, so its abscissa is a root of the determinant.
+
+On a graph \(y=g(x)\) of \(G=0\) where \(G_y\ne0\), implicit
+differentiation gives \(g^{(j)}=A_j/G_y^{2j-1}\) evaluated on the
+graph, with \(A_1=-G_x\). Put
+\(\mathcal D B_0=G_y(B_0)_x-G_x(B_0)_y\). Then
+\[
+ A_{j+1}=G_y\mathcal D A_j-(2j-1)A_j\mathcal D G_y.
+\]
+Each step increases degree by at most \(2h\), giving
+\(\deg A_{D+2}=O_D(h)\) if this polynomial is nonzero.
+Cut \([P,2P]\) at its endpoints, the roots of \(G(x,0)G(x,T)\),
+and the abscissas of the common zeros of \(G\) and \(G_y\). Add the
+abscissas of common zeros of \(G\) and \(A_{D+2}\) when \(G\)
+does not divide \(A_{D+2}\). There are \(O_D(h^2)\) cuts by the
+determinant bound. The boundary polynomials are nonzero since \(G\)
+is irreducible and depends on \(x\). Between cuts, the ordered
+roots in \((0,T)\) give at most \(h\) smooth graphs. The implicit
+function theorem gives their local continuations, and on any
+compact subinterval a limiting root stays in \((0,T)\) and is
+simple. Thus no graph ends or crosses another within an interval
+between cuts. On each graph \(g^{(D+2)}\) is identically zero or
+never vanishes, so \(g^{(D+1)}\) is monotone.
+
+Discard the selected points within distance \(H\) of any cut,
+costing \(O_D(h^2 H)\) points because the abscissas are distinct
+integers. For an \(x\) farther than \(H\) from the cuts, put
+\(j=D+1\). If \(g^{(j)}(x)\ne0\), monotonicity gives a one-sided
+interval \([u,u+H]\) ending or beginning at \(x\) on which
+\(g^{(j)}\) has constant sign and absolute value at least
+\(|g^{(j)}(x)|\). The \(j\)-fold finite difference with step
+\(H/j\) at \(u\) is bounded in absolute value by \(2^j T\).
+Repeated integration represents it as the integral of \(g^{(j)}\)
+over the \(j\)-fold cube of side \(H/j\) evaluated at \(u\) plus
+the sum of the integration variables. Thus, including when the
+derivative vanishes,
+\[
+ |g^{(D+1)}(x)|\ll_D T H^{-(D+1)}.
+\]
+
+Partition the block into intervals of \(R\) consecutive integer
+abscissas, allowing a shorter last interval, and write \(x=u_0+k\).
+For a given factor, surviving abscissas in an interval lie between
+the same consecutive cuts since \(R<H\). Every abscissa between
+the first and last survivors is farther than \(H\) from the
+cuts. On each graph, interpolate at \(m\) points where \(m\) is
+the smaller of the number of survivors and \(D+1\). By Cramer's
+rule the interpolant is \(F(k)/B\), with integer coefficients
+in \(F\), and
+\[
+ 1\le B=\prod_{i<j}|k_j-k_i|\le R^{D(D+1)/2},\qquad
+ \max_\ell |[k^\ell]F|\le(D+1)!\,T R^{D(D+1)/2}.
+\]
+Here the powers in the Vandermonde matrix are bounded by
+\(R^\ell\) in column \(\ell\) and its ordinate column by \(T\).
+If there is another survivor then \(m=D+1\). Rolle's theorem
+applied \(D+1\) times to the interpolation remainder after
+subtracting the appropriate multiple of
+\(\prod_{i=1}^{D+1}(k-k_i)\) yields
+\[
+ |B g(u_0+k)-F(k)|\ll_D
+ T H^{-(D+1)} R^{(D+1)(D+2)/2}=o(1).
+\]
+Indeed, \(\delta(D+1)\le5\), \(\delta(D+2)\le11/2\),
+and \((D+1)\delta/2\ge2\), so
+\(\eta(D+1)(D+2)/2\le11/80\). These inequalities also give
+\(B\le\sqrt T\) and coefficient bound \(T^3\) for large \(T\).
+The numerator of the remainder is an integer at a survivor and
+hence is zero. This gives at most \(h\) progressions per interval
+for \(G\).
+
+Summing \(h^2\) over the factors of a polynomial of degree \(d\)
+gives at most \(d^2\). With \(d=O(T^a/L)\) and the group and round
+bounds, the discards per dyadic block number at most
+\(O_\delta((\log L)T^{b+2a}H)\). Over all blocks their total
+reciprocal sum is
+\(O_\delta(L(\log L)T^{b+2a-\delta/2})=o(1)\), since
+\(b+2a\le2\epsilon<\delta/2\). Summing \(h\) over the factors
+gives at most \(d\), so there are at most
+\[
+ O_\delta\!\left(T^{a+b}\frac{\log L}{L}(1+P/R)\right)
+ \le P T^{-\eta+\epsilon}
+\]
+progressions per dyadic block for large \(T\). Here
+\(a+b\le\epsilon\) and \(P>T^\delta/2\). The proposition bounds
+their reciprocal sum by \(o(1)\). Each bound is independent of
+the chosen groups and representatives along the given sequence.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:polynomial-progression-criterion}]
+Let \(\mathcal E_{\rm rad}\) be the positions whose product of
+distinct prime divisors below \(T\) exceeds \(T\). This product
+divides the smooth component. A smooth component exceeding \(T\)
+cannot occur at two positions since it divides the difference of
+the positions. Thus \(|\mathcal E_{\rm rad}|\le f(n,T)=o(T)\).
+
+We use the following consequence of L\'opez's agreement
+theorem \cite[Theorem 1]{Lopez2026}. For each fixed \(\beta>0\)
+and \(K\ge2\), the reciprocal sum of primes \(T^\beta<q<T\)
+dividing \(B'n-A'\) tends to zero uniformly over
+\[
+ 1\le B'\le\sqrt T,\qquad |A'|\le T^K,\qquad
+ \gcd(A',B')=1.
+\]
+Otherwise a fixed positive reciprocal sum along a subsequence
+would give \(f(n,T)\gg T\). We also use Mertens' reciprocal prime
+sum \cite{Mertens1874}. In particular
+\(\sum_{T^u<q\le T^v}1/q\to\log(v/u)\) for fixed
+\(0<u<v\).
+
+Suppose a positive reciprocal mass lies on the progressions
+along a subsequence. Set
+\[
+ \rho=\frac{\eta}{30J2^J},\qquad
+ \gamma=\frac{\rho}{1000},\qquad
+ \alpha=\gamma^2,\qquad \alpha'=\alpha+\alpha^2.
+\]
+Partition \([\delta,1/2]\) into finitely many intervals of width
+at most \(\gamma/10\), and pass to a subsequence on which one
+interval \([x,x']\) contains exponents of a positive reciprocal
+mass of covered primes. Denote these primes by \(\mathcal B\).
+Put
+\[
+ h=\left\lfloor\frac{1-x-\gamma}{\alpha}\right\rfloor,\qquad
+ \mathcal B_0=\{q:T^\alpha<q\le T^{\alpha'}\},\qquad
+ \mathcal B_1=\{z:T^{2\gamma}<z\le T^{3\gamma}\},
+\]
+with \(q,z\) prime, and let \(\mathcal D\) be the products of
+\(h\) distinct primes from \(\mathcal B_0\). The three prime
+families \(\mathcal B,\mathcal B_0,\mathcal B_1\) are disjoint.
+Expanding the \(h\)-th power of the reciprocal sum on
+\(\mathcal B_0\), the terms with a repeated prime contribute
+\(o(1)\). Hence \(\sum_{e\in\mathcal D}1/e\to
+(\log(\alpha'/\alpha))^h/h!>0\). For \(p\in\mathcal B\) and
+\(e\in\mathcal D\),
+\begin{equation}\label{eq:inverse-pe-range}
+ T^{1-1.1\gamma}\le pe\le T^{1-0.8\gamma}.
+\end{equation}
+This follows from \(h\alpha>1-x-\gamma-\alpha\) and
+\(h\alpha'\le1-x-\gamma+\alpha\).
+
+\medskip
+\noindent\textit{Overlap and admissible products.}
+At a uniform position \(i\), let \(H_0\) and \(H_{\mathcal B}\)
+count the prime divisors of \(n+i\) in \(\mathcal B_0\) and
+\(\mathcal B\), respectively. Set
+\[
+ m_0=\min\{2h+2,\lfloor(1-\gamma/3)/\alpha'\rfloor\},
+ \qquad m_2=2h+2-m_0.
+\]
+Then \(m_0\alpha'<1\) and \(m_2\alpha'+2x'\le1\). For
+\(m_2=0\) the latter follows from \(x'\le1/2\). For \(m_2>0\)
+it follows from
+\[
+ m_2\alpha'+2x'\le
+ 2(1-x-\gamma+\alpha)+3\alpha'-(1-\gamma/3)+2x'<1.
+\]
+Consequently \(\mathbb E H_0^{m_0}\),
+\(\mathbb E H_0^{m_2}H_{\mathcal B}^2\), and
+\(\mathbb E H_{\mathcal B}^2\) are bounded. Upon expansion each
+product \(d\) of distinct primes in a term is at most \(T\)
+and has divisibility probability at most \(2/d\). Grouping
+repeated slots gives finitely many products of bounded
+reciprocal sums. Cauchy--Schwarz bounds
+\(\mathbb E H_0^{h+1}H_{\mathcal B}\) by the square root of
+the product of the first two moment bounds. On \(H_0\le K_0\)
+apply Cauchy--Schwarz to \(\mathbf 1_{\mathcal E_{\rm rad}}\)
+and \(H_{\mathcal B}\), and on \(H_0>K_0\) bound
+\(\binom{H_0}{h}\) by \(H_0^{h+1}/K_0\). We obtain
+\begin{equation}\label{eq:inverse-overlap}
+ \mathbb E\!\left[\mathbf 1_{\mathcal E_{\rm rad}}
+          \binom{H_0}{h}H_{\mathcal B}\right]
+ \ll K_0^h\sqrt{|\mathcal E_{\rm rad}|/T}+K_0^{-1}.
+\end{equation}
+The expectation is \(o(1)\) by taking \(T\to\infty\) and
+then \(K_0\to\infty\).
+
+Assign each \(p\in\mathcal B\) to one progression containing
+\((p,r_p)\). Given its parameters \((u_0,F,B)\), write
+\(A_*=Bn+F(-u_0)\) and call \(e\in\mathcal D\) admissible if
+\(\gcd(e,BA_*)=1\). The reciprocal mass of inadmissible \(e\)
+is \(o(1)\) uniformly in nonempty progressions. Indeed,
+\(|u_0|\le2P+R\), so \(|F(-u_0)|\le T^{D+4}\) for large \(T\).
+The primes \(q\in\mathcal B_0\) dividing \(B\) contribute
+\(O(T^{-\alpha})\), since \(B\le\sqrt T\) and each such
+\(q>T^\alpha\). For the other primes dividing \(A_*\), set
+\(g=\gcd(B,F(-u_0))\) and use the agreement theorem with
+\(A'=-F(-u_0)/g\), \(B'=B/g\), \(\beta=\alpha\), and \(K=D+4\).
+This also applies when \(F(-u_0)=0\), with the reduced
+denominator equal to one. For any inadmissible \(e\),
+one prime comes from these sets and the other \(h-1\) slots
+cost a bounded reciprocal sum. As \(\sum_{p\in\mathcal B}1/p=O(1)\),
+the admissible assigned pairs \((p,e)\) retain a positive
+total reciprocal mass \(\sum 1/(pe)\).
+
+\medskip
+\noindent\textit{Distribution on one progression.}
+Fix a progression, an admissible \(e\) and a sign
+\(\sigma\in\{1,-1\}\). Put \(u=u_0+k\), and let \(I\) be
+the interval of integers \(1\le k\le R\) with \(P\le u<2P\).
+For \(\gcd(u,e)=1\) let \(v=v(k)\) be the representative
+in \([0,e)\) of \(-\sigma(Bn+F(k))(Bu)^{-1}\bmod e\).
+For any integer \(1\le Q\le T^{12\gamma}\) coprime to \(e\)
+and any function \(G(k,v)\) of residues modulo \(Q\) with
+\(|G|\le1\), we prove
+\begin{equation}\label{eq:inverse-distribution}
+ \sum_{\substack{k\in I\\(u,e)=1}}
+ \left(G(k,v)-\frac{1}{Q}\sum_{y\bmod Q}G(k,y)\right)
+ \ll R T^{-\rho/2}
+\end{equation}
+in absolute value. We need this only for blocks meeting
+\(\mathcal B\). For each such block,
+\eqref{eq:inverse-pe-range} and \(p\le\sqrt T\) give
+\(T^{0.49}\le e<T\).
+
+Factor \(e=e_1\cdots e_J m\) into pairwise coprime factors
+with \(e_j\le T^{\eta/2}\) and
+\(T^{\eta/3}\le m\le T^{\eta/2}\). To do so, multiply
+primes into \(m\) until reaching its lower bound. Each prime
+is at most \(T^{\alpha'}\), with \(\eta/3+\alpha'<\eta/2\).
+Then fill the other factors greedily to the upper bound.
+Each completed factor before the last is larger than
+\(T^{\eta/2-\alpha'}\) and \(J(\eta/2-\alpha')>1\), so the
+remaining primes fit, allowing factors of value one.
+
+Split \(k=k_0+Qt\) into residue classes modulo \(Q\) and put
+\(X=R/Q\). For \(y\bmod Q\), expand the indicator
+\(v\equiv y\bmod Q\) on \(0\le v<e\) in additive characters
+of \(\mathbb Z/e\mathbb Z\), indexed by \(0\le l<e\).
+The constant coefficient is \(1/Q+O(1/e)\), and the
+coefficient at \(l\ne0\) is at most \(1/(2|lQ|_e)\) in
+absolute value, by the geometric sum on that residue
+class. Here \(|\cdot|_e\) is the least absolute residue.
+The total absolute weight at nonzero frequencies is
+\(O(\log(2e))\). For \(d\mid e\), the weight at nonzero
+multiples of \(d\) is \(O(\log(2e)/d)\) since multiplication
+by \(Q\) permutes those residues. The frequencies with
+\(\gcd(l,m)>T^{\eta/30}\) thus cost
+\(O(2^h T^{-\eta/30}\log(2e))\) in total weight.
+
+For any remaining nonzero frequency, the summand including
+the unit test decomposes by the Chinese remainder theorem
+into bounded periodic factors of \(t\) of periods
+\(e_1,\ldots,e_J,m\). Put \(L_1=\lfloor T^{\eta/(30J)}\rfloor\).
+For \(U\) of period \(c\) with \(|U|\le1\), and \(V\) bounded
+by one and supported on an interval of length \(O(X)\), use
+the inequality
+\[
+ \left|X^{-1}\sum_t U(t)V(t)\right|^2
+ \ll L_1^{-1}+\frac{1}{L_1}\sum_{1\le d<L_1}
+ \left|X^{-1}\sum_t V(t+cd)\overline{V(t)}\right|
+ \qquad(cL_1\le X).
+\]
+Indeed average the sum over shifts \(c,2c,\ldots,L_1c\),
+use periodicity of \(U\), and apply Cauchy--Schwarz on the
+union of the translated supports, which lies in an interval
+of length \(O(X)\). Expanding the squared sum gives this
+inequality, with the diagonal bounded by \(O(L_1^{-1})\).
+We apply it \(J\) times to remove the factors of periods
+\(e_j\), since \(e_jL_1\le X\) by the bounds on \(Q\) and
+\(e_j\). Each remaining periodic factor retains its period
+after shifting and multiplication. The summation interval
+becomes the intersection of its translates, still of length
+\(O(X)\).
+
+After the \(J\) steps, let \(m_*\) be the product of primes
+dividing \(m\) but not \(l\prod_{j=1}^J d_j\), where the
+shifts are \(e_jd_j\) with \(1\le d_j<L_1\).
+Since \(m\) is squarefree,
+\[
+ m_* \ge T^{\eta/3-2\eta/30}.
+\]
+At \(\ell\mid m_*\) the initial local phase is a polynomial
+of degree at most \(D-1\) plus a nonzero multiple of
+\(1/(t-t_\ell)\), where \(t_\ell\) is the root of \(u\)
+modulo \(\ell\). The slope is \(Q\ne0\) in \(\mathbb F_\ell\),
+the numerator at the pole equals \(A_*\ne0\) in
+\(\mathbb F_\ell\), and the character coefficient is nonzero
+because \(\ell\nmid l\). The differences annihilate the
+polynomial since \(J\ge D\). Successive differences of the
+reciprocal have leading coefficient at infinity
+\((-1)^J J!\prod_j e_jd_j\) at \(t^{-J-1}\).
+Indeed a difference of step \(s\) sends a leading term
+\(c t^{-j}\) to \(-js c t^{-j-1}\) plus smaller powers.
+Here all shifts are nonzero modulo \(\ell\) and
+\(\ell>T^\alpha>J\), so this coefficient is nonzero.
+
+The remaining rational function tends to zero at infinity
+and has only simple split poles. There is at least one pole
+by the nonzero leading coefficient at infinity. For \(r\)
+distinct simple poles, the complete additive sum off the
+poles has absolute value at most
+\((2r-1)\sqrt{\ell}\) by \cite[Theorem 1.1, (1.7), (1.12),
+(1.13)]{CochranePinner}. In this application the sum is over
+\(\mathbb F_\ell\), the pole contribution in their parameter
+\(L\) is \(2r\), the polynomial part is zero, and the simple
+poles exclude the exceptional form \(c+g^\ell-g\). The
+translated unit tests remove at most \(2^J\) additional
+residues. The local normalized sum is therefore
+\(O_J(\ell^{-1/2})\) at each \(\ell\mid m_*\), while the
+other local normalized sums are bounded by one.
+
+By the Chinese remainder theorem the normalized complete
+average modulo \(m\) is \(O_{J,h}(m_*^{-1/2})\).
+Splitting the summation interval into full periods and a remainder
+shows that the sum normalized by \(X\) is
+\[
+ O_{J,h}(m_*^{-1/2}+m/X)\ll T^{-\eta/8}.
+\]
+Taking the \(J\) square roots in the differencing inequality
+bounds the original normalized sum by \(O(T^{-\rho})\).
+For each fixed \(y\), summing the Fourier weights now gives
+the bound \(O(X T^{-\rho}\log(2e)+X/e)\), with the
+discarded frequencies included in this bound. Summing over
+the \(Q\) choices of \(k_0\) gives \(QX=R\), and the \(Q\)
+choices of \(y\) cost at most \(T^{12\gamma}\). Since
+\(e\ge T^{0.49}\) and \(\gamma=\rho/1000\), the resulting
+bound is \eqref{eq:inverse-distribution}.
+
+\medskip
+\noindent\textit{Rows with an additional prime.}
+The construction of these rows follows the auxiliary
+factor method of \cite[Section 5]{Foundation2026}. Fix
+\(P,e\) and put \(M=\lfloor T/(16Pe)\rfloor\). In a dyadic
+block meeting \(\mathcal B\), \eqref{eq:inverse-pe-range}
+gives \(T^{0.8\gamma}\ll M\ll T^{1.1\gamma}\) since such
+a block has \(P\le p<2P\) for some \(p\in\mathcal B\).
+For a progression, an admissible \(e\) and one sign, set
+\[
+ H_j=\#\{z\in\mathcal B_1:z\nmid Bu,\
+            z\mid Bn+F(k)+\sigma Bu(v+ej)\},
+ \qquad
+ Z_s=M^{-1}\sum_{M\le j<2M} H_j^s\quad (s=1,2).
+\]
+For each fixed unit parameter \(k\), compare with independent
+uniform residues of \(v\) modulo \(z\in\mathcal B_1\).
+Write \(\mu=\sum_{z\in\mathcal B_1}1/z\to\log(3/2)\),
+\(\mu_1=\mu\), and \(\mu_2=\mu+\mu^2\). The excluded primes
+\(z\mid Bu\) contribute \(O(T^{-2\gamma})\) to \(\mu\)
+since \(Bu\le 2P\sqrt T\). For each \(j\) the remaining
+indicators are independent with means \(1/z\). The means
+of \(H_j^s\) differ from \(\mu_s\) by \(O(T^{-2\gamma})\)
+because \(\sum_{z\in\mathcal B_1}1/z^2\ll T^{-2\gamma}\).
+Their second moments are bounded by the fourth moment
+bound for \(H_j\), obtained by grouping repeated prime slots
+in the expansion.
+
+For different \(j,j'\) the difference \(|j-j'|<M\) is less
+than every \(z\in\mathcal B_1\). Since \(\gcd(z,e)=1\), the
+same prime requires different residues of \(v\) at the two
+rows. When expanding \(H_j^s H_{j'}^s\), terms from disjoint
+prime sets factor and terms with a shared prime vanish.
+Thus the covariance is nonpositive. Uniformly in \(k\),
+the comparison model gives
+\[
+ \mathbb E[(Z_s-\mu_s)^2]\ll M^{-1}+T^{-2\gamma}.
+\]
+
+In the actual model expand \((Z_s-\mu_s)^2\) into terms
+using at most four primes from \(\mathcal B_1\).
+Each term is a bounded function of \(k,v\) modulo the
+squarefree product \(Q\le T^{12\gamma}\) of its primes,
+which is coprime to \(e\). The sums over one or two row
+indices have the corresponding normalizing factors.
+There are at most \(T^{3\gamma}\) choices per prime slot,
+so the absolute coefficients sum to \(O(T^{12\gamma})\).
+The uniform comparison terms in \eqref{eq:inverse-distribution}
+are precisely the independent uniform residues modulo
+these primes. Applying that estimate to each term yields
+\[
+ \sum_{\substack{k\in I\\(u,e)=1}}(Z_s-\mu_s)^2
+ \ll R(M^{-1}+T^{-2\gamma}+T^{12\gamma-\rho/2})
+ \ll R T^{-0.8\gamma}.
+\]
+Combining the two signs and \(s=1,2\), at most
+\(O(R T^{-0.8\gamma})\) unit parameters fail either
+\(Z_1\ge\mu/2\) or \(Z_2\le2+\mu_2\) for at least one sign.
+For each \(e\) and dyadic block, sum this bound over the
+progressions for which \(e\) is admissible. This discards
+at most \(O(P T^{\epsilon-0.8\gamma})\) assigned primes.
+Summing \(1/(pe)\) over the discards, the at most \(O(\log T)\)
+blocks cost \(O((\log T)T^{\epsilon-0.8\gamma})=o(1)\)
+because \(\sum_{e\in\mathcal D}1/e=O(1)\) and
+\(\epsilon=\gamma/10\).
+
+For each remaining assigned pair choose \(\sigma=1\) if
+\(r_p\le T/2\) and \(\sigma=-1\) otherwise. Then the distinct
+integers
+\[
+ i_j=r_p+\sigma p(v+ej),\qquad M\le j<2M,
+\]
+are in \([1,T]\) since \(0<p(v+ej)<2peM\le T/4\).
+The prime \(p\) divides \(n+i_j\) by its representative,
+and \(e\) divides \(n+i_j\) by the choice of \(v\) and
+\(F(k)=Br_p\) with \(\gcd(e,B)=1\). Each prime counted in
+\(H_j\) divides \(n+i_j\) as it does not divide \(B\).
+Cauchy--Schwarz shows that at least \(M Z_1^2/Z_2\gg M\)
+rows have such a prime. These rows lie in \(\mathcal E_{\rm rad}\)
+by \(pez\ge T^{1-1.1\gamma+2\gamma}>T\) and the three
+disjoint prime ranges. Thus each surviving pair contributes
+\(\gg M/T\gg1/(pe)\) to the expectation in
+\eqref{eq:inverse-overlap}. The multiplicity there counts
+all pairs with \(p,e\mid n+i\) at position \(i\).
+The surviving reciprocal mass is bounded below, contradicting
+\eqref{eq:inverse-overlap} and proving the proposition.
+\end{proof}

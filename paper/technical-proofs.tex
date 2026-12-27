@@ -1,0 +1,632 @@
+% Source: gap-escape-profile.md, SHA-256 7a50954e86ea28415da3ad6282171a609b13217ba4e217c6feaed0b603234df9
+\section{Cancellation for subset-sum profiles}\label{app:profile}
+
+Write \(L=\log T\), \(W=\log L\), \(A=W^2\), and \(x(p)=(\log p)/A\) for primes \(p\). Use natural logarithms. Fix a constant \(\xi>0\). Take integers \(j\) tending to infinity with \(j\le W\) and set \(D=e^j\). For a finite indexed collection \(X\) of points of \([1,D]\) write \[G_X(t)=\sum_{\substack{R\subseteq X\\(1-\epsilon)j\le |R|\le 2j}}
+     \psi\left(t-\sum_{x\in R}x\right).\] Subsets refer to indices and each occurs once. We use a real function \(\psi\in C^\infty_c(\mathbb R)\) with \[\int_{\mathbb R} t^a\psi(t)\,dt=0\qquad(a=0,\ldots,m-1). \tag{1}\]
+
+\textbf{Proposition 1.} For every \(0<\delta<1\) there exist \(\epsilon,c>0\) and an integer \(m\ge1\) such that for every \(\psi\) as in (1), \[\mathbb E\left[\mathbf1_{\{|X|\ge(1+\delta)j\}}\sup_{t\in\mathbb R}|G_X(t)|\right]
+ \ll_{\delta,\xi,\psi} D^{-c}. \tag{2}\] Here one may take either of the following laws.
+
+\begin{itemize}
+\tightlist
+\item
+  \(X\) is a Poisson point process of intensity \(dx/x\) on \([1,D]\).
+\item
+  \(X\) consists of the \(x(p)\in[1,D]\) for the distinct primes \(p\) dividing \(a+bu\). Here \(a\) is any integer, \(b\) is an integer coprime to the primes in the range, and \(u\) is uniform on an interval of \(N\) consecutive integers with \(\log N\ge A D^{1+\xi}\). Divisibility of zero has its usual meaning.
+\end{itemize}
+
+Either endpoint of the range can be open. The constants \(\epsilon,c,m\) are independent of \(\xi\), and any smaller positive \(\epsilon\) is allowed. Uniformly in the choice, we may also restrict \(|R|\) to any fixed collection of integers in the indicated range, including a single cardinality. The collection may depend on \(j\). The moment argument uses only the bounds on \(|R|\), and the couplings preserve the indices of subsets when they succeed.
+
+The argument uses high even moments of a signed sum. In a term of such a moment, the prime factors carry binary vectors recording which of the subsets contain them. A small span of vectors reduces the number of possible terms. A large span permits the use of the cancellations in (1).
+
+\subsection{Smooth logarithmic intervals}\label{app:profile-1}
+
+First consider the Poisson law. Fix a small constant \(\gamma>0\) to be chosen in Section~\ref{app:profile-3} and put \(s=\lceil\gamma j\rceil\). We may replace the points on \([1,e^s)\) by an independent random collection \(X_0\) on that interval satisfying \[\mathbb E\,B^{|X_0|}\ll_B \exp((B-1)s)\qquad(B>1). \tag{3}\] This includes the original process by the generating function of a Poisson variable. In this version the constant in (2) may also depend on the bounds in (3).
+
+Choose a nonnegative smooth function \(\chi\) supported in \([-1,1]\) with \(\sum_{\ell\in\mathbb Z}\chi(u-\ell)=1\). One can divide a smooth bump positive on \((-1,1)\) by the sum of its translates. In particular \(\int\chi=1\). For \(\ell=s+1,\ldots,j-1\) use independent Poisson processes of intensities \[\chi(\log x-\ell)\,\frac{dx}{x}.\] Each has mean count one. Use also an independent residual process on \([e^s,D]\) with intensity the difference from \(dx/x\). This difference is nonnegative and has total mass at most two. These processes together realize the required law, as can be seen by multiplying the generating functions of counts on disjoint sets. Add the residual points to \(X_0\), calling the resulting collection \(Z\). It still satisfies (3) with changed constants. Condition on \(Z\) and on the counts \(n_\ell\) of the other processes. Their points are independent, with individual densities \[\rho_\ell(x)=e^{-\ell}\rho(e^{-\ell}x),\qquad
+ \rho(u)=\chi(\log u)/u\] on \(u>0\), extended smoothly by zero. The \(d\)th derivatives are bounded by \(C_d e^{-(1+d)\ell}\).
+
+\subsection{Integrating a term of the moment}\label{app:profile-2}
+
+Let \(k\) be a fixed even integer. For a compactly supported smooth \(G\), \[\sup |G|^k\le k\int |G|^{k-1}|G'|
+ \le (k-1)\int |G|^k+\int |G'|^k .\] Use this for \(G_X\) and expand each integral on the right. The two expansions have the same form, with test function \(\phi=\psi\) or \(\psi'\). Both satisfy (1) by integration by parts. In a term there are \(k\) subsets. Each point \(x\) determines a column \(b_x\in\{0,1\}^k\) recording membership in these subsets. The vector of the \(k\) arguments of \(\phi\) is \[t\mathbf 1-\sum_x b_x x,\qquad \mathbf 1=(1,\ldots,1).\]
+
+For \(\ell=j-1,\ldots,s+1\) let \(V_\ell\) be the real span of \(\mathbf1\) and the columns from intervals with index at least \(\ell\), excluding \(Z\). Set \[r_\ell=\dim V_\ell-1,\qquad
+ d_\ell=\mathbf1_{\{e_i\in V_\ell\text{ for some }1\le i\le k\}},\] where \(e_i\) denotes a coordinate vector. We claim that the absolute value of the conditional expectation of this integrated term is at most \[C_{k,\psi,m}\exp\left(-\sum_{\ell=s+1}^{j-1}(r_\ell+m d_\ell)\right). \tag{4}\]
+
+Start with \(\mathbf1\) and adjoin independent columns greedily in descending interval order. Condition on all remaining points. The selected points, together with \(t\), parameterize an affine subspace of the argument space with a matrix of full column rank. Where the product of the \(k\) test functions is supported, the parameter set has bounded diameter depending only on \(k\) and the support. Indeed, the finitely many possible matrices all have bounded left inverses. The density bounds for selected points give a factor \(e^{-\ell}\) for each selected column of index \(\ell\). The sum of their indices is at least \(\sum_\ell r_\ell\).
+
+If some \(d_\ell=1\), choose the largest such index \(\ell_0\) and a corresponding \(e_i\). In the parameters just selected there is a direction changing the argument vector at speed \(e_i\) and using only \(t\) and selected points with indices at least \(\ell_0\). Take that as the first direction in a linear change of parameters, with the first coordinate equal to the \(i\)th argument. This uses bounded coefficients and bounded Jacobians by finiteness of the possible matrices. With the other coordinates fixed, all test factors except the \(i\)th are constant. Expand the product of densities in this coordinate at zero through degree \(m-1\). The polynomial integrates to zero against \(\phi\) by (1). The remainder on the support of \(\phi\) costs at most \[C_{k,\psi,m}\,e^{-m\ell_0}\prod_{\text{selected points}} e^{-\ell}.\] The projection of the domain where the test factors are supported also has bounded volume. Since \(\sum_\ell d_\ell\le\ell_0\), this proves (4), including the case of no such direction by the preceding diameter estimate.
+
+\subsection{Counting columns and choosing the parameters}\label{app:profile-3}
+
+For \(z=\exp(a/k)\) with \(a>0\), define \[B(V)=\sum_{b\in V\cap\{0,1\}^k} z^{|b|},\qquad |b|=\sum_i b_i .\] For a span \(V\) as above, with \(r=\dim V-1\), projection on a suitable set of \(r+1\) coordinates is injective on \(V\). Pairing a column with its complement, which also belongs to \(V\), gives \[B(V)\le 2^r(1+e^a). \tag{5}\] Indeed, \(z^u+z^{k-u}\le1+z^k\) for \(0\le u\le k\).
+
+If \(V\) contains no \(e_i\), then \(V^\perp\) has an element with all coordinates nonzero. Each vanishing coordinate would impose a proper subspace and a finite union of such subspaces has zero volume in \(V^\perp\). Complement individual bits for the negative coordinates of this element. The resulting binary vectors satisfy one linear equation with strictly positive coefficients. None of the corresponding subsets properly contains another. A uniform random ordering of the \(k\) coordinates has any particular subset of size \(v\) as an initial segment with probability \(1/\binom{k}{v}\) and can have at most one initial segment in this family. Thus in this case \[B(V)\le e^a\binom{k}{\lfloor k/2\rfloor}\ll e^a2^k/\sqrt{k}. \tag{6}\] For the last bound one can compare the central coefficient with the \(\gg\sqrt k\) coefficients within \(\sqrt k/4\) of the center. Their ratios to it are bounded below by an absolute constant by the consecutive-coefficient formula.
+
+There are \(O_k((j+1)^k)\) possible chains \((V_\ell)\), by nesting and the finiteness of the possible spans. Weight all columns by \(z^{|b|}\). Every term in the expansion has weight at least \(z^{k(1-\epsilon)j}\). For a fixed chain, summing (4) over terms costs at most \[C_{k,\psi,m}\,z^{-k(1-\epsilon)j}
+ (1+z)^{k|Z|}
+ \prod_{\ell=s+1}^{j-1}
+ B(V_\ell)^{n_\ell} \exp(-r_\ell-m d_\ell).\] Here we have relaxed the column requirements to membership in the indicated spans. Take the \(k\)th root to bound the conditional first moment of the supremum, using \((\sum u_i)^{1/k}\le\sum u_i^{1/k}\) for nonnegative terms. The event in (2) is determined by the counts. Majorize its indicator by \(\exp((|Z|+\sum n_\ell-(1+\delta)j)/k)\). Average using (3) and the generating functions of the independent counts. Apart from a factor \(\exp(O_{k,a}(s+1))\) and a polynomial in \(j\), we obtain a product of exponentials with one exponent per interval, bounded by \[\Phi(V)=e^{1/k} B(V)^{1/k}-1
+ -\frac{r+a(1-\epsilon)+(1+\delta)+m d}{k}, \tag{7}\] where \(d\) records the presence of a coordinate vector in \(V\).
+
+Choose \(a\) large enough that \(b=\log(1+e^{-a})<\delta/8\), then \(0<\epsilon<\delta/(8a)\). We show \(\Phi(V)\le-\delta/(4k)\) for every \(V\) if \(m\) and the even integer \(k\) are sufficiently large in this order. By (5), with \(u=r/k\), \[\Phi(V)\le
+ 2^u e^{(1+a+b)/k}-1-u
+ -\frac{a(1-\epsilon)+1+\delta+m d}{k}.\] This is convex in \(u\). At \(u=0\), even omitting the \(m\) term, the coefficient of \(1/k\) in its expansion is \(b+a\epsilon-\delta\). At \(u=1\) the coefficient is \(1+a+2b+a\epsilon-\delta-md\). Thus the desired bound holds when \(d=1\) by taking \(m>10(1+a)\). When \(d=0\), choose a fixed integer \(H>10(1+a)\). At \(u=1-H/k\) the coefficient decreases from its value at \(u=1\) by \(H(2\log 2-1)\). This settles \(r\le k-H\) by convexity. For \(r>k-H\) and \(d=0\), (6) bounds (7) by \[2\exp((1+a+O(1)-\tfrac12\log k)/k)-2+H/k ,\] which also suffices. Fix \(k\) accordingly. Choosing \(\gamma\) sufficiently small absorbs the factor \(\exp(O_{k,a}(s+1))\). This proves (2) with some \(c>0\), including the replacement allowed in (3).
+
+\subsection{Arithmetic transfer}\label{app:profile-arithmetic}
+
+For primes in the interval let \(I_p=\mathbf1_{\{p\mid a+bu\}}\), and compare their joint law with that of independent indicators with probabilities \(1/p\). The prime estimate used here and in the other parts of the argument is \[\sum_{v<p\le w}1/p=\int_v^w\frac{dt}{t\log t}
+       +O_B((\log v)^{-B})\qquad(3\le v\le w,\ B>0). \tag{8}\] It follows by partial summation from the prime number theorem with remainder in the NIST DLMF~\cite[(27.12.5)]{DLMFPNT}. Indeed the error integral is bounded by a constant times \(\int_{\log v}^\infty \exp(-c_0\sqrt t)\,dt\) for a fixed \(c_0>0\), and the boundary errors satisfy the same claimed bound. Either endpoint convention works by changing the sum by \(O(1/v)\). In particular the mean count in the independent model is \(j+O(1)\).
+
+Put \(M=j^2\), and let \(n\) be the number of marked primes. For every set \(S\) of at most \(M\) primes in the range, the probability all are marked differs between these models by at most \(1/N\) by the Chinese remainder theorem. There are at most \((M+1)e^{MAD}\) such sets. Hence in both models \[\mathbb E\binom nM\le \frac{(j+O(1))^M}{M!}+\frac{e^{MAD}}N
+ \le \exp(-\tfrac12 M\log j)\] for large \(j\), since \(M=o(D^\xi)\). On \(n\ge M\) the supremum in (2) is bounded by \(\|\psi\|_\infty 2^M\binom nM\), as every subset used extends to at least one subset of size \(M\). This controls the contribution from these outcomes.
+
+For a set \(R\) with \(|R|<M\), inclusion-exclusion for the event that the set of marks is exactly \(R\) may be stopped at supersets of size \(M-1\), at error at most the sum of the marking probabilities of supersets of size \(M\). Indeed, for a realization containing \(R\), the alternating sum is a partial binomial expansion in the number of further marks, with error bounded by its next term. Summing these errors over \(R\) costs at most \(2^M\mathbb E\binom nM\) in each model. The discrepancy of the retained terms sums to at most \(2^M(M+1)e^{MAD}/N\). Multiplying by the supremum bound \(2^M\|\psi\|_\infty\) for \(n<M\) shows that the two expectations in (2) differ by \(O_\psi(\exp(-\tfrac14 M\log j))\).
+
+It remains to transfer the independent estimate to the arithmetic setting of Section~\ref{app:profile-1}. Retain its points below \(e^s\) as \(X_0\), which satisfies (3) by independence and (8). For \(x(p)\ge e^s\), replace the individual counts by independent Poisson variables of means \(1/p\). One can couple each Bernoulli variable with the corresponding Poisson variable with failure probability \(O(1/p^2)\), by matching their common masses at zero and one. The sum of these bounds is \(O(\exp(-Ae^s))\).
+
+Partition \([e^s,D]\) into at most \(2e^{11j}\) intervals of length at most \(e^{-10j}\). On each, the Poisson mean just obtained and the integral of \(dx/x\) differ by \(O_B(e^{-Bs})\) by (8). Couple the counts by using their common minimum mean and an additional independent Poisson variable for the difference, then sample positions according to the respective laws conditional on these counts. For \(B\) sufficiently large depending on \(\gamma\), the probability of any failure in the two couplings is \(O(e^{-30j})\). Its cost is \(O_\psi(e^{-12j})\) by Cauchy--Schwarz and \(\mathbb E4^n\ll e^{3j}\) in both final laws. On success the count is the same and each point moves by at most \(e^{-10j}\). The supremum changes by at most \(2^n\|\psi'\|_\infty 2j e^{-10j}\), whose expectation is \(O_\psi(e^{-8j})\). This finishes the transfer and Proposition 1.
+
+% Source: gap-escape-transfer.md, SHA-256 9e71f6461a53eba9d765f1abfc7d39f835b1382d1995be6cfb0cbbf8df3d7618
+\section{Arithmetic transfer across the endpoint}\label{app:transfer}
+
+\subsection{The family of divisors}\label{app:transfer-family}
+
+Let \(T\to\infty\) through integers and let \(n=n(T)\ge0\) be integral with \(f(n,T)/T\to0\). Write \[L=\log T,\qquad W=\log L,\qquad A=W^2,\qquad U=L/A,\qquad
+ x(b)=\log b/A,\qquad X_i=s_T(n+i).\] All logarithms are natural. A mark is a prime \(p<T\) with \(x(p)\ge1\). At position \(1\le i\le T\) a mark is actual if it divides \(X_i\). The prime factors of a squarefree product \(h\) of marks are its red marks. We count incidences \(h\mid X_i\) with mass \(1/T\) each, retaining the distinguished primes as part of the data. Set \(t(h)=x(h)-U\). We call \(t\le0\) an underfill and \(t>0\) an overshoot.
+
+Fix \(\lambda\ge4\) and let \(\delta_*=\tfrac13 e^{-\lambda}\), \(\mathcal P=(T^{\delta_*},T^{1/3}]\) on the primes, and \(0<a<\min(\delta_*/3,\epsilon_*/3)\), where \(\epsilon_*\) is the constant of {\hyperref[lem:inverse-sieve]{the inverse-sieve bound}} for \(\delta_*\). Put \(a_0=ae^{-\lambda}\). The set \(\mathcal Q\) consists of the primes in all full blocks \((Q,2Q]\subseteq(T^{a_0},T^a]\) with \(Q\) a power of two. Each prime set has reciprocal sum \(\lambda+o(1)\). The distinguished primes are \(p\in\mathcal P\) and \(q\in\mathcal Q\).
+
+Fix \(0<\tau<1/10\) and put \[\kappa=\tau/10,\quad c=\tau^2/10^5,\quad
+ r_1=\lceil(1-\tau/2)W\rceil,\quad r_2=\lceil(1-\tau/4)W\rceil,\quad
+ B=\lfloor L^\kappa\rfloor .\] Shell \(r\) means \(e^r\le x<e^{r+1}\) for an integer \(r\ge0\). For large \(T\), \(p,q\) are above shell \(r_2-1\). Write \[h=p q d z Z .
+ \tag{1}\] All prime factors in this expression are distinct. Apart from \(p,q\), the red choices are the following.
+
+\begin{itemize}
+\tightlist
+\item
+  The integer \(d\) contains the red marks in shells \(r\ge r_2\). There is no count restriction on \(d\).
+\item
+  The integer \(z\) contains the red marks in shells \(r<r_1\), with at most \(\lceil W^2\rceil\) per shell. Each prime is specified individually.
+\item
+  The product \(Z\) contains the red marks of shells \(r_1\le r<r_2\). Intersect each such shell with the dyadic intervals \((D,2D]\) in prime size. In each intersection, partition the primes in increasing order into batches of \(B\) primes, discarding the last incomplete batch. Choose \(k\) different intersections, with \(\tau W/10\le k\le W\), one full batch \(\mathcal C_j\) from each, and one prime from each batch. Index the chosen intersections in increasing prime order. These are the reserved batches.
+\end{itemize}
+
+Write \(D_j\) for the dyadic left endpoints and \[Z_0=\prod_jD_j,\qquad w_j=\sum_{\ell\in\mathcal C_j}1/\ell,\qquad
+ w=\frac1z\prod_j w_j .\] One template specifies \(p,d,z\), the chosen batches, and a block \(Q\) for \(q\). It leaves \(q\) and the individual batch primes free. Its rounded coordinate is \[t_0=x(p Q d z Z_0)-U,\qquad
+ 0\le t(h)-t_0\le(k+1)(\log2)/A=O(1/W).
+ \tag{2}\] The only further restriction will be \(p\in\mathcal P_d^*\) for sets constructed in Section~\ref{app:transfer-restriction}. They depend on the fixed parameters and \(n,T,d\) alone. In particular, a change of red marks below shell \(r_1\) that preserves the shell caps and squarefreeness never changes this restriction. Neither \(q\) nor any actual prime outside \(h\) is subject to another test.
+
+\subsection{Statements}\label{app:transfer-statements}
+
+\textbf{Theorem 1.} There are sets \(\mathcal P_d^*\subseteq\{p\in\mathcal P:p\nmid d\}\) with \[\sup_d\sum_{\substack{p\in\mathcal P,\ p\nmid d\\p\notin\mathcal P_d^*}}\frac1p=o(1).
+ \tag{3}\] Use the family in Section~\ref{app:transfer-family} with \(p\in\mathcal P_d^*\). Uniformly on templates with \(-W\le t_0\le c\) the total incidence mass is \[(1+o(1))\frac{w}{p d}\sum_{\substack{Q<q\le2Q\\q\nmid d}}\frac1q
+   =(1+o(1))\sum_{h\text{ in template}}\frac1h .
+ \tag{4}\] Consequently this comparison holds for arbitrary nonnegative weights on the templates. If weights distinguish individual \(q\) within a block, the same comparison for nonnegative weights holds with an additional absolute error at most \(e^{-80cA}\) times their supremum on any fixed compact interval of \(t_0\) in \((-\infty,c)\). In both assertions weights are constant over choices inside the reserved batches. The following consequences hold on every such compact interval.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The pushforward of the incidence mass by \(t(h)\) tends weakly on compactly supported tests to \(C\,dt\) throughout \((-\infty,c)\) with the same \(0<C<\infty\) on both sides of zero.
+\item
+  The mass tested against any nonnegative function of the other red primes, omitting \(p,q\) and retaining only the batches in the reserved range, is at most a constant times its expectation for independent inclusion of each mark \(\ell\) with probability \(1/(\ell+1)\). Here one may extend the function nonnegatively off the permitted patterns. The bound persists if one also keeps \(p\) as a separate variable and sums it with weight \(1/p\). The constant may depend on the compact interval and the fixed parameters.
+\item
+  For \(t\le0\) on the compact interval, dropping the shell cap, the conditions on the reserved range and the test \(p\in\mathcal P_d^*\) adds only \(o(1)\) incidence mass. We keep the requirement of distinguished \(p,q\).
+\end{enumerate}
+
+For each \(h\) on these compact intervals there are only \(O_{\lambda,a}(1)\) choices of the distinguished primes, since every such prime exceeds \(T^{a_0}\) and \(\log h=L+O(A)\). A template may carry additional labels on the individual choices below \(r_1\). In particular a bin can contain two different selected primes, counted once as a set or twice as an ordered pair. Formula (4) uses exactly the same multiplicities on the two sides. For the additive error with individual \(q\) weights, take the supremum after summing the weights of all additional labels of the same template and \(q\).
+
+\subsection{\texorpdfstring{A simultaneous restriction on \(p\)}{A simultaneous restriction on p}}\label{app:transfer-restriction}
+
+Fix \(d\) and allow all templates in the range of (4), initially without the test on \(p\). Put \(N=T/(p d Q)\). The definitions give \[N=z Z_0 e^{-A t_0}=T^{o(1)},\qquad
+ Nw\ge (B/2)^k e^{-cA}\ge \exp(900cA).
+ \tag{5}\] Indeed \(\log(zZ_0)\ll W^3 A e^{r_2}=o(L)\), \(WA=o(L)\), and \(k\log(B/2)\ge(\tau^2/100-o(1))A\). In particular \(pd\le T\) for large \(T\) since \(QN\ge T^{a_0}e^{-cA}\). Let \(r_p\) be the least positive integer with \(pd\mid n+r_p\). Put \[y(v)=n+r_p+p d v,\qquad 0\le v<R,\qquad
+ R=\#\{1\le i\le T:p d\mid n+i\}=QN+O(1).\] Then \(r_p\le T\) and \(R\le Q^2\). Define the nonnegative function \[H(v)=\mathbf 1_{\{z\mid y(v)\}}
+       \prod_j\sum_{\ell\in\mathcal C_j}\mathbf 1_{\{\ell\mid y(v)\}},
+ \qquad \zeta=e^{-10cA}.\] It counts exactly the choices of the batch primes satisfying the specified divisibilities in addition to \(z\mid y(v)\). We have \[\frac1R\sum_{v<R}H(v)= w+o(\zeta w),\qquad
+ \frac1R\sum_{v<R}H(v)^2\le 2w .
+ \tag{6}\] For fixed choices the modulus for the first moment is \(zZ\) and that for the second is the least common multiple of two such products. Both are coprime to \(pd\) and at most \(T^{o(1)}\). Counts on the progression have relative error at most \(T^{o(1)}/R=o(\zeta)\) by the full-period count. For the second moment the singleton product \(z\) is imposed only once. The complete-period means therefore sum to at most \(z^{-1}\prod_j(w_j+w_j^2)\), which is \((1+o(1))w\) since \(\sum_j w_j\le W B e^{-Ae^{r_1}}=o(1)\).
+
+For each prime \(Q<q\le2Q\) let \(\mathcal B_q\) consist of the residues \(u\bmod q\) with \[\left|\sum_{\substack{v<R\\v\equiv u\bmod q}}H(v)-Rw/q\right|>\zeta R w/q .\] The disjoint-arc Fourier estimate below, applied with (6), gives \[\sum_{Q<q\le2Q}|\mathcal B_q|\ll \frac{Q(R+Q^2)}{Rw\zeta^2}.
+ \tag{7}\] In detail, for \(S(\alpha)=\sum_{v<R}H(v)e^{2\pi\mathrm i v\alpha}\) the total squared discrepancy about \(S(0)/q\) is
+\[\sum_q q^{-1}\sum_{j=1}^{q-1}|S(j/q)|^2\]
+by orthogonality. The points have separation at least \(1/(4Q^2)\). On disjoint arcs of this length the central value of \(|S|^2\) is at most its arc average plus twice the integral of \(|S S'|\). Summing and using Parseval and \(\|S'\|_2\le2\pi R\|S\|_2\) bounds the discrepancy by \(O((R+Q^2)Rw/Q)\). Each bad residue costs at least \((\zeta R w/(4Q))^2\) by (6).
+
+For \(q\nmid d\) use the lists \[\mathcal U_q=\{(s,b)\bmod q:s\ne0,\ (-n-b)(sd)^{-1}\bmod q\in\mathcal B_q\},\] and use empty lists for \(q\mid d\). Thus \(|\mathcal U_q|\le q|\mathcal B_q|\). Membership of \((p,r_p)\) in a list for \(q\nmid d\) says exactly that the residue of \(v\) selected by \(q\mid y(v)\) is bad. For the inverse sieve put \[M_C=Q^{-1}\sum_{Q<q\le2Q}(\log q)|\mathcal U_q|,
+ \qquad \theta_C=100(L^2M_C/Q^2)^{1/3}.\] By (5), (7) and \(R\sim QN\le(1+o(1))Q^2\), \[\theta_C^3\ll \frac{L^3}{Nw\zeta^2},\qquad
+ \theta_C\le e^{-200 c A}.
+ \tag{8}\]
+
+For each \(p\nmid d\) in \(\mathcal P\) select one of its tests, if any, for which \[\frac1Q\sum_{\substack{Q<q\le2Q\\ (p,r_p)\bmod q\in\mathcal U_q}}\log q
+ \ge\theta_C>0 .
+ \tag{9}\] Here a test allows \emph{all} the choices of \(Q,z\) and the batches in the specified template range. We explain why only a small number of different lists are needed for the selected tests, even though \(z\) can be chosen after \(p\).
+
+For fixed \(n,T,d\) the data \(Q,R,z\), the batches, and the residues of \(n+r_p,pd\) at each prime of \(z\) and of all chosen batches determine \(H\) and the lists. All these primes are at most \(H_*=\exp(A e^{r_2})\). There are \(O(W^3)\) individual primes of \(z\) and at most \(WB\) primes in the batches. Specifying the primes, their grouping and the two residues per prime takes at most \[\exp\!\big(O((W^3+WB)(\log H_*+W))\big)=T^{o(1)}\] choices because \(\kappa<\tau/4\). There are \(O(L)\) possible \(Q\) and at most \(T^{a+o(1)}\) possible \(R\). Grouping by the selected data in each dyadic \(p\)-block thus gives at most \(T^{2a}\) groups for all large \(T\), including a group with empty lists and \(Q=2\) for all other primes. For those primes take the least nonnegative representative of \(-n\bmod p\).
+
+Apply Lemma~\ref{lem:inverse-sieve} to the selected tests in the dyadic blocks. The chosen representatives lie in \([0,T]\) and satisfy \(p\mid n+r_p\), the two size parameters are \(a,2a\) with \(3a<\epsilon_*\), and \(p\le T^{1/3}<\sqrt T\) on \(\mathcal P\). The primes with selected nonempty tests have reciprocal sum \(o(1)\). This is uniform in \(d\), since otherwise one could choose a violating \(d\) along a subsequence and apply the same result to that sequence of groups. Delete just those primes from \(\{p\in\mathcal P:p\nmid d\}\) to form \(\mathcal P_d^*\). This proves (3).
+
+\subsection{Transfer and the overshoot error}\label{app:transfer-error}
+
+Fix a retained template. By (8) and the absence of (9), including the case of empty lists, the bad selected primes \(q\) in this template satisfy \[\sum_{\substack{Q<q\le2Q,\ q\nmid d\\(p,r_p)\bmod q\in\mathcal U_q}}\frac1q
+ \le \frac{e^{-200cA}}{a_0 L}.
+ \tag{10}\] For any other \(q\nmid d\) in the block the sum of \(H(v)\) over \(q\mid y(v)\) is \((1+O(\zeta))Rw/q\). Dividing by \(T\) gives \((1+o(1))w/(pqd)\), uniformly, since \(R\sim T/(pd)\).
+
+For a bad selected prime use the bound \(T/h+1\) on multiples of \(h\) in the original interval. By (2) we have \(h/T\le\exp(cA+O(W))\). Even in the overshoot range, the contribution for this \(q\) is at most \[\left(1+e^{cA+O(W)}\right)\frac{w}{pqd}.
+ \tag{11}\] In particular the loss here is absorbed by (10). A full block has reciprocal prime weight \(\asymp1/L\) by {\hyperref[app:profile-arithmetic]{the prime estimate (8) in the profile note}}, and excluding \(q\mid d\) costs \(O_{a_0}(T^{-a_0})\), since \(\log d\le L+cA\). Equations (10)--(11) give (4). They also bound the contribution of bad primes, on either side of (4), by \(e^{-100cA}\) times the unrestricted harmonic mass of the template. This proves the asserted additive error on any family with bounded total harmonic mass. Such boundedness on compact intervals is proved next.
+
+\subsection{Harmonic sums and the independent model}\label{app:transfer-5}
+
+Let \(D'\) denote the product of all red marks other than \(p,q\), with \(D'=1\) allowed. Temporarily drop all tests other than squarefreeness and the prime ranges. Then \[\mathcal Z=\sum_{D'}\frac{1}{D'}=\prod_{\ell\ \mathrm{mark}}(1+1/\ell)=(1+o(1))U .
+ \tag{12}\] Indeed \(\sum_{\ell\ \mathrm{mark}}1/\ell=\log U+o(1)\) and \(\sum_{\ell\ \mathrm{mark}}1/\ell^2=o(1)\) by the prime estimate and the lower cutoff \(e^A\). Here and below the unrestricted sum over \(D'\) allows all marks, with neither distinguished prime dividing \(D'\) when those primes are chosen. The law with mass \(1/(\mathcal Z D')\) is exactly independent inclusion with probabilities \(1/(\ell+1)\).
+
+For fixed \(D',p\), a bounded interval \(I\) of \(t\) allows \(x(q)\) to range over an interval of length at most \(|I|\). Since \(x(q)\ge a_0 U\), the reciprocal weight of allowed \(q\) is \(O_{a_0}((|I|+1)/U)\). This follows from the same prime estimate, whose error here is \(o(1/U)\). The bound also applies to all blocks intersecting the interval after enlarging it by the error in (2). Summing first over \(q\), then over \(p\), and using (12) gives bounded total harmonic mass. Together with (4) this proves assertion 2, including its version with a separate sum over \(p\). For any upper bound with nonnegative weights and \(t(h)\in I\) one may use the full templates with \(t_0\) in \(I\) enlarged by \((W+1)(\log2)/A\) on both sides. Conversely templates in the interval contracted by this amount count only choices in \(I\). This also justifies the rounding for variable weights by taking the supremum or infimum on the rounding interval.
+
+Include any compact interval cutoff in the test \(b\), so that the oscillation includes the boundary. When a coefficient \(\Phi\) of the template is multiplied by a bounded test \(b(t(h))\), replacing the test by \(b(t_0)\) on a compact interval costs at most the maximum oscillation of \(b\) over distances \((W+1)(\log2)/A\) times the mass with weight \(|\Phi|\) in the enlarged interval. After rounding, (4) has absolute error \(o(1)\) times the harmonic sum with weight \(|\Phi b(t_0)|\). These statements follow by the triangle inequality and apply also to signed tests. No relative estimate for a signed sum after cancellation is needed.
+
+For a bin \(J\) in the lower range let \(\lambda_J=\sum_{x(\ell)\in J}1/\ell\). In the harmonic sum a single free choice there contributes \(\lambda_J\). Two ordered distinct primes there contribute \(\lambda_J^2-\sum_{x(\ell)\in J}\ell^{-2}\), and unordered ones half as much. More generally one sums over distinct choices in each bin, with any prescribed slot labels, before applying (4). Each labeled choice individually still satisfies its hypotheses. In a full bin of width \(2^{-\lceil100r\rceil}\) in shell \(r\), the prime estimate gives \(\lambda_J=(1+o(1))\int_J dx/x\) uniformly. The error \(O((Ae^r)^{-100})\) is smaller than this integral by a factor tending to zero, and \(\max_{x(\ell)\in J}\ell^{-1}/\lambda_J=o(1)\). Thus the two ordered choices have weight \((1+o(1))\lambda_J^2\) there. Short final bins may always use the exact weights or the upper bound \(\lambda_J^2\).
+
+The independent law in (12) is dominated on its squarefree outcomes by \(1+o(1)\) times independent Poisson counts of means \(1/\ell\). The ratio of the two masses at each such outcome is \(e^{\sum 1/\ell}/\mathcal Z=1+o(1)\). For events of the bin counts one can also compare with a Poisson process of intensity \(dx/x\) in the same range. The sum of the absolute errors in all bin means is \[\ll\sum_{r\ge0} (1+e^{r+1}2^{\lceil100r\rceil})(Ae^r)^{-100}=o(1),\] including the short last bins. Couple each pair by using its common smaller mean and an independent extra Poisson count of the difference. With probability \(1-o(1)\) all bin counts agree. This additive comparison concerns events or bounded tests. The exact discrete bounds above remain available for unbounded weights.
+
+For upper bounds on events involving individual reserved primes one may take the supremum over choices inside each prescribed batch before using assertion 2. On the independent side this requires allowing perturbations of each reserved \(x(\ell)\) by at most \((\log 2)/A\), since the batch lies in one dyadic interval. The total displacement is \(O(1/W)\) for the retained patterns.
+
+\subsection{Discarded configurations}\label{app:transfer-6}
+
+Under (12) every shell has expected count \(O(1)\), by the prime estimate. The probability that any of the \(O(W)\) lower shells exceeds \(\lceil W^2\rceil\) is \(o(1)\) by Markov\textquotesingle s inequality and a union bound. The expected count in the reserved range is \(r_2-r_1+o(1)=(\tau/4+o(1))W\) and its variance is at most its mean. Thus the condition on \(k\) fails with probability \(o(1)\).
+
+The discarded incomplete batches have total reciprocal prime weight \(o(1)\). In fact every dyadic interval meeting the reserved range has \(D\ge e^{Ae^{r_1}}/2\) and is split at most once by shell boundaries for large \(T\). The weight is therefore \(O(\sum_D B/D)=o(1)\) over these powers of two. Each dyadic interval has total reciprocal prime weight \(O(1/\log D)\), so the probability of two selected marks in any one such interval is at most \(O(\sum_D(\log D)^{-2})=o(1)\). These estimates verify all the requirements on the reserved range outside probability \(o(1)\). They also give a count \((\tau/2+o(1))W\) in probability above shell \(r_1-1\), since \(\log U-r_1=(\tau/2+o(1))W\).
+
+By the harmonic bound in Section~\ref{app:transfer-5}, all these deletions cost \(o(1)\) in the unrestricted harmonic sum on a compact interval. For the excluded \(p\) sum first over \(q\) as in Section~\ref{app:transfer-5}, then use (3) for each \(D'\) with \(d\) its part in shells \(r\ge r_2\), and finally (12). This also costs \(o(1)\). For \(h\le T\) the incidence mass of any particular product with its distinguished primes is at most \(1/h+1/T\le 2/h\), including on the deleted configurations. This proves assertion 3. We do not charge the excluded \(p\) by this argument on overshoots.
+
+\subsection{The limiting density}\label{app:transfer-7}
+
+It remains to evaluate the unrestricted harmonic mass for \(t(h)\) in a fixed bounded interval \(I\) with closure in \((-\infty,c)\). Put \(u_p=(\log p)/L\), \(v=x(D')/U\) and \(s=1-u_p-v\). The range for \(u_q\) is \(s+I/U\) intersected with the available blocks. Away from \(O_I(1/U)\) neighborhoods of \(a_0,a\) for \(s\), the reciprocal sum of admissible \(q\) is \[\frac{|I|}{U}\frac{\mathbf1_{\{a_0<s<a\}}}{s}+o(1/U),
+ \tag{13}\] where the quotient is set to zero off the indicated interval. This uses the integral of \(du/u\) on \(s+I/U\) in the prime estimate. The omitted end blocks have logarithmic width \(O(1/L)\) in \(u_q\). For fixed \(D'\) the boundary neighborhoods cost \(O_I(1/U)\) in reciprocal \(p\)-weight since \(u_p\ge\delta_*\). In them use the uniform \(O_I(1/U)\) bound for the \(q\) sum. Excluding either distinguished prime dividing \(D'\) costs \(o(1)\) overall because only \(D'\le T e^{O_I(A)}\) can contribute, and each such \(D'\) has \(O_{a_0}(1)\) prime factors above \(T^{a_0}\), each of reciprocal weight at most \(T^{-a_0}\).
+
+After summing over \(p\) and \(D'\), (12)--(13) give the mass \[|I|\,\mathbb E_{\mathcal Z} J(v)+o(1),\qquad
+ J(v)=\int_{\substack{\delta_*<u<1/3\\a_0<1-u-v<a}}
+                 \frac{du}{u(1-u-v)} .
+ \tag{14}\] The expectation uses (12). The replacement of the \(p\) sum by the integral is uniform in \(v\), since the integration interval has at most two endpoints and the integrand and its first derivative there are bounded in terms of the fixed parameters. The function \(J\) is continuous and bounded on \([0,\infty)\) and vanishes for \(v\ge1\).
+
+For each integer \(b\ge1\) independence gives \[\log\mathbb E_{\mathcal Z} e^{-bv}
+ =\sum_{\ell\ \mathrm{mark}}\frac{e^{-b u_\ell}-1}{\ell}+o(1)
+ \longrightarrow\int_0^1\frac{e^{-bu}-1}{u}\,du .\] The expansion error is \(O(\sum_{\ell\ \mathrm{mark}}\ell^{-2})\). The convergence on \(u\ge\rho>0\) uses the prime estimate. The part below \(\rho\) is \(O_b(\rho+1/L)\) by \(\sum_{\ell\le t}(\log\ell)/\ell=\log t+O(1)\) from {\hyperref[lem:prime-sums]{the prime estimates}}. Thus all polynomial expectations in \(e^{-v}\) converge. The continuous function \(J(-\log s)\) on \(0<s\le1\), extended by zero at \(s=0\), is uniformly approximable by polynomials on \([0,1]\). For instance, average its values at \(j/m\) against the binomial probabilities of parameters \(m,s\). The resulting polynomials converge uniformly by uniform continuity and variance at most \(1/(4m)\) for \(j/m\). Consequently \(\mathbb E_{\mathcal Z}J(v)\) converges to a finite constant \(C\).
+
+To see positivity, choose \(u_0\in(\delta_*,1/3)\) and \(s_0\in(a_0,a)\). The point \(v_0=1-u_0-s_0\) lies in \((0,1)\) and \(J\) is positive in a neighborhood of it. Under (12) the event that exactly one prime above \(T^\rho\) is selected and its \(u_\ell\) lies in a smaller neighborhood of \(v_0\) has probability bounded below for every fixed sufficiently small \(\rho>0\). Indeed its probability is the reciprocal sum in the smaller neighborhood times \(\prod_{u_\ell>\rho}(1+1/\ell)^{-1}\) over marks, which has a positive limit. The independent contribution to \(v\) from below this cutoff has expectation at most \(\rho+O(1/L)\). Choose \(\rho\) small enough for Markov\textquotesingle s inequality to keep \(v\) in a closed interval of positivity with probability bounded below.
+
+By Section~\ref{app:transfer-6} the same limit \(C|I|\) holds in (14) with all restrictions imposed. Using (2), squeeze the incidence mass on \(I\) between the counts on templates for slightly contracted and enlarged intervals and apply (4). One can first use a fixed enlargement or contraction and then let its width tend to zero. This proves the assertion for intervals, including the absence of point masses in the limit. Approximation by step functions on a fixed compact interval, using the bounded mass there, proves assertion 1 for continuous compactly supported tests. The proof uses the same constant on underfills and overshoots.
+
+% Source: gap-escape-crowding.md, SHA-256 a7ff4b0681324125f6b1a94db192caf3d20efcc834d452f5d55432ee2bd0d318
+\section{Crowded shells and conditioned choices}\label{app:crowding}
+
+\subsection{Setup and statement}\label{app:crowding-setup}
+
+All logarithms are natural. Use \[\begin{gathered}
+ L=\log T,\quad W=\log L,\quad A=W^2,\quad U=L/A,\\
+ x(a)=\log(a)/A,\quad X_i=s_T(n+i),\quad E=\{i:X_i>T\}.
+\end{gathered}\] Here \(1\le i\le T\), \(n\ge0\) is integral and \(T\to\infty\) through integers. A mark is a prime \(p\) with \(1\le x(p)\) and \(p<T\). It is actual if \(p\mid X_i\). For a squarefree divisor \(h\) of \(X_i\) supported on marks, its prime factors are called red. Write \(t(h)=x(h)-U\). Use the family in the {\hyperref[app:transfer]{transfer estimate}}, retaining its distinguished primes and counting each incidence with weight \(1/T\). We work under that estimate's hypotheses. We spell out the properties of the family needed here.
+
+\begin{itemize}
+\tightlist
+\item
+  On compact intervals of \(t\) in \((-\infty,c)\), where \(c>0\) is supplied by transfer, atypical red configurations below the reserved batches of primes have mass \(o(1)\) whenever they have probability \(o(1)\) in the independent prime model of the transfer estimate. We use this only for counts in whole shells and prefixes of shells.
+\item
+  Each integer \(h\) carries at most a bounded number of choices of the two distinguished primes. In the ranges used below, both are above the shells we change. All restrictions on the larger primes, including the restriction on the first distinguished prime, are independent of the red choices in these shells. For the red marks in a lower prefix \(1\le x<e^j\) the only restriction within the transfer family is the shell count cap \(\lceil W^2\rceil\), or restrictions automatic for at most \(2j\) marks. The support of a test function below will itself restrict \(t\).
+\end{itemize}
+
+Take \(\tau,\delta\in(0,1/10)\). For density excess \(\delta/2\) take the constants \(\epsilon,c_0,m_0\) in {\hyperref[app:profile]{Proposition 1 for sums over subsets}}. Reduce \(\epsilon\) to at most \(1/4\), and \(c_0\) to at most one. Take \[0<\eta<10^{-6}\min(\delta,\tau,\epsilon,c_0),
+ \qquad \alpha=c_0/3.\] Use the mesh starting at an integer \(j_0\to\infty\) with \(j_0\le\lceil\sqrt W\rceil\), with successor \(\lceil(1+\eta/100)j\rceil\), stopping before exceeding \((1-\tau)W\). At \(j\) put \(D=e^j\). Count distinct actual marks with \(1\le x<D\). Call the row weakly dense at \(j\) if this count is at least \((1+\delta/2)j\) and strongly dense if it is at least \((1+\delta)j\). The onset is the first strongly dense mesh point if one exists.
+
+Shell \(r\), for integers \(r\ge0\), means \(e^r\le x<e^{r+1}\). Cut it from the left into bins of width \(2^{-\lceil100r\rceil}\), allowing a shorter last bin. A red mark in this shell is active if its bin contains at least \(e^{100r}\) distinct actual marks. In particular the total number of \textbf{inactive actual} marks in shell \(r\) is at most \[(1+e^{r+1}2^{\lceil100r\rceil})e^{100r}< e^{172r} \tag{1}\] for all large \(r\).
+
+Fix an integer \(m\) large enough that \(\alpha 2^m>400\). At each weakly dense mesh point test the complete shells \[\mathcal S_j=\{r:(1+\eta)j\le r,\quad r+1\le(1+2\eta)j\}.\] These shells are below the reserved batches since \((1+2\eta)(1-\tau)<1-\tau/2\). Call a shell occupied if it contains a red mark. Test every red mark of a shell \(r_m\) admitting \(m\) earlier occupied shells \(r_0,\ldots,r_{m-1}\), all in \(\mathcal S_j\), with \(r_{\ell+1}-r_\ell\ge3\) for \(0\le\ell<m\). A test fails if the tested mark is inactive. Let \(F\) consist of the incidences on \(E\) with at least one failed test. No typicality requirement enters this definition.
+
+\textbf{Proposition 1.} For every real \(\psi\in C^\infty_c((-\infty,c))\) with \(\int t^k\psi(t)\,dt=0\) for integers \(0\le k<m_0\), \[\frac1T\sum_{(i,h,\ldots)\in F}\psi(t(h))=o(1). \tag{2}\] On any compact interval in \((-\infty,c)\), apart from incidences of mass \(o(1)\), every incidence on \(E\) outside \(F\) with onset \(j_*\) has all red marks active in the shells \[(1+3\eta)j_*\le r\le (1-\tau)W. \tag{3}\]
+
+\subsubsection{Typical counts}
+
+The following bounds suffice, simultaneously at all mesh points outside a set of mass \(o(1)\) on a given compact interval.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There are between \((1-\epsilon)j\) and \(2j\) red marks below \(D\) and at most \(j^2\) in \(\mathcal S_j\).
+\item
+  The complete shells in \([(1+\eta)j,(1+5\eta/4)j]\) contain at least \(m\) occupied shells at successive index gaps at least three. The complete shells in \([(1+3\eta/2)j,(1+7\eta/4)j]\) contain an occupied shell. Here the intervals are in the variable \(\log x\).
+\end{enumerate}
+
+Indeed the harmonic sum of primes over each whole shell is \(1+O(1/(Ae^r))\) by {\hyperref[lem:prime-sums]{the prime estimates}}. With independent prime inclusions of probability \(1/p\) or \(1/(p+1)\) the mean below \(D\) is \(j+O(1)\) and the variance is at most the mean. The mean in \(\mathcal S_j\) is \(O(j)\). Chebyshev\textquotesingle s inequality and Markov\textquotesingle s inequality give failure probability \(O_\epsilon(1/j)\) in item 1. In item 2 take every third complete shell in each specified interval. Their occupancies are independent with probabilities bounded below by a positive constant since \(\prod(1-u_i)\le\exp(-\sum u_i)\) for \(0\le u_i\le1\). Another application of Chebyshev gives failure probability \(O_{\eta,m}(1/j)\). Summation costs \(O_{\eta,m,\epsilon}(1/j_0)\) by geometric growth. The transfer estimate gives the assertion for incidences. The same calculation holds for Poisson counts with these intensities.
+
+\subsection{Finding a prime with few choices}\label{app:crowding-2}
+
+Assign each incidence in \(F\) to its \textbf{largest} failing mesh point \(j\). At this point alone impose the count bounds in item 1. The total change in (2) is \(o(1)\) since the summands are bounded. At the assigned point choose the first failing chain \(r_0,\ldots,r_m\) in lexicographic order, with an inactive red mark in the last shell. Work on a fixed row with this chain. Write \(N_l\) for the number of actual marks in shell \(r_l\) and \(u_l\) for the number of red ones. For \(0\le l\le m\) put \[B_l=\prod_{k<l}(1+N_k-u_k).\] Call \(l<m\) deficient if \(N_l\le D^\alpha B_l\). For \(l=m\) test the same inequality with \(N_l\) replaced by the number of inactive actual marks in that shell.
+
+There is a deficient index. Otherwise \(N_0>D^\alpha\) and \(1+N_k-u_k\ge N_k/2\) at every \(k<m\) once \(j\) is large, since \(u_k\le j^2\). Induction would give \[N_l>2^{1-2^l}D^{\alpha 2^l} \quad(l<m)\] and the same lower bound for the inactive count at \(l=m\). This contradicts (1) since \(r_m\le(1+2\eta)j\). Use the first deficient \(l\), and select the smallest red prime \(z\) from its shell, restricting the choice to inactive ones if \(l=m\).
+
+Write \(h=b z R\), where \(R\) is the entire red product below \(D\). For a fixed row, \(b\), distinguished primes, chain and \(l\), there are at most \(D^\alpha B_l\) possible \(z\). Indeed \(u_k\) for \(k<l\) is read from \(b\), so \(B_l\) is fixed. Form \(B_l\) possible integers \(a\) by taking, from each shell \(r_k\) for \(k<l\), either nothing or one actual prime outside \(b\). They are distinct by factorization, coprime to \(b\) and made of primes with \(x\ge D\). They satisfy \[x(a)\le\frac{e^{r_l-2}}{1-e^{-3}}<\tfrac12 e^{r_l}.\] In particular \(a=1\) is allowed. These integers will let us count a row with many possible \(z\) by using several different progressions through it.
+
+\subsection{Cancellation on the progressions}\label{app:crowding-3}
+
+At fixed \(j,i,b,z\) and with the other choices above fixed, take \(s\) in \([(1-\epsilon)j,2j]\) integral. The admissible products \(R\) of exactly \(s\) marks are either absent or include all subsets of this size from the actual marks with \(1\le x<D\), with the support condition enforced by \(\psi\). To see this, the test at \(j\) and every larger mesh point uses only the row and red marks above \(D\). Tests at smaller mesh points play no role. The count \(u_k\), the choice of \(l,z\) and the restrictions on the distinguished primes and the batches do not change. The shell cap is automatic below \(D\) because \(2j\le W^2\). There is no restriction on which of the actual lower marks are omitted. This is the reason for assigning failures in decreasing order.
+
+Put \(P_j(i)\) equal to zero unless the row is weakly dense at \(j\). On the other rows use \[P_j(i)=\sum_{(1-\epsilon)j\le s\le 2j}
+ \sup_{v\in\mathbb R}
+ \left|\sum_{\substack{R\text{ as above}\\\omega(R)=s}}
+                 \psi(x(R)-v)\right|,\] where the inner sum uses \textbf{all} subsets and \(\omega(R)\) counts distinct prime factors. The contribution from the completions of a fixed choice of \(z\) before dividing by \(T\) is bounded in absolute value by \(P_j(i)\), taking \(v=U-x(bz)\). For a fixed chain, \(l,b\) and choice of distinguished primes, the bound after summation over \(z\) is therefore \[D^\alpha B_l P_j(i)=D^\alpha\sum_a P_j(i). \tag{4}\] This is a bound after cancellation, so we may now drop restrictions when summing its nonnegative right side.
+
+A contributing \(b\) has only primes with \(x\ge D\) and satisfies, writing \(C\) for a bound on \(|t|\) on the support of \(\psi\), \[e^{r_l}-C\le U-x(b)\le D^{1+2\eta}+2jD+C\le 2D^{1+2\eta}.\] For each resulting \(b,a\) one has \[U-x(ba)\ge \tfrac12 D^{1+\eta}-C .\] The row belongs to the progression \(ba\mid n+i\), on which \(n+i\) has step \(ba\) coprime to all primes being tested in \(P_j\). This progression has length \(N\) between \(T/(2ba)\) and \(2T/(ba)\), and \(\log N\ge A D^{1+\eta/2}\) for all sufficiently large \(T\). Apply the {\hyperref[app:profile]{fixed-cardinality form of the profile estimate}} with \(\xi=\eta/2\) and the reflected test \(\psi(-t)\). It gives \[\frac1T\sum_{ba\mid n+i,\ 1\le i\le T}P_j(i)
+ \ll_{\psi,\delta,\eta} \frac{jD^{-c_0}}{ba}. \tag{5}\]
+
+We claim \(\sum_b 1/b\ll D^{2\eta}\) and \(\sum_a 1/a\ll D^{2\eta}\), enlarging the sets to all choices allowed by the size and prime restrictions. For \(a\) the Euler product for marks in \([D,D^{1+2\eta}]\) gives the estimate by \eqref{eq:prime-product}. For \(b\), apply Lemma~\ref{lem:rough-window} to the squarefree products
+with \(y=D\) and \(J=[U-2D^{1+2\eta},U]\). The upper endpoint follows
+from \(U-x(b)\ge e^{r_l}-C>0\) at the mesh points under consideration.
+The bound is \(O(1+2D^{2\eta})\). This proves the claim.
+
+The distinguished primes are both in \(b\) and above a fixed positive power of \(T\), so their choices for fixed \(b\) cost only a constant. There are \(O_m(j^{m+1})\) chains and index choices. Summing (4) by (5) therefore costs \[O_{\psi,\delta,\eta,m}\left(j^{m+2}D^{\alpha+4\eta-c_0}\right)\] at this mesh point, with dependence also on the fixed transfer parameters. Since \(\alpha+4\eta<c_0\), even summing over all integers \(j\ge j_0\) gives \(o(1)\). This proves (2).
+
+\subsection{Propagating activity}\label{app:crowding-activity}
+
+Impose item 2 in Section~\ref{app:crowding-setup}, and consider an incidence on \(E\) outside \(F\) with strong onset \(j_*\). For every weakly dense mesh point \(j\), all red marks in complete shells with \[(1+3\eta/2)j\le r,\qquad r+1\le(1+2\eta)j\] are active. Indeed the \(m\) earlier shells exist by item 2, with separation at least three from the tested shell for large \(j\). In particular at least one of these shells has an active mark. Consequently by the time the mesh reaches a point \(j'\ge(1+2\eta)j\), the cumulative actual count is at least \(e^{100j}\).
+
+Every mesh point from onset onwards is weakly dense. If there were a first failure at \(j'\), then for \(j'<(1+2\eta)j_*\) monotonicity gives count at least \((1+\delta)j_*>(1+\delta/2)j'\). Otherwise take the last mesh point \(j\le j'/(1+2\eta)\). It is weakly dense and \(j'\le(1+3\eta)j\) by the mesh spacing for large \(j_0\). The preceding exponential lower bound contradicts failure here as well. Finally the intervals of shell indices just displayed overlap for successive mesh points, since \(j_{\mathrm{next}}\le(1+\eta/50)j\) eventually. The last mesh point is at least \((1-\tau)W/(1+\eta/50)\), so their union contains (3). This proves the second assertion. \(\square\)
+
+% Source: gap-escape-signs.md, SHA-256 e947553d3032326cc62876b51eba302933a94a91e0fc3731ba251c260613e380
+\section{Signed sums with prescribed slots}\label{app:signs}
+
+\subsection{Ranges of marks}\label{app:signs-ranges}
+
+Let \(T\) tend to infinity through integers. Put \(L=\log T\), \(W=\log L\), \(A=W^2\). A mark has size \(x\ge1\). Use either of the following laws, restricted to the shells needed below.
+
+\begin{itemize}
+\tightlist
+\item
+  At \(x(p)=(\log p)/A\) include a mark independently at each prime \(p\) with probability \(1/p\) or \(1/(p+1)\).
+\item
+  Use a Poisson point process of intensity \(dx/x\). Thus the counts in disjoint intervals are independent Poisson variables of the corresponding masses, and conditional on the counts the points in each interval are independent samples from its normalized intensity.
+\end{itemize}
+
+Shell \(k\) is \([e^k,e^{k+1})\) for an integer \(k\ge0\). In a signed sum use either \(z(x)=x\) or the left endpoint \(z(x)\) of the bin containing \(x\), for bins of width \(2^{-\lceil100k\rceil}\) from the left of shell \(k\), shortening the final bin as necessary. The shell index always refers to \(x\).
+
+Let \(j\to\infty\), \(j\le W\), and set \(Y=e^j\). In the upper case take \(B\ge1\) with \(j=\log((L/A)/B)\). Fix the starting shell \(m\), the allowed range of integers \(r\) and the tolerance \(D\) by one of the following rules.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+Case & \(m\) & Range of \(r\) & \(D\) \\
+\midrule
+Early, \(Y=L^{0.02}\) &
+  \(\lceil0.02j\rceil\) & \(0.97j\le r\le0.99j\) & Fixed positive constant \\
+Late & \(\lceil(1+4\eta)j\rceil\) &
+  \((1+0.95\kappa)j\le r\le(1+0.99\kappa)j\) & \(Y^{1-\xi}\) \\
+Upper & \(\lceil\log B+0.01j\rceil\) &
+  \(\log B+0.86j\le r\le\log B+0.88j\) & \(B/10\) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In the late case take fixed \(0<\kappa<1\), \(0<\eta\le\kappa/1000\) and \(0<\xi\le\kappa/100\). In the early case one may prescribe test marks in \([Y^{0.005},Y^{0.01})\), all with sign \(-1\). Choose at most \(j\) of them, by any fixed rule using only the shells below \(m\). In particular one may take all marks in singleton shells contained in this test range. There are no tests in the late or upper cases.
+
+Start at the least allowed integer \(r\) and take successive trials spaced by \(\lceil\log j\rceil\) within its allowed range. At a trial put \[V=e^r,\qquad b=r+\lfloor0.03\log j\rfloor,\qquad P=e^b.\] Use all \(n_r\) marks of shells \(m,\ldots,r-1\) as random sign slots. Require exactly two marks in shell \(b\) and use these as pivots with opposite signs. The pivot shell lies below \(Y\) in the early case and below \(Y^{1+\kappa}\) in the late case for large \(j\). All signs outside the slots, tests and pivots are zero. Both pivot orientations are allowed.
+
+\textbf{Theorem 1.} With failure probability \(O(j^{-a})\) for some absolute \(a>0\), at least one trial has the required two pivots and satisfies \[3^{-n_r}\sum_v \mathbf 1_{\{|\sum_x v_x z(x)|\le D\}}
+ \ \ge\ \frac{D}{P j^2}. \tag{1}\] The outer sum ranges over the two pivot orientations and all vectors of signs \(-1,0,1\) on the random slots, with the tests fixed. The implied constant may depend on the fixed parameters. The failure estimate is uniform over the prescribed test rules. It also holds conditional on the data below shell \(m\).
+
+In the upper case all nonzero signs lie in \([B\exp(0.01j),B\exp(0.9j)]\), since \(b+1<\log B+0.9j\) for large \(j\). Thus both signs occur and the absolute signed sum can be made at most \(B/10\).
+
+On any mesh of \(j\) values beginning at \(j_{\min}\) and increasing at least by a fixed factor greater than one, the failure probabilities sum to \(O(j_{\min}^{-a})\) by a geometric sum. This applies to the late case starting at \(\lceil\sqrt W\rceil\) with ratio at least \(1+\eta/100\), and to the upper case with \(B=(L/A)e^{-j}\) decreasing as \(j\) increases. No independence across the mesh is needed.
+
+\subsection{Estimates within a shell}\label{app:signs-2}
+
+For the prime laws, first replace the independent indicators in shells \(k\ge m\) by independent Poisson counts of means \(1/p\). For one prime the total variation error is \(O(p^{-2})\), by the probabilities of zero, one and at least two in the Poisson law. Coupling one coordinate at a time costs at most \[O\left(\sum_{p\ge e^A}p^{-2}\right)=O(e^{-A}).\] This error is smaller than every fixed negative power of \(j\). The counts in different shells are independent, and the marks conditional on a shell count may be sampled independently with weights proportional to \(1/p\) inside the shell. Indeed conditioning independent Poisson variables on their sum gives the multinomial probabilities by cancellation of the exponential factors. Repetitions in this intermediate law are counted with multiplicity.
+
+Let \(\mu\) be the resulting intensity, or \(dx/x\) in the continuous case. For \(1\le u<v\), we have \[\mu([u,v))=\log(v/u)+O(1/(Au)). \tag{2}\] For the prime intensity, apply \eqref{eq:prime-reciprocal} with
+endpoints \(e^{Au}\) and \(e^{Av}\) and take \(B=1\). This also covers primes at the endpoints.
+
+Thus shell \(k\) has mean \(1+O(e^{-k}/A)\). Within it, a single sampled mark satisfies the following bounds, uniformly for \(k\ge m\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For any interval of length at most \(4D\), the probability that \(z(x)\) lies in it is \(O(D/e^k)\).
+\item
+  For any interval of length \(D\) contained in the shell the probability is \(\gg D/e^k\).
+\end{enumerate}
+
+Indeed (2) bounds the mass of an interval of length \(d\) in the shell between \(d/e^{k+1}-O(e^{-k}/A)\) and \(d/e^k+O(e^{-k}/A)\). Enlarging or shrinking at both ends by at most \(2^{-\lceil100k\rceil}\) handles the rounding. These errors are absorbed since \(D\) is bounded below by a positive constant. If the interval in the first bound extends outside the shell, intersect with the shell after enlarging it.
+
+\subsection{Two independent ternary samples}\label{app:signs-3}
+
+Throughout Sections~\ref{app:signs-3} and~\ref{app:signs-4} work in the Poisson laws of Section~\ref{app:signs-2} and condition on the data below \(m\). Fix one trial. For its random slots take independent uniform signs in \(\{-1,0,1\}\), and let \(S\) be their signed sum of \(z(x)\) minus the sum of the test sizes \(z(x)\). Given the marks, write \(S'\) for a second independent sign sample with the same fixed tests. Define the conditional probability \[C_r=\Pr_{\mathrm{signs}}(|S-S'|\le2D).\] Call a trial ready when the following two bounds hold before its pivot shell is sampled. \[\sum_{m\le k<r}e^{k+1}N_k\le j^{0.01} V,\qquad
+ C_r\le j^{0.10} D/V, \tag{3}\] where \(N_k\) is the number of marks in shell \(k\).
+
+\textbf{Lemma 2.} The probability a fixed trial is not ready is \(O(j^{-1/10000})\).
+
+\emph{Proof.} The expectation of the first sum in (3) is \(O(V)\) by (2), so Markov\textquotesingle s inequality gives failure probability \(O(j^{-0.01})\) for that bound.
+
+For \(0\le l\le r-m\) write \(B_l\) for the number of marks in the highest \(l\) random shells, from \(r-l\) through \(r-1\). With probability \(1-O(j^{-0.00015})\) we have simultaneously \[B_l\ge 0.99 l-0.03\log j . \tag{4}\] Indeed \(B_l\) has Poisson mean \(l+O(1)\) by (2). Applying Markov\textquotesingle s inequality to \(\exp(-tB_l)\) at \(t=0.005\) bounds the failure probability for a fixed \(l\) by \[\ll j^{-0.03t}\exp\big((0.99t-1+e^{-t})l\big).\] The coefficient of \(l\) is negative by \(e^{-t}\le1-t+t^2/2\), so summing the geometric series proves (4).
+
+Condition now on the individual shell counts satisfying (4). Assign arbitrary sampling indices to the marks in each shell before drawing their independent locations. Reveal two sign vectors. The chance that they agree on the top \(l\) shells is \(3^{-B_l}\). If the highest shell with any difference is \(r-l-1\), select the first differing sampling index there. Its choice uses no locations. Conditional on every other location, the event \(|S-S'|\le2D\) places the selected \(z(x)\) in an interval of length at most \(4D\) because its coefficient has absolute value one or two. The first estimate in Section~\ref{app:signs-2} bounds this probability by \(O(D e^{l+1}/V)\). The two vectors may also agree everywhere. Consequently the expectation over locations satisfies \[\mathbb E(C_r\mid (N_k)_{m\le k<r})
+ \le 3^{-B_{r-m}}
+    +O\left(\frac{D}{V}\sum_{0\le l<r-m} e^{l+1}3^{-B_l}\right).\] By (4) the sum is \(O(j^{0.03\log 3})\) since \(\beta=0.99\log3>1\). For the first term we need \[\beta(r-m)\ge\log(V/D). \tag{5}\] In the early case the left side minus the right side is at least \((0.97(\beta-1)-0.02\beta)j+O(1)\), which tends to infinity. In the late case it is at least \[\big(0.95\kappa(\beta-1)-4\eta\beta-\xi\big)j-O(1),\] which tends to infinity by the parameter bounds and \(1.08<\beta<1.1\). In the upper case \(\log B\) cancels between the sides of (5), leaving a difference of at least \((0.86(\beta-1)-0.01\beta)j-O(1)\). This proves (5) in every case and pays for complete agreement of the two vectors. The conditional expectation is therefore \(O(j^{0.033}D/V)\). Another application of Markov\textquotesingle s inequality gives failure probability \(O(j^{-0.067})\) for the second bound in (3) conditional on (4). Together with the two earlier failure estimates this proves the lemma. \(\square\)
+
+\subsection{Two pivots in a fresh shell}\label{app:signs-4}
+
+\textbf{Lemma 3.} Conditional on all shells below the pivot shell \(b\) of a ready trial, the probability of (1) with exactly two pivots is \(\gg j^{-0.13}\).
+
+\emph{Proof.} Shell \(b\) has mean \(1+o(1)\) and is independent of the earlier data, so there are exactly two pivots with probability bounded below by a positive constant. Conditional on this count take their independently sampled sizes \(x_1,x_2\). For one orientation put \[F=\Pr_{\mathrm{signs}}\big(|S+z(x_1)-z(x_2)|\le D\big).\] The sum in (1), normalized by \(3^{-n_r}\), is at least \(F\) regardless of how the pivots are ordered in a list.
+
+For every sign vector, (3) bounds \(|S|\) by \(j^{0.01}V+jY^{0.01}\) in the early case and by \(j^{0.01}V\) in the late and upper cases. This is \(o(P)\) since \(P/V\asymp j^{0.03}\). We also have \(D=o(P)\). Restrict \(x_1\) to \([1.5P,2P]\), an event of probability bounded below by (2). Then an interval of length \(D\) centered at \(z(x_1)+S\) lies within the pivot shell. By Section~\ref{app:signs-2}, the conditional probability for \(z(x_2)\) to belong to that interval is \(\gg D/P\). Averaging over the signs gives \[\mathbb E_{\mathrm{pivots}}F\gg D/P.\] For two independent sign samples with the same pivots, simultaneous acceptance requires \(|S-S'|\le2D\). Even in this event, for fixed \(x_1,S,S'\) the probability over \(x_2\) of acceptance is \(O(D/P)\). Hence \[\mathbb E_{\mathrm{pivots}}F^2
+ \ll (D/P) C_r
+ \le j^{0.10}\frac{D^2}{PV}
+ \ll j^{0.13}\left(\frac{D}{P}\right)^2 .\] By Cauchy--Schwarz the probability that \(F\ge\frac12\mathbb E_{\mathrm{pivots}}F\) is at least \((\mathbb E_{\mathrm{pivots}}F)^2/(4\mathbb E_{\mathrm{pivots}}F^2)\). This is \(\gg j^{-0.13}\), and half the mean exceeds \(D/(Pj^2)\) for large \(j\). Including the probability of exactly two pivots proves the lemma. \(\square\)
+
+\subsection{Repeated trials}\label{app:signs-5}
+
+\emph{Proof of Theorem 1.} There are \(n\asymp j/\log j\) trials, with constants allowed to depend on \(\kappa\). Their lower data overlap. We use the order of exposure of the shells to account for this dependence. Each pivot shell ends before the next trial\textquotesingle s random slots end, because the separation \(\lceil\log j\rceil\) exceeds \(\lfloor0.03\log j\rfloor\). Thus all preceding successes and the current readiness are known just before revealing the current pivot shell.
+
+By Lemma 2 and Markov\textquotesingle s inequality the probability that fewer than \(n/2\) trials are ready is \(O(j^{-1/10000})\). Let \(p_0=c_1 j^{-0.13}\) be a lower bound from Lemma 3 with \(0<c_1<1\). After \(l\) trials let \(R_l\) be the number of ready trials so far, and let \(Z_l\) be the indicator that none of those \(l\) trials has succeeded. Conditional on all shells below the next pivot shell, if that trial is ready, its conditional failure probability is at most \(1-p_0\). If it is not ready, use the bound one. Thus \[\mathbb E[Z_{l+1} e^{p_0 R_{l+1}}]\le\mathbb E[Z_l e^{p_0 R_l}]\] since \((1-p_0)e^{p_0}\le1\). Iterating from \(Z_0=1,R_0=0\) gives \[\Pr(Z_n=1,\ R_n\ge n/2)\le e^{-p_0 n/2}.\] This is smaller than \(j^{-1/10000}\) for large \(j\). Adding the readiness error and the coupling error of Section~\ref{app:signs-2} proves (1) with \(a=1/10000\). In fact the same proof gives a lower bound \(c_2D/P\) in (1) for a fixed \(c_2>0\) by the half-mean estimate in Lemma 3, and failure \(O(j^{-0.00015})\) by keeping the exponent in (4) throughout. \(\square\)
+
+% Source: gap-escape-sparse.md, SHA-256 eafe6452ce306b5a30a1ce522324a2bac283b3aae7eb54a5b41102cfe1f722b3
+\section{Late exceptional incidences}\label{app:sparse}
+
+\subsection{Statement and choice of the first scale}\label{app:sparse-1}
+
+Use the hypotheses and incidence family of {\hyperref[app:transfer]{Theorem 1 of the transfer estimate}}, with fixed parameters. Let \(T\to\infty\) through integers, \(n=n(T)\ge0\) be integral, and \(I\) be uniform on \(\{1,\ldots,T\}\). Write \[\begin{gathered}
+ L=\log T,\quad W=\log L,\quad A=W^2,\quad U=L/A,\\
+ x(d)=\log(d)/A,\quad X_i=s_T(n+i),\quad E=\{i:X_i>T\}.
+\end{gathered}\] All logarithms are natural. Assume \[f(n,T)/T\longrightarrow0,\qquad \log X_I/L\longrightarrow1
+ \quad\text{in probability}. \tag{1}\] A mark is a prime \(p<T\) with \(x(p)\ge1\). In row \(i\) it is actual if \(p\mid X_i\). An incidence uses a squarefree \(h\mid X_i\) supported on marks, with the distinguished primes and restrictions of the transfer estimate. Its mass is \(1/T\). The marks of \(h\) are red. Actual marks outside \(h\) are blue. Throughout the proof \[t(h)=x(h)-U\in K\] for a fixed compact interval \(K\subset(-\infty,c)\), where \(c\) is supplied by transfer. We count each actual prime once regardless of its exponent in \(X_i\). The number of permitted designations of a fixed \(h\) is bounded since both distinguished primes exceed \(T^{a_0}\) for fixed \(a_0>0\).
+
+Take \(\tau=10^{-6}\), \(\delta=10^{-8}\) and \(\kappa=\tau/10\). Use \(\eta\) and the other parameters of the {\hyperref[app:crowding-setup]{crowding estimate}}, taking also \(\eta<10^{-8}\kappa\). Start the mesh at an integer \(j_0\to\infty\) with \(j_0\le\lceil\sqrt W\rceil\), take successive \(\lceil(1+\eta/100)j\rceil\) and stop before exceeding \((1-\tau)W\). The onset is the first mesh point \(j\) at which at least \((1+\delta)j\) actual marks have \(x<e^j\). Use the failed tests \(F\) of that estimate.
+
+For fixed \(a,b>0\) let \(B_i(a,b)\) count squarefree divisors of \(X_i\) at most \(T^{1-b}\), all of whose prime factors exceed \(T^a\). We require \[e^{10j_0}\mathbb E[\mathbf1_{\{I\in E\}}B_I(a,b)]\longrightarrow0
+ \quad\text{for every fixed }a,b>0. \tag{2}\]
+
+\textbf{Theorem 1.} Under (1) we can choose \(j_0\) satisfying (2). For any such choice the following incidences on \(E\) have mass \(o(1)\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  There is no onset, or the onset exceeds \((1-2\tau)W\).
+\item
+  The onset belongs to \((j_0,(1-2\tau)W]\) and the incidence lies outside \(F\).
+\end{enumerate}
+
+\textbf{Proof of the choice of \(j_0\).} A repeated value of \(X_i\) divides a nonzero difference of positions, so \(\Pr(I\in E)\le f(n,T)/T=o(1)\). It suffices to consider \(0<a,b<1\). Each candidate divisor \(d\) for \(B_I(a,b)\) has hit probability \(1/d+O(1/T)\) for \(T\) large. The same holds for a uniform integer in \([1,T]\). Thus the two expectations differ by \(O(T^{-b})\). By {\hyperref[lem:large-parts]{the large-prime comparison}}, the laws of the products of the prime powers above the prime cutoff \(T^a\) in \(X_I\) and in a uniform integer have total variation distance \(o(1)\). Indeed, take the logarithmic cutoff \(aL\) and gap threshold \(\xi L\), first letting \(T\) grow and then \(\xi\downarrow0\), using (1).
+
+On \(I\notin E\) and on the uniform integer, the count is bounded by \(2^{\lceil1/a\rceil}\). Truncating there gives a bounded function of the large prime factors. Consequently the contribution on \(I\notin E\) already matches the uniform integer expectation up to \(o(1)\). The contribution on \(E\) tends to zero. Apply this to \(a=b=1/m\) for integers \(m\ge2\). By taking \(j_0\) to increase sufficiently slowly the first \(j_0\) of these expectations can each be made at most \(e^{-11j_0}\). Monotonicity gives (2).
+
+\subsection{Counting tools}\label{app:sparse-2}
+
+Use the {\hyperref[lem:prime-sums]{the prime estimates}}. For \(1\le y\le z\) the reciprocal sum on \(y\le x(p)\le z\) is at most \(\log(z/y)+O(1/(Ay))\). In particular an interval of bounded length in \(x\ge y\) costs \(O(1/y)\). Also \[\sum_{x(d)\in J}\frac1d\ll 1+H/y \tag{3}\] for squarefree \(d\) with all prime factors of size \(x(p)\ge y\ge1\) and \(J\) any interval of length \(H\ge1\). Indeed the Euler product up to size \(v\) is \(O(1+v/y)\). This proves (3) if the top \(v\) of \(J\) is at most \(2H\) or less than \(y\). Otherwise insert \(2x(d)/v\ge1\), expand \(x(d)\) and fix \(d/p\). The inner sum of \(x(p)/p\) is \(O(H)\) by the weighted prime sum. Apply the Euler product to \(d/p\).
+
+For every squarefree endpoint \(e\) supported on marks with \(x(e)\le U\), \[\frac1T\#\{i:e\mid X_i\}\le 1/e+1/T\le 2/e. \tag{4}\] The endpoints need satisfy no selection rule. We can discard all original restrictions in upper bounds after accounting for the bounded number of designations.
+
+\subsubsection{Red patterns}
+
+Discarding exceptions of mass \(o(1)\) on \(K\) will be understood. By assertion 2 in Section~\ref{app:transfer-statements} and its proof in Section~\ref{app:transfer-5} the mass of exceptional red patterns is bounded by a constant times their probability for independent inclusions \(1/(p+1)\), omitting the distinguished primes. For individual primes in reserved batches allow movement in \(x\) by \((\log 2)/A\) and total movement \(O(1/W)\). We use the exact lower ranges, allow this movement or explicitly discard marks near boundaries.
+
+Put \(\xi=\kappa/1000\). For each mesh point \(j\le(1-2\tau)W\) put \(Y=e^j\). Simultaneously, outside exceptions, \[\#\{p\mid h:x(p)<Y\}\ge(1-\delta)j,\qquad
+ Y^{1-\xi/2}\le x(h_{<Y})\le Y^{1+\xi/2}, \tag{5}\] where \(h_{<Y}\) denotes the product below \(Y\). The mean count is \(j+o(1)\). Exponential Markov, using \(\mathbb E e^{vN}\le\exp((e^v-1)\mathbb E N)\) for a sum \(N\) of independent indicators, bounds the lower tail by \(O(e^{-c_\delta j})\). One prime in \([Y^{1-\xi/2},Y)\) gives the lower size bound, with missing probability \(O(Y^{-\xi/2})\). The mean size sum is \(O(Y)\), so Markov gives the same order for failure of the upper bound. These estimates sum to \(o(1)\) along the mesh.
+
+If there is no onset up to \(j\), (5) leaves at most \(2\delta j\) blue marks below \(Y\). The lower red product can be recovered from the row by omitting at most this many actual marks there. Thus there are at most \[\sum_{m\le 2\delta j}\binom{\lfloor(1+\delta)j\rfloor}{m}
+ \le Y^{0.001} \tag{6}\] possibilities for large \(j\), by \(\binom Nm\le(eN/m)^m\).
+
+Write \(j_D\) for the last mesh point at or before \((1-3\tau)W\) and set \(D=e^{j_D}\). Then \(D\ge U^{1-4\tau}\) for large \(T\). On \(D\le x<U\) the red count is at most \(10\tau W\) outside mass \(o(1)\). The mean for the other primes even starting at \(D-1\) is at most \(4\tau W+O(1)\) and there are only two distinguished primes. Apply exponential Markov again.
+
+For counting, merge the tiny bins of the crowding estimate within each shell into consecutive intervals of length one from the left, with a possibly shorter final interval. Call these cells. This is possible because the tiny widths divide one. Discard pairs of red marks at distance at most two in \(e^{j_0}\le x<a_0 U/2\). The expected number of pairs at distance at most four starting at \(e^{j_0}-1\) is \(O(\sum_{k\ge e^{j_0}-2}k^{-2})=o(1)\) by the reciprocal estimate. This handles the permitted movements in the batches.
+
+\subsection{Two counts with opposite signs}\label{app:sparse-3}
+
+We give one estimate to be used twice. Let \(Y\) be a mesh cutoff before any onset as in (5). Use either
+
+\begin{itemize}
+\tightlist
+\item
+  \(V=Y^{1+\kappa}\), or
+\item
+  \(Y=D\), \(V=U\).
+\end{itemize}
+
+In either case \(V\le Y^{1.00001}\) eventually. Suppose each incidence being counted has a choice of signs \(\pm1\) on a subset of its red marks with \(Y\le x<V\), in cells contained in this range. Each sign occurs, the number of signed marks is at most \((\log Y)^2\), and each signed cell contains only one red mark and at least two actual marks. Denote the reciprocal mass of a cell \(C\) by \(\lambda_C=\sum_{p\in C}1/p\), summing over marks, and the number of actual marks in it by \(N_C\).
+
+Orient the signs so that the signed sum \(\Delta\) of the sizes is nonnegative. Either \(\Delta\le x(h_{<Y})/2\), or, only for \(V=U\), we allow a designated unsigned red mark \(z\) at \(x(z)\ge Y\) outside the signed cells, satisfying \[\Delta\le x(z)/2,\qquad N_{C(z)}\le Y^{0.02}. \tag{7}\] Fix one choice of all the data per incidence. We claim that the total mass for this \(Y,V\) is \[\ll Y^{-0.4}. \tag{8}\]
+
+In both counts delete \(h_{<Y}\). In the positive count also delete \(z\) when designated. Retain the red prime of each positive cell and add one uniformly chosen different actual prime of that cell. Delete the red prime of each negative cell. In the negative count keep \(z\) and reverse the signs in these instructions. Every endpoint \(e\) is squarefree and divides \(X_i\). Choices of added primes are independent. Its size is \[x(e)=U+t(h)-x(h_{<Y})\ \pm\Delta
+ -\mathbf1_{\{\text{positive count with }z\}}x(z)
+ +O((\log Y)^2),\] with the \(z\) term interpreted as zero when absent. Thus \(x(e)<U\) by (5) and (7). In either case the unsigned part left after removing all added and retained signed pairs has size in an interval of length \(O(V(1+\log Y)^2)\) about \(U\). This follows by removing at most \(2(\log Y)^2\) marks of sizes at most \(V\) and using (5).
+
+Weight the source in the positive count by \[M=\prod_{\text{positive } C}\frac{N_C}{\lambda_C}
+   \prod_{\text{negative } C}\frac{\lambda_C}{N_C},\] and in the negative count by \(M^{-1}\). Cauchy--Schwarz bounds the unweighted mass by the geometric mean of the two weighted masses.
+
+To estimate either mass, fix the row and the endpoint. Specify the cells containing pairs and their ordered primes, original first. Each such cell contributes at most \[\frac{N_C}{\lambda_C(N_C-1)}\le 2/\lambda_C\] including the probability of the specified choice. Use (6) for the lower red product. Each missing signed cell contributes at most \(\lambda_C\) after summing the factor \(\lambda_C/N_C\) over its possible original actual primes. We still have the original constraint \(t(h)\in K\).
+
+\begin{itemize}
+\tightlist
+\item
+  For the positive count, once these original primes are fixed, the only possible missing factor is the designated \(z\). It must be an actual prime on this row. Its size lies in an interval of length \(|K|\) by the constraint. Such an interval above \(Y\) meets \(O_K(1)\) cells, since a shell has at most one short final cell. Thus the extra cost is \(O_K(Y^{0.02})\), also allowing no deletion.
+\item
+  For the negative count no \(z\) must be recovered. All unsigned primes above the cutoff were retained. Set aside one missing signed cell, possible because both signs occur. Sum over the other missing cells and their original primes first. Now \(t(h)\in K\) puts the last missing prime in an interval of length \(|K|\). The sum of the \(\lambda_C\) for cells meeting this interval is \(O_K(1/Y)\). This is the only size saving used here.
+\end{itemize}
+
+These choices determine \(h\), so its bounded number of designations suffices even when a retained \(z\) was used. We can overcount by summing over all subsets of missing cells besides a cell set aside. Their total weight is at most \(\prod_C(1+\lambda_C)\ll V/Y\). All bounds remaining on a fixed ordered endpoint are uniform in the row.
+
+Use (4) to sum over ordered endpoints. In each pair cell the harmonic weight for the two distinct primes is at most \(\lambda_C^2\), so the cost including all choices of pair cells is at most \(\prod_C(1+2\lambda_C)\ll (V/Y)^2\). The unsigned part has harmonic weight \(O((V/Y)(1+\log Y)^2)\) by (3) and the interval just obtained. Hence the common factor in both bounds, including (6), is \[\ll Y^{0.001}(V/Y)^4(1+\log Y)^2 .\] The other factors are \(O_K(Y^{0.02})\) and \(O_K(1/Y)\). Their geometric mean gives (8).
+
+\subsection{Onset after the first mesh point}\label{app:sparse-4}
+
+Consider part 2 of Theorem 1. For each possible onset \(j_*\) take \(j\) its predecessor, \(Y=e^j\), \(V=Y^{1+\kappa}\). The complete shells in \[[Y^{1+4\eta},Y^{1+\kappa}]\] are within the {\hyperref[app:crowding-setup]{range (3) of the crowding estimate}} for large \(j_0\). Indeed \((1+3\eta)j_*<(1+4\eta)j\) and \((1+\kappa)j\le(1-\tau)W\). Their red marks are therefore active outside exceptions. Each such mark has at least two actual primes in its cell. The number of red marks in the range is at most \(j^2\) except on a set of mass \(o(1)\) summed over the mesh, by exponential Markov with mean \(O(j)\).
+
+Apply {\hyperref[app:signs-ranges]{Theorem 1 for signed sums, late case}} with \(\xi=\kappa/1000\) and the exact sizes. It gives signs in these shells, both signs present, with absolute discrepancy at most \(Y^{1-\xi}\). The failure bound \(O(j^{-a})\) for some \(a>0\) sums to \(o(1)\) since the mesh grows geometrically. These marks are below the reserved range and the distinguished primes, so transfer applies directly. By (5), (8) applies with no \(z\). Sum (8) over the mesh to prove part 2.
+
+\subsection{The upper range when the onset is absent or very late}\label{app:sparse-5}
+
+Consider part 1 of Theorem 1. There has been no onset through \(j_D\). Call a red prime \(z\) at \(x(z)\ge D\) light if \(N_{C(z)}\le D^{0.02}\). We first show that outside a mass with arbitrarily small upper limit we can insist on a light prime with \[x(z)\ge \gamma U,\qquad \gamma=e^{-R}, \tag{9}\] by choosing \(R\) sufficiently large and fixed.
+
+If (9) fails, choose the largest light prime \(z\) above the cutoff if present. Set \(H=\max(x(z),D^{1-\xi/2})\), taking \(H=D^{1-\xi/2}\) when absent. Write \(u=\log(U/H)\). Thus \(u\ge R\) for large \(T\). Use the least point \(v\) of the mesh \(R(1.001)^k\), \(k=0,1,\ldots\), with \(v\ge u\), and put \(B=Ue^{-v}\). In particular \(B\le H\). We have \(v\le1.001u<W\) and \(B\ge1\).
+
+Apply the {\hyperref[app:signs-ranges]{upper case of the signs theorem}} at the mesh points \(v\) in the indicated range. Its slots, including the pivots, lie in complete shells within \[[B e^{0.01v},B e^{0.9v}].\] The lower endpoint is at least \(H e^{0.009u}\). It exceeds \(D\) and any chosen \(x(z)\). In the case \(H=D^{1-\xi/2}\) this uses \(u\ge 2\tau W\) for large \(T\) and \(0.018\tau>\xi/2\). The upper endpoint is at most \(Ue^{-0.1R}<a_0U/3\) for \(R\) sufficiently large. We need the theorem only at deterministic mesh points whose displayed interval lies between \(D\) and \(a_0U/3\).
+
+The total failure mass is \(O(R^{-a})+o(1)\) for some \(a>0\), uniformly in \(R\) in the iterated limit. The signs theorem gives a uniform bound for all sufficiently large \(v\le W\). Otherwise an unbounded ratio to \(v^{-a}\) would give a sequence \(v\to\infty\) contradicting that theorem, since probabilities are bounded for \(v\) bounded. Sum the bounds over this geometric mesh. For transfer with the reserved batches, discard incidences with a red mark in \([D-2,a_0U/2]\) within \(1\) of a shell boundary. The independent probability is \(O(1/D)\) by summing the reciprocals of the boundary sizes. Thus the same slots are available after any permitted perturbation. The total movement \(O(1/W)\) on retained patterns allows us to replace the discrepancy \(B/10\) by \(B/5\).
+
+Every signed cell has at least two actual primes, since every red prime above the last light one is in such a cell. The same holds when there is no light prime. Section 2 bounds the total number of marks involved by \(10\tau W\). If \(z\) was chosen then \(H=x(z)\), so (7) holds. If absent, (5) supplies the required lower red sum. Apply (8) once with \(Y=D,V=U\), choosing the signs according to the mesh point prescribed by the row and the incidence. This proves the assertion about (9).
+
+\subsection{Divisors with the same large prime factors}\label{app:sparse-6}
+
+Fix \(R\) and \(\gamma\) from Section~\ref{app:sparse-5}. For a given error tolerance, choose constants \(0<\beta'<\beta<a_0/4\), first \(\beta\) and then \(\beta'\) sufficiently small. We can require the product \[b(h)=\prod_{\substack{p\mid h\\x(p)>\beta U}}p\] to satisfy \[(1-\gamma/20)U\le x(b(h))\le(1-\beta'/2)U \tag{10}\] apart from an upper limiting mass below the tolerance. In the independent model the expected sum below \(\beta U+1\) is \(O(\beta U+1)\) by the weighted prime sum. Markov and bounded \(t(h)\) give the first bound with arbitrarily small loss. The absence of a mark in \([2\beta' U,\beta U/2]\) has probability \(O(\beta'/\beta)\) by the reciprocal estimate. Its presence gives the other bound. Neither distinguished prime is needed, and the slack allows the batch perturbations.
+
+Use \(\beta<\gamma\). Keep only incidences satisfying (9), (10) and the typicality assertions of Section~\ref{app:sparse-2}. Require also for each dyadic \(s\) with \(e^{j_0}\le s\le D^{0.8}\) a red mark of size in \([5s,s^{1.1}]\). These are lower ranges and the independent failure probabilities \(O(s^{-0.1})\) sum to \(o(1)\).
+
+Consider two remaining divisors \(h,h'\) in the same row with the same \(b(h)=b(h')\). Write \(h=dP\), \(h'=dQ\), where \(d=(h,h')\). Suppose that for a dyadic \(s\ge e^{j_0}\) we have \[s\le\max(x(P),x(Q))<2s .\] By (10), \(s\le\gamma U/10\) for large \(T\), and \(|x(P)-x(Q)|\le |K|\). Both are nonempty for large \(j_0\).
+
+Each of \(P,Q\) has at most \(10^{-3}\log s\) prime factors. Indeed the factors of \(P\) are blue for \(h'\), and conversely. For \(2s<D\), take the first mesh cutoff strictly above \(2s\), with logarithm at most \(2\log s\). Up to that cutoff there are at most \(4\delta\log s\) blue marks by (5). If \(2s\ge D\) use (5) at \(D\) for smaller marks, and for larger ones use the red tail bound \(10\tau W\) separately for \(h,h'\). Here \(\log s\ge \log D-\log 2\). The same argument bounds the number of blue marks for \(h\) below \(s^{0.8}\) by \(10^{-3}\log s\). This last cutoff is below \(D\) since \(s\le U\). The total number of actual marks there is \(O(\log s)\) by absence of onset up to \(j_D\).
+
+\subsubsection{Counting a pair by a smaller divisor}
+
+If \(s\le D^{0.8}\) choose a red prime \(z\) in \([5s,s^{1.1}]\) in the size coordinate. Otherwise choose the light \(z\) from (9). In both cases \(z\mid d\) since \(x(z)\ge5s\). Also \(x(z)\le s^{1.3}\), using \(D\ge U^{1-4\tau}\) in the second case. Put \(M=s^{0.8}\). Form an endpoint \(e\) as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  Keep all of \(P,Q\).
+\item
+  Above or at \(M\), keep all factors of \(d\) except \(z\).
+\item
+  Below \(M\), include every actual mark outside \(dPQ\), and drop the factors of \(d\).
+\end{itemize}
+
+This is a squarefree divisor of \(X_i\). Compared with \(h\) the extra factors have total size at most \(2s+O(M\log s)\) and the deleted ones have size between \(5s\) and \(s^{1.3}+O(M\log s)\). Consequently \[U-3s^{1.3}\le x(e)\le U. \tag{11}\] Given the row, \(e\) and the two tagged products \(P,Q\), we recover \(d/z\) exactly. Above or at \(M\) its marks are those of \(e\) outside \(PQ\). Below \(M\) they are all actual marks absent from \(e\). Thus \(t(h)\in K\) puts \(x(z)\) in an interval of length \(|K|\). In the first case all possible \(z\) are among \(O(\log s)\) actual marks, using the next mesh cutoff above \(s^{1.1}\), which is below or equal to \(D\). In the second case the light condition leaves at most \(O_K(D^{0.02})\) actual choices across the cells meeting the interval. Either way the total cost of reversing the deletion is \(O(s^{0.03})\). Now both \(h,h'\) are determined.
+
+By (4) it remains to sum \(1/e\) with the indicated tags. For squarefree products of at most \(10^{-3}\log s\) marks of sizes up to \(2s\) the reciprocal sum is at most \[\sum_{k\le10^{-3}\log s}\frac{(2\log s)^k}{k!}\le s^{0.02} \tag{12}\] for large \(s\), using \(k!\ge(k/e)^k\) with \(e\) here denoting the base of natural logarithms. In one of \(P,Q\) a prime has size at least \(s/\log s\). Choose the other factors of both products first. Their two sums cost at most \(s^{0.04}\) by (12). Then \(|x(P)-x(Q)|\le |K|\) restricts that last prime to reciprocal cost \(O_K((\log s)/s)\). The low factors of the endpoint outside \(PQ\) are blue for \(h\), costing at most \(s^{0.02}\) by (12). For the remaining factors, all above or at \(M\), use (3) on the translate of (11) left by these choices. This costs \(O(s^{0.5})\). Including reversal, the total pair mass at this scale is \[\ll s^{0.03+0.04+0.02+0.5}\frac{\log s}{s}
+ \ll s^{-0.3}.\] This sums to \(o(1)\) over the dyadic scales. The product sums count tagged decompositions directly, so no estimate on the number of divisors of an individual \(e\) is necessary.
+
+\subsubsection{Small differences}
+
+Discard the incidences in any counted pair. For each remaining row and fixed \(b(h)\) all remaining divisors agree on marks of size at least \(2e^{j_0}\), since a larger difference would fall in a counted dyadic interval. Below this threshold there are at most \(2j_0\) actual marks by the next mesh point after \(j_0\), for large \(j_0\). Thus at most \(2^{2j_0}\) divisors remain per row and product \(b(h)\). By (10) the total mass on \(E\) is at most \[\ll 2^{2j_0}\mathbb E[\mathbf1_{\{I\in E\}}B_I(\beta,\beta'/2)]=o(1)\] by (2). For each fixed large \(R\) the loss allowed in (10) can be arbitrarily small. Taking \(R\) to infinity removes the \(O(R^{-a})\) loss of Section~\ref{app:sparse-5}. This proves part 1 and completes the proof.
+
+% Source: gap-escape-shifts.md, SHA-256 3828cd417fa9722f1b3ba70a5c7c31929e913a935f80049a37b4ef3a34e7cdd1
+\section{Shifts at a fixed position}\label{app:shifts}
+
+\subsection{The incidence measure and the shift assertion}\label{app:shifts-1}
+
+Use the notation and hypotheses of {\hyperref[app:transfer]{the transfer estimate}} and Section~\ref{app:crowding-setup}. In particular \[\begin{gathered}
+ L=\log T,\quad W=\log L,\quad A=W^2,\quad U=L/A,\\
+ x(a)=\log(a)/A,\quad X_i=s_T(n+i),\quad E=\{i:X_i>T\}.
+\end{gathered}\] We work along a sequence with \(T\to\infty\), \(f(n,T)/T\to0\) and \(\log X_i/L\to1\) in probability at a uniform position. The red marks are the prime factors of a squarefree divisor \(h\) of \(X_i\), all with \(x\ge1\). Each incidence in the transfer family, including the distinguished primes \(p,q\) and its other required data, has mass \(1/T\) at \[t=t(h)=x(h)-U .\] The transfer range is \(t<c\) for a fixed \(c>0\). Shell \(r\) means \(e^r\le x<e^{r+1}\), cut from the left into bins of width \(w_r=2^{-\lceil100r\rceil}\) with a possibly shorter last bin. For a bin \(B\) set \[\lambda_B=\sum_{x(\ell)\in B}\frac1\ell,\qquad
+ N_B=N_B(i)=\#\{\ell\mid X_i:x(\ell)\in B\},\] where \(\ell\) ranges over primes. A bin in shell \(r\) is active at \(i\) when \(N_B\ge e^{100r}\).
+
+Let \(H\) consist of incidences on \(E\) with strong density at the first mesh point \(j_0\) and no failed test at any mesh point in the crowding argument. Thus there are at least \((1+\delta)j_0\) distinct actual marks below \(e^{j_0}\) in the \(x\) coordinate. Tests are imposed already at weak density, with threshold \((1+\delta/2)j\). They ask for activity of individual red bins in shells selected from the red shell counts. In particular \textbf{which slots are tested is fixed by the row and the red shell counts}. No other typicality conditions enter \(H\). Write \(\mu_T\) for its measure in \(t\).
+
+\textbf{Proposition 1.} Suppose \(\mu_T\) converges against compactly supported continuous functions on \((0,c)\) to \(\theta\,dt\). Then for each bounded open interval \(J\) with closure in \((-\infty,0)\), \[\liminf_{T\to\infty}\mu_T(J)\ge\theta |J| . \tag{1}\] Thus every local weak limit on \((-\infty,c)\) dominates \(\theta\,dt\) on \((-\infty,0)\).
+
+The argument first compares two opposite changes to the multiplicities of the red bins. At one of these two endpoints the test slots used for shifts have disappeared. Their bin positions can then be varied in pairs without changing the endpoint divisor. A product estimate for the Hellinger affinity forces most pairs to have nearly constant weight under this change. The assumed density on \((0,c)\) separates the two individual shifts. Moving several distinct slots at once then gives (1).
+
+We use the following inputs.
+
+\begin{itemize}
+\tightlist
+\item
+  On each fixed compact subinterval of \((-\infty,c)\), red events below the reserved batches having probability \(o(1)\) in the independent prime model have incidence mass \(o(1)\) by transfer. The model uses independent inclusion probabilities \(1/(\ell+1)\) for primes \(\ell\), or \(1/\ell\) with negligible error here.
+\item
+  For the upper transfer bound we may sum with any nonnegative weights on templates of the lower primes, independent of the choice of \(q\) within its dyadic block and of the prime choices within the reserved batches. The sum of incidences is bounded by a constant times the sum with the weight \(1/h\) in place of the incidence count. We use only compact windows strictly below \(c\) and allow the rounding errors of the transfer estimate. The restrictions on \(p\) and the upper factor \(d\), and the batch requirements, stay fixed when we change the lower primes. In the shells used below the only extra requirement is the cap \(\lceil W^2\rceil\) per shell. Two different primes from one bin are allowed.
+\item
+  By {\hyperref[app:crowding]{propagation of activity}} on \(H\), outside mass \(o(1)\) all red bins in the shells used below are active. These shells have indices between \(0.0001 W\) and \(0.02 W\), inside the propagation range since \(j_0\le\lceil\sqrt W\rceil\). We use the {\hyperref[app:signs]{early sign estimate}} in the form specified in Section~\ref{app:shifts-2}.
+\end{itemize}
+
+\subsection{Templates and a choice of signs}\label{app:shifts-2}
+
+Fix a positive dyadic rational \(s<c/8\) and put \(I_*=(2s,c-2s)\). All source intervals \(I\) used below have closure in \(I_*\). We use the complete shells in \([Y^{0.005},Y)\), where \(Y=L^{0.02}\). Among the complete shells in \([Y^{0.005},Y^{0.01})\) use every shell containing exactly one red mark as a test slot for the shifts. This selection is separate from the activity requirements defining \(H\). Denote the index set of test slots by \(\mathcal R\) and write \(R=|\mathcal R|\).
+
+In Sections~\ref{app:shifts-2}--\ref{app:shifts-6} a template is indexed by bins in the shells used for the changes. It records the exact red choices outside the shells used, including \(q\) itself and the individual primes in the reserved batches. We group those outside choices into the templates of the transfer estimate only when applying its upper bound in Section~\ref{app:shifts-3}. Inside these shells it records the occupied bins in increasing order, one slot per bin. Initially restrict the templates to the following conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Every red mark inside the shells lies in a full bin, and no two of these marks share a bin. The count in each such shell is at most \(\lceil W^2\rceil/2\).
+\item
+  There are at least \(10^{-5}W\) test slots.
+\item
+  There is a sign vector \(v=(v_j)\) on the recorded slots of the shells used, with \(v_j\in\{-1,0,1\}\), \(v_j=-1\) at every test slot and \[\left|\sum_j v_j y_j\right|\le s/2, \tag{2}\] where \(y_j\) is the left endpoint of the bin \(B_j\) of slot \(j\).
+\end{enumerate}
+
+The excluded red events have mass \(o(1)\) on compact windows. Here are details. By {\hyperref[app:profile-arithmetic]{the prime sum with remainder, (8)}}, a full bin \(B\) with left endpoint \(y\) in shell \(r\) has \[\lambda_B=\log(1+w_r/y)+O((Ay)^{-100})
+           =(1+o(1))w_r/y . \tag{3}\] Indeed \(w_r/y\gg e^{-71r}\), and the last partial bin has mass \(O(w_r e^{-r})\). Hence \(\lambda_{B\pm s}/\lambda_B=1+o(1)\) uniformly when the two bins are full and in the same shell. The shifts are exact bin translations for large \(T\) since \(s/w_r\) is an integer.
+
+In the independent prime model the chance of a repeated bin in a given shell is at most \(\sum_B\lambda_B^2/2\ll w_r e^{-r}\). The expected count per shell is \(1+o(1)\), so Markov\textquotesingle s inequality and a sum over \(O(W)\) shells suffice for the cap. The probability of exactly one mark in a given shell is \(e^{-1}+o(1)\), by multiplying the exclusion probabilities and summing the inclusion odds. These events are independent across shells, so the second condition follows outside probability \(o(1)\) by Chebyshev\textquotesingle s inequality. The third follows from {\hyperref[app:signs-ranges]{Theorem 1 for signed sums}} with \(j=\log Y\) and tolerance \(s/2\). There are at most \(0.005j+1\) test slots, selected using only shells below \(\lceil0.02j\rceil\). The other nonzero signs lie in complete shells from index \(\lceil0.02j\rceil\) through at most \(0.99j+0.03\log j\), inside the range used here for large \(j\). A discrepancy bound \(s/4\) before rounding also suffices since the sum of the bin widths over the slots is \(o(1)\).
+
+Choose the lexicographically first vector among \textbf{all} vectors satisfying condition 3, using the slot order and \(-1<0<1\). The sign construction is needed only for existence. When two test slots move in opposite directions by \(s\) within their respective shells, the slot order stays fixed because each of those shells is a singleton. Every candidate has coefficient \(-1\) in both slots. Its sum in (2) stays fixed, so the chosen vector stays fixed too.
+
+Let \(\widehat t\) be \(t\) computed with bin left endpoints in the shells used, with \(q\) rounded to its dyadic block\textquotesingle s left endpoint and with the reserved batches rounded as in transfer. All other factors are unchanged. On the templates in question \[|\widehat t-t|=o(1) \tag{4}\] uniformly over the represented primes. Indeed the total bin error is \(O(W^3\max_r w_r)=o(1)\), the error from \(q\) is at most \(\log(2)/A\), and the batch error is \(o(1)\). Write \(\Omega\) for the templates satisfying the three conditions and \(\widehat t\in I\), including the unchanged transfer restrictions.
+
+Define \(G\) by the row conditions \(i\in E\), strong density at \(j_0\), no failed tests and activity of \textbf{every} slot in the shells used. These tests are well defined without choosing individual primes within the bins. We count divisibility separately. At a fixed row and fixed outside data and shell counts, \(G\) consists of a fixed indicator and the product of the activity tests on the recorded bins. Indeed the onset depends on the row alone, and which of the untouched red marks must be tested depends on the row and occupied shells alone. Write \(\mathcal M\) for the source measure on rows and templates in \(\Omega\) with this predicate. Its mass is \[\|\mathcal M\|=\theta |I|+o(1). \tag{5}\] This follows from the assumed convergence, (4), the red exclusions above and propagation of activity. The limit has no atoms at the endpoints of \(I\), so the uniform rounding error does not change the limit.
+
+We will use the interior part of this source, on which each test bin is at distance greater than \(2s\) from both ends of its shell. The discarded mass is \(o(1)\), since the independent prime probability of a mark in the boundary strips is \(O_s(\sum_r e^{-r})=o(1)\) by the same prime sum. We impose this interior condition only when taking lower bounds from the source.
+
+\subsection{Counting the two endpoints}\label{app:shifts-3}
+
+For a template \(\omega\in\Omega\) let \(h_0\) be the product of all its outside primes. Abbreviate \(\lambda_j=\lambda_{B_j}\) and \(N_j=N_{B_j}(i)\). For \(k=0,1,2\) put \((N)_0=1\), \((N)_1=N\), \((N)_2=N(N-1)\). On the space of rows \(i\) and \textbf{original} templates \(\omega\), define two measures by the point masses \[\nu_\pm(i,\omega)=\frac{\mathbf1_{h_0\mid X_i}}{T}
+           \prod_j (N_j)_{1\pm v_j}\lambda_j^{\mp v_j}.
+ \tag{6}\] The signs refer to replacing a slot by \(1\pm v_j\) red marks in its bin. Two marks are ordered and distinct, and a missing slot still has a specified bin in \(\omega\). Original source mass at this point is \[\mathcal M(i,\omega)=
+     \frac{\mathbf1_{h_0\mid X_i}\mathbf1_G}{T}\prod_j N_j .\]
+
+We claim \[\|\nu_+\|+\|\nu_-\|\ll_I 1. \tag{7}\] Both endpoint multisets of bins respect the shell caps. Each represented endpoint divisor is squarefree. Its rounded \(t\) equals \(\widehat t\pm\sum_j v_j y_j\), so by (2) and (4) the endpoints are in a fixed compact subinterval of \((0,c)\) for large \(T\). The rounding error in (4) still holds with twice as many slots. All distinguished choices and the reserved batches stay unchanged.
+
+Expand the falling factorials in (6) as sums over ordered prime choices in the bins. The resulting weights and template conditions are independent of the particular \(q\) in its block and of the representatives in the batches. If several original templates give the same endpoint, add their nonnegative weights before applying transfer. There are no row tests in (6). Thus the transfer upper bound applies, and we may expand the resulting reciprocal sum back over original templates.
+
+The contribution for each original template to that reciprocal sum is at most \[\frac1{h_0}\prod_j \lambda_j^{1\pm v_j}\lambda_j^{\mp v_j}
+     =\frac1{h_0}\prod_j\lambda_j . \tag{8}\] In particular a duplicated slot costs at most \(\lambda_j^2\) before the normalizing factor, since we sum over ordered pairs. This is why choosing \textbf{one} vector per original template suffices. On expanding the right side of (8) each original red product with distinguished data has just one template, by distinctness of its bins and their fixed order. There is no sum over alternative sign vectors.
+
+For completeness this last reciprocal sum is bounded. The distinguished data have bounded multiplicity, and \(p\ge T^{a_0}\) for some fixed \(a_0>0\). Write the original product as \(p b\). With \(b\) fixed the \(t\) restriction, widened by one at both ends, limits \(\log p\) to an interval of length \(O_I(A)\). Its reciprocal prime sum is \(O_I(A/L)\) by {\hyperref[lem:prime-sums]{the prime estimates}}. The total reciprocal sum of the \(b\) is bounded by \(\prod_{\exp A\le\ell<T}(1+1/\ell)\ll L/A\) over primes \(\ell\). This proves (7).
+
+Define a nonnegative function \(D\) by setting it to zero off \(G\) and otherwise putting \[D(i,\omega)=\prod_j(N_j/\lambda_j)^{-v_j}.\] On \(G\) every \(N_j\) is at least \(\exp(100r)\) in shell \(r\). The indices \(r\) are at least \(0.0001 W\), and there are \(O(W^3)\) slots. Consequently pointwise \[\begin{aligned}
+ D\nu_+&=\mathcal M\prod_{v_j=1}(1-1/N_j)=(1+o(1))\mathcal M,\\
+ D^2\nu_+&\le (1+o(1))\nu_- .
+ \end{aligned}\tag{9}\] The first product is used on \(G\) only. For the second bound the ratio on \(G\) when \(\nu_->0\) is the first product divided by \(\prod_{v_j=-1}(1-1/N_j)\). All errors are uniform.
+
+\subsection{Pairing the missing slots}\label{app:shifts-4}
+
+On the interior source and for \(j\in\mathcal R\) define \[a_j=\mathbf1_{B_j+s\ \mathrm{active}}
+       \frac{N_{B_j+s}/\lambda_{B_j+s}}{N_j/\lambda_j},
+ \qquad
+ b_j=\mathbf1_{B_j-s\ \mathrm{active}}
+       \frac{N_{B_j-s}/\lambda_{B_j-s}}{N_j/\lambda_j}.\] Sample an ordered pair \((j,k)\) of different test slots uniformly, given the source point. We will show that \[a_j b_k\ \longrightarrow\ 1 \quad\text{in measure}. \tag{10}\] This means that for every fixed \(\epsilon>0\) the mass of \(|a_j b_k-1|>\epsilon\) tends to zero, using interior source mass times the conditional pair probabilities.
+
+Fix the row, the outside data and all shell counts. Use any matching of the \(R\) test slots into \(\lfloor R/2\rfloor\) pairs with at most one leftover. Fix also the bins of all unpaired slots, including every slot outside \(\mathcal R\). For a matched pair, in a fixed order \((j,k)\), index the bins in their shells by integers \(z_j,z_k\) starting at zero. Write \(d_j=s/w_{r_j}\), \(d_k=s/w_{r_k}\), where \(r_j,r_k\) are their shell indices. Partition the full integer grid into two-point sets by the following rule. Fix a parity for this pair. If \(\lfloor z_j/d_j\rfloor\) has that parity, take the partner \[(z_j+d_j,z_k-d_k).\] Otherwise take \((z_j-d_j,z_k+d_k)\). This is an involution. Keep only sets with both configurations in full bins of their assigned shells.
+
+Take products of these two-point sets over the matching. Every such cell meeting \(\Omega\) lies entirely in \(\Omega\). Changing the orientation of any pair preserves the shell counts, the rounded sum \(\widehat t\) and the chosen vector \(v\) by Section~\ref{app:shifts-2}. No slot can collide with a different one because test shells contain only their single test slot. All interior source points belong to retained cells for every matching and parity choice. We include both orientations throughout the estimate even when one fails the interior condition or the activity tests.
+
+In a cell of positive \(\nu_+\) mass, normalize its restriction to a probability. Under this probability the orientations are independent. Indeed (6) at the test slots, all with \(v_j=-1\), contributes just \(\prod_{j\in\mathcal R}\lambda_j\) with no \(N_j\) factor. Everything else in (6) is fixed in the cell. Each orientation probability is in \([1/3,2/3]\) for all large \(T\) by (3). Moreover \(D\) factors as a fixed nonnegative constant times a product of functions of the individual orientations. At each test slot its varying factor is \[\mathbf1_{B_j\ \mathrm{active}}N_j/\lambda_j .\] This uses the product description of \(G\), including the activity imposed in addition to the original tests.
+
+Call a matched pair bad in this cell if the product of its two varying factors has values \(A_0,A_1\) on the two orientations satisfying \[|A_0-A_1|\ge\gamma\max(A_0,A_1)>0\] for a fixed \(0<\gamma<1\). For a nonnegative function \(Z\) with those values under probabilities \(p_0,p_1\) in \([1/3,2/3]\), \[\frac{(\mathbb EZ)^2}{\mathbb E Z^2}
+ =1-\frac{p_0p_1(A_0-A_1)^2}{\mathbb E Z^2}
+ \le 1-\gamma^2/9 .\] For other factors use Cauchy--Schwarz. If a cell has \(b\) bad pairs, multiplication therefore gives \[\int_{\mathrm{cell}} D\,d\nu_+
+ \le e^{-\gamma^2 b/18}
+ \sqrt{\nu_+(\mathrm{cell})\int_{\mathrm{cell}} D^2\,d\nu_+}.\] This includes cells where \(D\) vanishes identically. For every fixed \(\rho>0\) the cells with \(b\ge\rho\lfloor R/2\rfloor\) thus have total source mass \(o(1)\). Indeed their exponential factor is \(O(e^{-c_{\gamma,\rho} W})\), and summing the square roots by Cauchy--Schwarz costs \(O(1)\) by (7) and (9). This bound is uniform in the matching and parities, which can be chosen separately for each vector of shell counts.
+
+Now take the matching uniformly at random, leaving one uniformly random slot over when \(R\) is odd. Take independent uniform parities. At an interior source point the direction of each matched move is uniform between its two possibilities. When it moves slot \(j\) forward and \(k\) backward, the ratio of the new to the original two-factor product is \(a_j b_k\), including zero if one new bin is inactive. If \(|a_j b_k-1|>\epsilon\), the pair is bad with \(\gamma=\epsilon/(1+\epsilon)\). The expected fraction of bad pairs is therefore at least the fraction of ordered distinct pairs violating the bound at this point. On integrating, the expected bad fraction has upper bound \(\rho\|\mathcal M\|+o(1)\) by the preceding cell estimate. Let \(\rho\downarrow0\) to obtain (10).
+
+\subsection{Separating the two shifts}\label{app:shifts-5}
+
+Use \(d\Pi\) for the interior source mass times the conditional uniform law on ordered distinct test slots \((j,k)\). Put \(m_I=\theta |I|\), so \(\|\Pi\|=m_I+o(1)\). We claim \[\int a_j\,d\Pi\le m_I+o(1),\qquad
+ \int b_k\,d\Pi\le m_I+o(1). \tag{11}\]
+
+For the first inequality, \(j\) alone is uniform among the \(R\) slots. On terms with \(a_j>0\) replace \(B_j\) by \(B_j+s\), leaving the row and all other bins and data fixed. Every new red product is again counted by \(H\) at this row. In fact the row remains in \(E\) with the same strong density and weak density tests. The occupied shells are unchanged and the new bin is active. There is no need for a sign vector at the target. Its rounded position is \(\widehat t+s\). Count its mass by the same bin representation as before, imposing just \(H\) and omitting the sign and interior conditions. By single occupancy of this shell, replacing its bin changes the mass by the factor \[\frac{N_{B_j+s}}{N_j}=a_j\frac{\lambda_{B_j+s}}{\lambda_j}
+                         =(1+o(1))a_j ,\] uniformly by (3). This counts all target choices of the prime in that bin.
+
+Given the target template and the moved slot, the original template is recovered by reversing the move. The possible slot labels at the target are the same \(R\) labels, so summing with weight \(1/R\) charges each target template at most once. Its actual \(t\) lies in \(I+s\) enlarged by \(o(1)\) by (4). The assumed convergence bounds this mass by \(m_I+o(1)\) since the closure of \(I+s\) is inside \((0,c)\). This proves the first bound in (11). The second uses the move by \(-s\) and the interval \(I-s\).
+
+By (10) the integral of \(\sqrt{a_j b_k}\) has lower limit at least \(m_I\), by restricting to the event \(a_j b_k\ge1-\epsilon\) and letting \(\epsilon\downarrow0\). Thus (11) gives \[\int(\sqrt{a_j}-\sqrt{b_k})^2\,d\Pi=o(1).\] Together with (10) this implies \(a_j\to1\) and \(b_k\to1\) in measure. Indeed the square of the sum of the square roots is the square of their difference plus \(4\sqrt{a_j b_k}\). In fact \(\int(|a_j-1|+|b_k-1|)\,d\Pi=o(1)\), since the bounded negative parts of the two differences tend to zero in integral and (11) then bounds the positive parts. In particular, the backward ratio converges to one for a single uniformly sampled test slot. This deduction uses no upper bound on the individual ratios.
+
+\subsection{Moving several slots at once}\label{app:shifts-6}
+
+Fix an integer \(m\ge1\) and choose an ordered list of \(m\) distinct test slots uniformly without replacement. For large \(T\) we have \(R\ge m\). Each marginal is uniform, so by Section~\ref{app:shifts-5} the product of their \(m\) backward ratios converges to one in measure under the interior source and this sampling. Its integral has lower limit at least \(m_I\).
+
+Whenever this product is positive, move all \(m\) bins back by \(s\) simultaneously. These are different singleton shells. Each target bin is active at the same row, all required tests still hold, and the rounded position is \(\widehat t-ms\). As in Section~\ref{app:shifts-5} the target mass is the source mass times the product of the ratios times \(1+o(1)\) for fixed \(m\). Given the target and ordered list of slots the source template is determined. The common sampling weight is \(1/(R(R-1)\cdots(R-m+1))\), so the total charge is again at most the target mass. This gives \[\liminf_{T\to\infty}\mu_T(J)\ge\theta |I|
+ \quad\text{whenever }\overline{I-ms}\subset J .\] Here \(J\) is open and the inclusion with margin absorbs (4).
+
+The intervals \(I_*-ms\), \(m\ge1\), cover \((-\infty,0)\) because \(|I_*|>s\) and its right endpoint exceeds \(s\). Partition a given \(J\) in (1) into finitely many disjoint open subintervals up to their endpoints, each with closure in some \(I_*-ms\). This is possible by compactness of \(\overline J\) and the open cover. For each piece use the preceding lower bound with \(I-ms\) exhausting that piece from inside. Summing the finitely many bounds proves (1). The measure assertion follows by applying these bounds to compactly supported nonnegative continuous tests, approximated from below by step functions on disjoint open intervals.

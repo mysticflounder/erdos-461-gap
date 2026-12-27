@@ -1,0 +1,300 @@
+\section{Prime estimates and divisor weights}\label{app:auxiliary}
+
+% The prime estimates are those audited for gap-dispersion.md, Lemma 2,
+% and gap-escape-profile.md, (8). The rough window bound is the audited
+% estimate of gap-escape-sparse.md, (3).
+\begin{lemma}[Prime sums]\label{lem:prime-sums}
+For $2\le u\le v$ and every fixed $B>0$,
+\begin{equation}\label{eq:prime-reciprocal}
+  \sum_{u<p\le v}\frac1p
+  =\int_u^v\frac{dt}{t\log t}+O_B\big((\log u)^{-B}\big).
+\end{equation}
+This holds with either convention at each endpoint. Write $\Lambda(p^k)=\log p$
+for prime powers with $k\ge1$. Uniformly for $s\ge0$,
+\begin{equation}\label{eq:prime-weighted}
+  \sum_{p\le e^s}\frac{\log p}{p}=s+O(1),
+  \qquad
+  \sum_{q\le e^s}\frac{\Lambda(q)}q=s+O(1),
+\end{equation}
+where $q$ ranges over prime powers. In particular, with $A\ge1$ and
+$x(m)=\log m/A$, we have
+\begin{equation}\label{eq:prime-scaled}
+  \sum_{u_0\le x(p)\le v_0}\frac{x(p)}p=v_0-u_0+O(1/A)
+  \qquad(1\le u_0\le v_0).
+\end{equation}
+For any fixed $\theta>0$ and $1\le u_0\le v_0$,
+\begin{equation}\label{eq:prime-product}
+  \prod_{u_0\le x(p)\le v_0}\left(1+\frac{\theta}{p}\right)
+    \ll_{\theta} (v_0/u_0)^{\theta},
+  \qquad
+  \prod_{e^A\le p<T}\left(1+\frac1p\right)
+    =(1+o(1))\frac{\log T}{A}
+\end{equation}
+as $A\to\infty$ with $A<\log T$ in the last estimate.
+\end{lemma}
+
+\begin{proof}
+Use the prime number theorem with remainder
+$\pi(t)=\operatorname{li}(t)+O(t\exp(-c_1\sqrt{\log t}))$ for some $c_1>0$.
+This is equation (27.12.5) of the \emph{NIST Digital Library of Mathematical
+Functions} \cite{DLMFPNT}.
+Partial summation against $1/t$ gives the integral in
+\eqref{eq:prime-reciprocal}. The boundary errors are
+$O(\exp(-c_1\sqrt{\log u}))$, and the integrated error is bounded by a
+constant times
+$\int_{\log u}^\infty \exp(-c_1\sqrt y)\,dy$.
+Both bounds are $O_B((\log u)^{-B})$. Changing an endpoint adds at most $1/u$.
+
+Partial summation against $\log t/t$ gives
+$\sum_{p\le e^s}(\log p)/p=s+O(1)$. The integral of the remainder is bounded
+by a constant times $\int_{\log 3}^\infty (1+y)\exp(-c_1\sqrt y)\,dy$,
+and the boundary errors are bounded. The higher prime powers contribute
+at most $\sum_p\log p/(p(p-1))<\infty$, proving
+\eqref{eq:prime-weighted}. Subtraction proves \eqref{eq:prime-scaled},
+since a single endpoint changes the unscaled weighted sum by at most one.
+
+For the first product in \eqref{eq:prime-product}, use
+$\log(1+\theta/p)\le\theta/p$ and \eqref{eq:prime-reciprocal}.
+For the second product, the logarithm equals
+$\log((\log T)/A)+O(A^{-1})+O(\sum_{p\ge e^A}p^{-2})$ by the same
+prime sum and the expansion of $\log(1+1/p)$. The two errors tend to zero.
+\end{proof}
+
+\begin{lemma}[Divisor weights in a logarithmic interval]\label{lem:rough-window}
+Let $A\ge1$, $x(m)=\log m/A$ and $y\ge1$. If $J$ is an interval of length
+$H\ge1$, then
+\begin{equation}\label{eq:rough-window}
+ \sum_{\substack{x(d)\in J,\ d\ \mathrm{squarefree}\\
+                  x(p)\ge y\ \text{for every }p\mid d}}\frac1d
+ \ll 1+H/y .
+\end{equation}
+Primes $p\mid d$ in this statement range over the distinct prime factors
+of $d$.
+\end{lemma}
+
+\begin{proof}
+Let $v$ be the upper endpoint of $J$. If $v<y$, the only possible divisor
+is $1$. If $y\le v\le 2H$, the sum is at most
+$\prod_{y\le x(p)\le v}(1+1/p)\ll v/y$ by
+\eqref{eq:prime-product}. Suppose $v\ge y$ and $v>2H$.
+Then $2x(d)/v\ge1$ on the summation range. Expand
+$x(d)=\sum_{p\mid d}x(p)$ and write $d=bp$. For fixed $b$ the inner
+weighted prime sum has $x(p)\in J-x(b)$ and $x(p)\ge y$, so
+\eqref{eq:prime-scaled} bounds it by $O(H)$. Dropping the requirement that
+$p$ be absent from $b$ only increases the sum. All prime factors of $b$
+have $x$ between $y$ and $v$, so
+\[
+ \sum_{d}\frac1d
+ \le \frac2v\sum_b\frac1b
+         \sum_{\substack{x(p)\in J-x(b)\\x(p)\ge y}}\frac{x(p)}p
+ \ll \frac Hv\prod_{y\le x(p)\le v}(1+1/p)
+ \ll H/y .
+\]
+\end{proof}
+
+% The next proof ports the unmarked forward estimate of the independently
+% audited large-parts.md, Theorem 1. It keeps the vertex and path argument
+% but needs only unit-interval terminal mass bounds.
+\begin{lemma}[Exact large prime factors]\label{lem:large-parts}
+Take $I,V$ uniform on $\{1,\ldots,T\}$. Let $X_i=s_T(n+i)$,
+$g_i=\log(T/X_i)$ and $\rho=\mathbb P(X_I>T)$.
+For $1\le B<\log T$ define
+$D_B(m)=\prod_{p>e^B}p^{v_p(m)}$.
+For each $b\ge0$,
+\begin{equation}\label{eq:large-parts-tv}
+ d_{\mathrm{TV}}\big(\mathcal L(D_B(X_I)),\mathcal L(D_B(V))\big)
+ \ll \rho+\mathbb P(g_I>b)+\frac{b+1}{B}.
+\end{equation}
+Here $d_{\mathrm{TV}}$ is the supremum of the absolute difference in probabilities
+over all events. In particular, if $\rho\to0$ and
+$\log X_I/\log T\to1$ in probability, the distance tends to zero for
+$B=\alpha\log T$ with any fixed $0<\alpha<1$.
+\end{lemma}
+
+\begin{proof}
+We may take $B$ larger than an absolute constant since otherwise the
+right hand side bounds one after increasing its implied constant.
+Construct a tree by starting with $d=1$. A vertex with product $d$ has
+residual $R=\log(T/d)$. Stop when $R\le B$. At any other vertex append
+any prime power $q\le e^R$, replace $d$ by $dq$, and give this edge weight
+$\Lambda(q)/(qR)$. Distinct ordered paths are counted separately.
+Write $\mu(\pi)$ for the product of the edge weights on path $\pi$,
+with root weight one. The tree is finite since $R$ decreases by at
+least $\log 2$ on each edge. Let $\mathcal I$ and $\mathcal F$ denote
+the nonterminal and terminal vertices, including the full path in
+the data of each vertex. Write $R_\pi$ for its residual.
+
+By \eqref{eq:prime-weighted} the outgoing weights at residual $R>B$
+sum to $1+O(1/R)$. In a band $D<R\le2D$ with $D=2^jB$,
+the sum of the weights of steps staying in the band is at most
+$(R-D+O(1))/R\le3/4$ for large $B$. If $m$ is the mass entering that
+band, count its entry vertices and then each successive internal step.
+The total weight of vertices visited in the band is at most $4m$,
+by summing the geometric series. The mass exiting the band is at most
+$m+O(m/D)$, since the mass on internal edges is the total weight of
+visited vertices minus $m$, and each visited vertex has outgoing
+weight at most $1+O(1/D)$.
+
+Process the bands from large to small, retaining any mass that
+skips a band or has already stopped. The preceding estimate bounds the
+multiplicative increase at each band by $1+C/D$ for an absolute $C$.
+The product of these factors is at most $\exp(2C/B)$, so every entry
+mass is bounded. Summing the visit bounds divided by $D$ proves the
+first estimate below. The sum of outgoing weights minus vertex weight
+over all nonterminal vertices equals total terminal weight minus one
+because each non-root vertex has a unique parent. This gives the second
+estimate.
+\begin{equation}\label{eq:large-parts-tree}
+ \sum_{\pi\in\mathcal I}\frac{\mu(\pi)}{R_\pi}\ll B^{-1},
+ \qquad
+ \sum_{\pi\in\mathcal F}\mu(\pi)=1+O(B^{-1}).
+\end{equation}
+For any interval of residuals of length at most one, the outgoing
+weight from a vertex with residual $R>B$ to that interval is $O(1/R)$
+by \eqref{eq:prime-weighted}. The terminal mass in each unit interval is
+therefore $O(B^{-1})$. Summing these bounds with the factor $e^{-R_\pi}$
+gives
+\begin{equation}\label{eq:large-parts-rounding}
+   \sum_{\pi\in\mathcal F}\mu(\pi)e^{-R_\pi}\ll B^{-1}.
+\end{equation}
+
+For a fixed row $i$ with $X_i\le T$, run a walk on this tree. At a
+nonterminal vertex with product $d\mid X_i$, take the step $q$ with
+probability $\Lambda(q)/R$ for every prime power $q\mid X_i/d$.
+Use the remaining probability for failure. The sum of the step
+probabilities is $\log(X_i/d)/R=1-g_i/R$ because a prime of exponent
+$\ell$ in $X_i/d$ contributes $\ell$ terms of size $\log p$.
+Failure is immediate if $X_i>T$, and reaching a terminal vertex counts
+as success. For each $\pi$ put $w(\pi)=d\mu(\pi)$, with $d$ its
+product. The chance to reach $\pi$ starting at a row with $X_i\le T$
+is $w(\pi)$ when $d\mid X_i$ and zero otherwise. Indeed every
+intermediate product divides $d$ and all its step probabilities then
+have their prescribed values.
+
+If $0\le g_i\le b$, the failure probability at a reached vertex is
+at most $b/R_\pi$. Averaging over uniform $i$, the total chance to
+reach that vertex is at most
+$w(\pi)(T/d+1)/T\le2\mu(\pi)$ since $d\mid X_i$ implies $d\mid n+i$
+and $d\le T$. Thus the mass of failures in these rows is $O(b/B)$
+by \eqref{eq:large-parts-tree}. The other rows have total probability
+$\rho+\mathbb P(g_I>b)$. For the reference array $X_i=i$, the same
+walk fails with probability $O(B^{-1})$. In fact the sum of its
+gaps over multiples of $d$ is at most $T/d$, since
+\[
+ \sum_{1\le k\le T/d}\log\frac{T/d}{k}
+ \le\int_0^{T/d}\log\frac{T/d}{t}\,dt
+ = T/d .
+\]
+Its contribution to failure at $\pi\in\mathcal I$ is at most
+$\mu(\pi)/R_\pi$.
+
+Success at $\pi$ gives $D_B(X_i)=D_B(d)$ because $X_i/d\le T/d\le e^B$.
+The mass of each successful pair $(\pi,i)$ is $w(\pi)/T$.
+Extend this measure to all terminal pairs with $d\mid n+i$, using the
+same mass $w(\pi)/T$ per pair. For each $\pi$ the total mass of extended
+pairs differs from $\mu(\pi)$ by at most
+$w(\pi)/T=\mu(\pi)e^{-R_\pi}$, since the number of multiples in the
+interval differs from $T/d$ by at most one. By
+\eqref{eq:large-parts-tree} and \eqref{eq:large-parts-rounding}, the
+total extended mass is $1+O(B^{-1})$. The added mass is therefore
+$O(\rho+\mathbb P(g_I>b)+(b+1)/B)$. This extension permits counting
+all $d\mid n+i$ without imposing the strict prime cutoff on $d$.
+Push the extended measure to $D_B(d)$. By the estimate on each path,
+its difference on every event from the image of the path weights
+$\mu$ is $O(B^{-1})$. By the bound on failures and on added mass, its
+difference on every event from the law of $D_B(X_I)$ is
+$O(\rho+\mathbb P(g_I>b)+(b+1)/B)$.
+
+For the reference array the extended pairs have $d\mid i$ and the
+same masses. Their pushforward differs from the image of $\mu$ by
+$O(B^{-1})$ by \eqref{eq:large-parts-rounding}. The reference failure
+bound and the estimate for total extended mass then give an
+$O(B^{-1})$ discrepancy between that image and the law of $D_B(V)$.
+The triangle inequality proves \eqref{eq:large-parts-tv}.
+For the last assertion, take $b=\xi\log T$, apply the assumed convergence
+for each fixed $\xi>0$, and let $\xi\downarrow0$.
+\end{proof}
+
+% This is the initial-scale argument of gap-escape-sparse.md, (2).
+\begin{lemma}[Counts of large-prime divisors on exceptional rows]\label{lem:sparse-prefix}
+Suppose $f(n,T)/T\to0$ and $\log X_I/\log T\to1$ in probability. Let
+$E=\{i:X_i>T\}$. For real $a,b>0$ let $B_i(a,b)$ count squarefree
+divisors $d\mid X_i$ with $d\le T^{1-b}$ and with all prime factors
+greater than $T^a$. There is an integer $j_0\to\infty$ with
+$j_0\le\sqrt{\log\log T}$ such that for each fixed $a,b>0$,
+\begin{equation}\label{eq:sparse-prefix}
+ e^{10j_0}\mathbb E\big[\mathbf1_{\{I\in E\}} B_I(a,b)\big]\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A label exceeding $T$ occurs at most once, since two occurrences
+would make it divide a nonzero difference of positions of size less
+than $T$. Hence $\mathbb P(I\in E)\le f(n,T)/T=o(1)$.
+Fix $0<a,b<1$ for now and consider the same divisor count on the
+reference integer $V$. All candidate divisors are less than $T$, so
+each is present in $X_I$ exactly when it divides $n+I$. Its probability
+of dividing $n+I$ and its probability of dividing $V$ differ by at
+most $2/T$ by counting multiples. There are at most $T^{1-b}$
+candidates, so the two expected counts differ by $O(T^{-b})$.
+
+The divisor count is a function of $D_{a\log T}(X_I)$. If $X_I\le T$
+it is at most $2^{\lceil1/a\rceil}$ because $X_I$ has at most
+$\lceil1/a\rceil$ distinct primes above $T^a$. The same bound holds
+for $V$. Truncate the function at $2^{\lceil1/a\rceil}$. The expectations
+of this bounded function under the two laws differ by $o(1)$ by
+Lemma~\ref{lem:large-parts}, since the expectation can be expressed as
+the integral of the probabilities of its upper level sets. The
+contribution from $I\in E$ to the truncated expectation is at most
+$2^{\lceil1/a\rceil}\mathbb P(I\in E)=o(1)$. Subtracting the matching
+contributions from $I\notin E$ and from $V$ in the original
+expectation comparison proves
+$\mathbb E[\mathbf1_{\{I\in E\}}B_I(a,b)]=o(1)$.
+
+For each integer $k\ge1$ choose a threshold beyond which this
+expectation is at most $e^{-11k}$ for each pair
+$a=b=1/m$ with $2\le m\le k+1$, and beyond which $\sqrt{\log\log T}\ge k$.
+Take the thresholds strictly increasing and tending to infinity.
+Set $j_0=k$ from the $k$th threshold up to the next threshold.
+For any fixed $a,b>0$ choose $m\ge2$ with $1/m\le\min(a,b)$.
+The count $B_I(a,b)$ is bounded by $B_I(1/m,1/m)$. For large $T$
+the chosen value of $m$ is included among the first $j_0$ pairs,
+and \eqref{eq:sparse-prefix} holds by the bound $e^{-j_0}$.
+\end{proof}
+
+% The final bounds are the small-prime and distinguished-prime estimates
+% used in gap-escape.md, section 4.
+\begin{lemma}[Removal of small prime powers]\label{lem:small-part}
+Put $L=\log T$, $W=\log L$ and $A=W^2$. For $X_i\le T$ let $s_i$
+be its part supported on primes $p<e^A$, retaining their full powers,
+and put $s_i=1$ for $X_i>T$. Then
+\begin{equation}\label{eq:small-part}
+ \mathbb E\log s_I\le A+O(1),\qquad
+ \mathbb P\big(X_I\le T,\ p^2\mid X_I\text{ for some }p\ge e^A\big)=o(1).
+\end{equation}
+For a set $\mathcal R$ of primes at most $T^{1/3}$ with
+$\sum_{p\in\mathcal R}1/p=\lambda+o(1)$ and fixed $\lambda>0$, the
+probability that no prime of $\mathcal R$ divides $n+I$ is at most
+$\lambda^{-1}+o(1)$.
+\end{lemma}
+
+\begin{proof}
+If $X_i\le T$ and $p^k\mid X_i$, then $p^k\le T$ and $p^k\mid n+i$.
+Counting multiples of $p^k$ gives
+\[
+ \mathbb E\log s_I
+ \le\sum_{p<e^A}\sum_{\substack{k\ge1\\p^k\le T}}
+          \log p\left(\frac1{p^k}+\frac1T\right)
+ \le A+O(1).
+\]
+The main sum is bounded by \eqref{eq:prime-weighted}, and the errors
+from $1/T$ sum to at most $e^A L/T=o(1)$. For the repeated primes use
+the union bound on $p\ge e^A$ with $p^2\le T$. Their total probability
+is at most $\sum_{p\ge e^A}2/p^2=o(1)$.
+
+The expected number of hits from $\mathcal R$ is $\lambda+o(1)$.
+For distinct $p,q\in\mathcal R$ the probability of a joint hit differs
+from $1/(pq)$ by at most $1/T$. Expanding the variance therefore
+bounds it by $\sum_{p\in\mathcal R}1/p+O(T^{2/3}/T)=\lambda+o(1)$.
+Chebyshev's inequality at the event of no hit proves the last assertion.
+\end{proof}

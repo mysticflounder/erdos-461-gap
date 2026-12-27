@@ -1,0 +1,25 @@
+name = "Erdos461"
+version = "0.1.0"
+keywords = ["math", "number-theory", "smooth-numbers", "lean4", "mathlib"]
+defaultTargets = ["Erdos461"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Erdos461"
+
+# Comparator gate: comparator/Headline/. Not a default target; build it with
+#   lake build Headline
+# Challenge imports Mathlib only and states the headline theorems with `sorry`.
+# Solution imports the project and proves the same statements.
+[[lean_lib]]
+name = "Headline"
+srcDir = "comparator"
+roots = ["Headline.Challenge", "Headline.Solution"]

@@ -1,0 +1,326 @@
+\section{Proof of the normalized gap theorem}\label{sec:gap-proof}
+
+Suppose that \(T\to\infty\) through integers, with
+\(n=n(T)\in\mathbb Z_{\ge 0}\), and that
+\begin{equation}\label{eq:gap-normalization}
+  f(n,T)/T\longrightarrow 0,\qquad
+  \log X_I/\log T\longrightarrow 1\quad\text{in probability},
+\end{equation}
+where \(X_i=s_T(n+i)\) and \(I\) is uniform on \(\{1,\ldots,T\}\).
+Write \(L=\log T\), \(W=\log L\), \(A=W^2\), \(U=L/A\), and
+\(g_i=\log(T/X_i)\). The conclusion of Theorem~\ref{thm:main} is that
+\(\Pr(g_I\le KA)\to 0\) for every fixed \(K>0\).
+
+Let \(E=\{i:X_i>T\}\) be the exceptional rows and call the rest ordinary.
+If \(X_i=X_j\) with \(i\ne j\), then \(X_i\)
+divides both \(n+i\) and \(n+j\), so \(X_i\le |i-j|<T\). The labels
+on \(E\) are therefore distinct and
+\begin{equation}\label{eq:gap-exceptional-rows}
+  \Pr(I\in E)\le f(n,T)/T=o(1).
+\end{equation}
+For each positive integer \(b\) put \(x(b)=\log b/A\), and for a divisor
+\(h\) put \(t(h)=x(h)-U\). Every incidence \(h\mid X_i\) with
+\(t(h)>0\) lies on \(E\). The argument first determines how much
+incidence mass lies outside \(E\) for bounded negative \(t(h)\).
+
+\subsection{The selected incidences}
+
+A mark is a prime \(\ell<T\) with \(x(\ell)\ge 1\). At row \(i\), an
+actual mark is one dividing \(X_i\). The prime factors of a squarefree
+divisor \(h\) supported on marks are its red marks. Shell \(r\), for an
+integer \(r\ge 0\), is the range \(e^r\le x<e^{r+1}\).
+
+Fix \(\lambda\ge 4\) and set \(\delta_*=\tfrac13 e^{-\lambda}\).
+With \(\epsilon_*=\epsilon(\delta_*)\) from Lemma~\ref{lem:inverse-sieve},
+take
+\[
+  0<a<\min(\delta_*/3,\epsilon_*/3),\qquad a_0=ae^{-\lambda}.
+\]
+The distinguished prime \(p\) ranges over the primes \(\mathcal P\) in
+\((T^{\delta_*},T^{1/3}]\). The distinguished prime \(q\) ranges over the
+primes \(\mathcal Q\) in the dyadic blocks
+\((Q,2Q]\subseteq(T^{a_0},T^a]\), with \(Q\) a power of two.
+The two ranges are disjoint and, for all sufficiently large \(T\), their
+primes are marks because \(A=o(L)\). By \eqref{eq:prime-reciprocal},
+each range has reciprocal sum \(\lambda+o(1)\). The integral of
+\(1/(u\log u)\) on either full range is \(\lambda\), and in
+\(\mathcal Q\) at most the two end blocks are lost, each of which
+has reciprocal sum \(O(1/L)\) by the same estimate.
+
+Use the parameters
+\[
+  \tau=10^{-6},\quad \kappa=\tau/10,\quad c=\tau^2/10^5,\quad
+  r_1=\lceil(1-\tau/2)W\rceil,\quad r_2=\lceil(1-\tau/4)W\rceil .
+\]
+In an incidence \((i,h,p,q)\), \(h\mid X_i\) is a squarefree
+product of marks divisible by \(p\in\mathcal P\) and \(q\in\mathcal Q\).
+Write \(h=pqdzZ\).
+Apart from \(p,q\), the red choices are as follows.
+\begin{itemize}
+  \item \(d\) contains the red marks in shells \(r\ge r_2\), with no
+  count restriction.
+  \item \(z\) contains the red marks in shells \(r<r_1\), with at most
+  \(\lceil W^2\rceil\) red marks in each shell.
+  \item \(Z\) contains the red marks in shells \(r_1\le r<r_2\).
+  Intersect each of those shells with each dyadic prime interval
+  \((2^v,2^{v+1}]\). In each intersection, partition the primes in
+  increasing order into batches of \(\lfloor L^\kappa\rfloor\), and
+  discard the last incomplete batch. Choose \(k\) distinct
+  intersections, with \(\tau W/10\le k\le W\), one full batch in each
+  intersection, and one prime from each chosen batch.
+\end{itemize}
+We impose \(p\in\mathcal P_d^*\) for the sets constructed in
+Appendix~\ref{app:transfer}. This restriction depends on \(n,T,d\)
+and the fixed parameters, and is unchanged when red choices in \(z\)
+are changed. For large \(T\), both distinguished primes are above the
+shells used for \(Z\) since \(Ae^{r_2}=o(L)\).
+
+Put \(J=(-\infty,c)\). Each selected incidence contributes mass \(1/T\)
+at \(t(h)\), if this coordinate belongs to \(J\). Denote the total
+measure by \(\mathcal M_T\), and the contribution of a class \(D\) of
+incidences by \(\mathcal M_T[D]\). The transfer theorem of
+Appendix~\ref{app:transfer} gives a constant \(0<C<\infty\) with
+\begin{equation}\label{eq:gap-full-profile}
+  \mathcal M_T\longrightarrow C\,dt
+  \quad\text{against continuous compactly supported tests in }J.
+\end{equation}
+In particular, the masses on any fixed compact subset of \(J\) are
+bounded, by testing against a nonnegative cutoff equal to one on that
+subset. On any fixed compact interval in \((-\infty,0]\), enlarging the
+family by dropping the restrictions on \(z,Z\) and \(p\in\mathcal P_d^*\)
+adds mass \(o(1)\). The enlarged family still requires \(h\) to be a
+squarefree product of marks and retains the distinguished prime
+conditions.
+
+\subsection{The partition on exceptional rows}
+
+Set \(\delta=10^{-8}\). Use the subset-sum estimate of
+Appendix~\ref{app:profile} at density excess \(\delta/2\) to choose
+\(\epsilon,c_0,m_0\), with \(\epsilon\) reduced to at most \(1/4\) and
+\(c_0\) to at most one. Fix \(\eta,m\) with
+\[
+  0<\eta<10^{-8}\min(\delta,\kappa,\epsilon,c_0),\qquad
+  m\in\mathbb Z_{>0},\qquad (c_0/3)2^m>400 .
+\]
+Start the mesh at an integer \(j_0=j_0(T)\to\infty\) with
+\(j_0\le\sqrt W\). The successor of \(j\) is
+\(\lceil(1+\eta/100)j\rceil\), and the mesh ends before exceeding
+\((1-\tau)W\). Choose \(j_0\) by Lemma~\ref{lem:sparse-prefix}, along the
+original sequence. Specifically, for every fixed \(a',b'>0\), its
+choice satisfies
+\[
+  e^{10j_0}\,\mathbb E[\mathbf 1_{\{I\in E\}}B_I(a',b')]
+  \longrightarrow 0,
+\]
+where \(B_i(a',b')\) counts the squarefree divisors of \(X_i\) at most
+\(T^{1-b'}\) whose prime factors exceed \(T^{a'}\).
+
+At a mesh point \(j\), call a row weakly dense if it has at least
+\((1+\delta/2)j\) distinct actual marks with \(1\le x<e^j\), and
+strongly dense if it has at least \((1+\delta)j\). The onset is the
+first strongly dense mesh point, when one exists. Divide shell \(r\)
+from the left into bins of width \(2^{-\lceil100r\rceil}\), allowing a
+shorter last bin. A red mark of shell \(r\) is active at row \(i\)
+when its bin contains at least \(e^{100r}\) distinct actual marks.
+
+At every weakly dense mesh point \(j\), use the complete shells with
+\((1+\eta)j\le r\) and \(r+1\le(1+2\eta)j\). In this range test all
+red marks in a shell that ends a chain of \(m+1\) red-occupied shells,
+all in the range, with consecutive index gaps at least three.
+A test fails when the tested mark is inactive. All shells used in
+these tests have index below \(r_1\), since
+\((1+2\eta)(1-\tau)<1-\tau/2\).
+
+On the incidences with row in \(E\), let \(F\) be the class with a
+failed test, \(H\) the class outside \(F\) with onset \(j_0\), and
+\(S\) the class outside \(F\) with a later onset or no onset. These are
+disjoint and exhaust the incidences on \(E\). We use the following
+estimates for these exact classes.
+\begin{enumerate}
+  \item Appendix~\ref{app:crowding} proves
+  \begin{equation}\label{eq:gap-failed-cancellation}
+    \int_J\psi\,d\mathcal M_T[F]=o(1)
+    \quad\left(\psi\in C_c^\infty(J),\
+      \int_J t^v\psi(t)\,dt=0\ \text{for }0\le v<m_0\right).
+  \end{equation}
+  Each failing incidence is assigned to its largest failing mesh point,
+  so restrictions at higher points are preserved during the
+  completion by lower red marks.
+  \item Appendix~\ref{app:sparse} proves, on every fixed compact
+  subinterval \(D\) of \(J\),
+  \begin{equation}\label{eq:gap-sparse-negligible}
+    \mathcal M_T[S](D)=o(1).
+  \end{equation}
+  \item Using activity from Appendix~\ref{app:crowding} and signed
+  sums from Appendix~\ref{app:signs}, Appendix~\ref{app:shifts} proves
+  the following implication. Along any subsequence on which
+  \(\mathcal M_T[H]\to\theta\,dt\) against continuous compactly
+  supported tests in \((0,c)\), each bounded open interval \(D\) with
+  \(\overline D\subset(-\infty,0)\) satisfies
+  \begin{equation}\label{eq:gap-shift}
+    \liminf \mathcal M_T[H](D)\ge \theta |D|.
+  \end{equation}
+  The shifts change red choices within a row, so the row stays in \(E\).
+\end{enumerate}
+
+\subsection{Incidence mass on exceptional rows}
+
+\begin{proposition}\label{prop:exceptional-exhaustion}
+Under \eqref{eq:gap-normalization}, for the selected incidence family
+above and every fixed \(M>0\),
+\begin{equation}\label{eq:gap-ordinary-mass}
+  \mathcal M_T[i\notin E]([-M,0])\longrightarrow 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Start with an arbitrary subsequence. Take a nonnegative smooth function
+\(b\) compactly supported in \(J\) and positive on an open interval.
+For \(0\le u,v<m_0\) the moment matrix
+\[
+  B_{uv}=\int_J t^{u+v}b(t)\,dt
+\]
+is positive definite, since the associated quadratic form integrates
+the square of a polynomial against \(b\), and a nonzero polynomial
+cannot vanish throughout an open interval. By
+\eqref{eq:gap-full-profile} and \(0\le\mathcal M_T[F]\le\mathcal M_T\),
+the finitely many integrals of \(t^v b(t)\) against \(\mathcal M_T[F]\)
+are bounded. Pass to a further subsequence on which they all converge.
+Since \(B\) is invertible, there is a polynomial \(P\) of degree at most
+\(m_0-1\) whose integrals against \(t^v b(t)\,dt\) equal these limits.
+
+For \(\psi\in C_c^\infty(J)\) use the same matrix to find a linear
+combination \(q_\psi\) of the \(t^v b(t)\) with the same first \(m_0\)
+moments as \(\psi\). Applying \eqref{eq:gap-failed-cancellation} to
+\(\psi-q_\psi\), and using that \(P\) is in the span of the moment
+polynomials, yields
+\begin{equation}\label{eq:gap-failed-limit}
+  \int_J\psi\,d\mathcal M_T[F]\longrightarrow
+  \int_J\psi(t)P(t)\,dt.
+\end{equation}
+For nonnegative \(\psi\), the limit lies between \(0\) and
+\(C\int_J\psi(t)\,dt\) by \eqref{eq:gap-full-profile}. If \(P\) took a
+value outside \([0,C]\), a nonnegative smooth bump supported where
+the strict inequality persists would contradict that bound. Thus
+\(0\le P\le C\) on \(J\). A nonconstant polynomial is unbounded on a
+left half-line, so \(P=\beta\) for some \(0\le\beta\le C\).
+
+The local mass bound extends \eqref{eq:gap-failed-limit} to continuous
+tests by uniform smooth approximation with supports in a fixed
+compact neighborhood in \(J\). Both \eqref{eq:gap-failed-limit} and
+\eqref{eq:gap-full-profile} also give convergence of the masses of
+bounded intervals with closure in \(J\), since continuous upper and
+lower approximations to an interval indicator can differ only in
+arbitrarily short neighborhoods of its endpoints.
+
+On \((0,c)\) all incidences lie on \(E\). Subtracting the contributions
+of \(F\) and \(S\), using \eqref{eq:gap-sparse-negligible}, gives
+\(\mathcal M_T[H]\to(C-\beta)\,dt\) there. For every bounded open
+interval \(D\) with \(\overline D\subset(-\infty,0)\),
+\eqref{eq:gap-shift} now gives
+\[
+  \begin{aligned}
+  \limsup\mathcal M_T[i\notin E](D)
+  &\le \limsup\bigl(\mathcal M_T(D)-\mathcal M_T[F](D)\bigr)
+       -\liminf\mathcal M_T[H](D)\\
+  &\le (C-\beta)|D|-(C-\beta)|D|=0 .
+  \end{aligned}
+\]
+For \(0<u<M\), cover \([-M,0]\) by \((-M-1,-u)\) and \([-u,0]\).
+The first interval has ordinary incidence mass tending to zero.
+The full mass of the second tends to \(Cu\), by
+\eqref{eq:gap-full-profile} and the interval approximation above.
+Taking \(u\downarrow0\) proves \eqref{eq:gap-ordinary-mass} on the
+extracted subsequence. If the limit failed on the original sequence,
+there would be a subsequence with the mass bounded away from zero,
+contradicting the same extraction on that subsequence.
+\end{proof}
+
+\subsection{Capturing rows with a small gap}
+
+Fix \(K,R>0\). For \(i\notin E\), let \(s_i\) be the part of \(X_i\)
+supported on primes \(\ell<e^A\), including their full powers. Set
+\(s_i=1\) on \(E\). The number of multiples of any \(d\ge 1\) in
+\([n+1,n+T]\) differs from \(T/d\) by at most one. On an ordinary row,
+\(\ell^r\mid X_i\) implies both \(\ell^r\mid n+i\) and \(\ell^r\le T\).
+Expanding the logarithm of the small part into prime-power hits gives
+\begin{equation}\label{eq:gap-small-part-mean}
+  \mathbb E[\mathbf 1_{\{I\notin E\}}\log s_I]
+  \le \sum_{\substack{\ell< e^A\\\ell\ \mathrm{prime}}}
+       \ \sum_{\substack{r\ge 1\\\ell^r\le T}}
+          (\log\ell)\left(\frac1{\ell^r}+\frac1T\right)
+  \le A+O(1).
+\end{equation}
+For the last bound, \eqref{eq:prime-weighted} at \(s=A\) bounds the
+first powers by \(A+O(1)\). The higher powers are bounded by
+\(\sum_{m\ge2}(\log m)/(m(m-1))<\infty\). For the \(1/T\) terms
+there are at most \(L/\log\ell\) powers of each prime and at most
+\(e^A\) primes, giving \(e^A L/T=o(1)\).
+Markov's inequality now bounds the probability of an ordinary row
+with \(\log s_i>RA\) by \((1+o(1))/R\).
+
+For an ordinary row with a repeated mark, there is a prime
+\(\ell\ge e^A\) with \(\ell^2\mid X_i\) and \(\ell^2\le T\).
+The same multiple count gives a probability at most
+\[
+  \sum_{\substack{e^A\le\ell,\ \ell^2\le T\\\ell\ \mathrm{prime}}}
+     \left(\frac1{\ell^2}+\frac1T\right)
+  \le \sum_{m\ge e^A}\frac2{m^2}=o(1).
+\]
+
+For either distinguished prime set \(\mathcal D=\mathcal P,\mathcal Q\),
+let \(N_{\mathcal D}=\sum_{p\in\mathcal D}\mathbf 1_{\{p\mid n+I\}}\).
+The multiple counts give the single-hit probabilities
+\(1/p+O(1/T)\) and the pair-hit probabilities \(1/(pq)+O(1/T)\) for
+distinct \(p,q\in\mathcal D\). Thus
+\[
+  \mathbb E N_{\mathcal D}=\lambda+o(1),\qquad
+  \operatorname{Var}(N_{\mathcal D})
+  \le \mathbb E N_{\mathcal D}+O(|\mathcal D|^2/T)=\lambda+o(1).
+\]
+Indeed, each indicator has variance at most its mean, and its
+covariance with a distinct indicator is \(O(1/T)\) by subtracting
+the product of the two means from the pair-hit probability.
+Here \(|\mathcal D|\le T^{1/3}\). Chebyshev's inequality bounds the
+probability that either set has no hit by \(2/\lambda+o(1)\).
+All these primes are below \(T\), so a hit contributes a prime of
+\(X_I\).
+
+Consider a row \(i\notin E\) with \(g_i\le KA\), \(\log s_i\le RA\),
+no repeated mark, and at least one hit in each distinguished prime
+set. Then \(h=X_i/s_i\) is squarefree, supported on marks, and divisible
+by a pair \(p\in\mathcal P\), \(q\in\mathcal Q\). Since \(g_i\ge0\)
+and \(\log s_i\ge0\),
+\[
+  -(K+R)\le t(h)=-\frac{g_i+\log s_i}{A}\le0.
+\]
+Choose one such pair for each row, for example the least prime in
+each set that hits the row. Distinct rows give distinct enlarged
+incidences. Their probability is at most the enlarged incidence mass
+off \(E\) in \([-(K+R),0]\). This mass tends to zero by
+Proposition~\ref{prop:exceptional-exhaustion} and the enlargement
+estimate of Appendix~\ref{app:transfer}. Adding the excluded row
+probabilities, including \eqref{eq:gap-exceptional-rows}, gives
+\[
+  \limsup_{T\to\infty}\Pr(g_I\le KA)\le \frac1R+\frac2\lambda.
+\]
+The parameters \(R>0\) and \(\lambda\ge4\) can be any fixed constants.
+Taking them arbitrarily large proves Theorem~\ref{thm:main}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:multiplicity}]
+For fixed \(K>0\), Theorem~\ref{thm:main} at \(K+1\) gives
+\(X_I<Te^{-(K+1)A}\) with probability \(1-o(1)\). There are at most
+\(Te^{-(K+1)A}\) positive integer labels below that threshold.
+Those occurring at most \(e^{KA}\) times account for at most
+\(Te^{-A}\) rows, so their probability is \(o(1)\).
+\end{proof}
+
+% Proof ledger (PROVEN, pen and paper, by the audited source argument).
+% Family, two-sided transfer, and enlargement: Appendix app:transfer.
+% Subset sums: Appendix app:profile. Prime estimates: Lemma lem:prime-sums.
+% Failed-test cancellation and activity: Appendix app:crowding.
+% Signed sums, sparse class, and shifts: appendices app:signs,
+% app:sparse, and app:shifts respectively.
+% Exhaustion, row capture, and multiplicity: proofs in this section.
+% The open Lean obligations for the analytic inputs are separate from
+% the pen-and-paper proof.
