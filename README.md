@@ -112,6 +112,7 @@ with two kernels (nanoda and Lean). The commands and the pinned tool versions ar
 
 ## How to cite
 
+Concept DOI (all versions): [10.5281/zenodo.25698270](https://doi.org/10.5281/zenodo.25698270).
 See [`CITATION.cff`](CITATION.cff). In BibTeX:
 
 ```bibtex
@@ -119,6 +120,7 @@ See [`CITATION.cff`](CITATION.cff). In BibTeX:
   author       = {McKenna, Adam},
   title        = {Logarithmic gaps for distinct smooth components in short intervals},
   year         = {2026},
+  doi          = {10.5281/zenodo.25698270},
   howpublished = {\url{https://github.com/mysticflounder/erdos-461-gap}},
   note         = {Manuscript and Lean formalization}
 }

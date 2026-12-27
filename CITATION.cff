@@ -14,6 +14,7 @@ abstract: >-
 authors:
   - family-names: McKenna
     given-names: Adam
+doi: "10.5281/zenodo.25698270"
 repository-code: "https://github.com/mysticflounder/erdos-461-gap"
 license:
   - CC-BY-4.0
