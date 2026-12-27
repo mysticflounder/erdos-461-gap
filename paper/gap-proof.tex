@@ -298,51 +298,29 @@ enlargement estimate show that these rows have probability \(o(1)\).
 
 Fix \(K,R>0\). For \(i\notin E\), let \(s_i\) be the part of \(X_i\)
 supported on primes \(\ell<e^A\), including their full powers. Set
-\(s_i=1\) on \(E\). The number of multiples of any \(d\ge 1\) in
-\([n+1,n+T]\) differs from \(T/d\) by at most one. On an ordinary row,
-\(\ell^r\mid X_i\) implies both \(\ell^r\mid n+i\) and \(\ell^r\le T\).
-Expanding the logarithm of the small part into prime-power hits gives
+\(s_i=1\) on \(E\). Since \(E=\{i:X_i>T\}\), this is the quantity
+\(s_i\) of Lemma~\ref{lem:small-part}, and \(\log s_I=0\) on \(E\).
+The first estimate of \eqref{eq:small-part} gives
 \begin{equation}\label{eq:gap-small-part-mean}
-  \Exp[\mathbf 1_{\{I\notin E\}}\log s_I]
-  \le \sum_{\substack{\ell< e^A\\\ell\ \mathrm{prime}}}
-       \ \sum_{\substack{r\ge 1\\\ell^r\le T}}
-          (\log\ell)\left(\frac1{\ell^r}+\frac1T\right)
-  \le A+O(1).
+  \Exp[\mathbf 1_{\{I\notin E\}}\log s_I]=\Exp\log s_I\le A+O(1).
 \end{equation}
-For the last bound, \eqref{eq:prime-weighted} at \(s=A\) bounds the
-first powers by \(A+O(1)\). The higher powers are bounded by
-\(\sum_{m\ge2}(\log m)/(m(m-1))<\infty\). For the \(1/T\) terms
-there are at most \(L/\log\ell\) powers of each prime and at most
-\(e^A\) primes, giving \(e^A L/T=o(1)\).
-Markov's inequality now bounds the probability of an ordinary row
-with \(\log s_i>RA\) by \((1+o(1))/R\).
+As \(\log s_I\ge0\), Markov's inequality bounds the probability of an
+ordinary row with \(\log s_i>RA\) by \((A+O(1))/(RA)=(1+o(1))/R\).
 
-For an ordinary row with a repeated mark, there is a prime
-\(\ell\ge e^A\) with \(\ell^2\mid X_i\) and \(\ell^2\le T\).
-The same multiple count gives a probability at most
-\[
-  \sum_{\substack{e^A\le\ell,\ \ell^2\le T\\\ell\ \mathrm{prime}}}
-     \left(\frac1{\ell^2}+\frac1T\right)
-  \le \sum_{m\ge e^A}\frac2{m^2}=o(1).
-\]
+A repeated mark at an ordinary row \(i\) is a mark \(\ell\) with
+\(\ell^2\mid X_i\). It satisfies \(\ell\ge e^A\), since a mark has
+\(x(\ell)\ge1\). By the second estimate of \eqref{eq:small-part}, the
+ordinary rows with a repeated mark have probability \(o(1)\).
 
-For either distinguished prime set \(\mathcal D=\mathcal P,\mathcal Q\),
-let \(N_{\mathcal D}=\sum_{p\in\mathcal D}\mathbf 1_{\{p\mid n+I\}}\).
-The multiple counts give the single-hit probabilities
-\(1/p+O(1/T)\) and the pair-hit probabilities \(1/(pq)+O(1/T)\) for
-distinct \(p,q\in\mathcal D\). Thus
-\[
-  \Exp N_{\mathcal D}=\lambda+o(1),\qquad
-  \Var(N_{\mathcal D})
-  \le \Exp N_{\mathcal D}+O(|\mathcal D|^2/T)=\lambda+o(1).
-\]
-Indeed, each indicator has variance at most its mean, and its
-covariance with a distinct indicator is \(O(1/T)\) by subtracting
-the product of the two means from the pair-hit probability.
-Here \(|\mathcal D|\le T^{1/3}\). Chebyshev's inequality bounds the
-probability that either set has no hit by \(2/\lambda+o(1)\).
-All these primes are below \(T\), so a hit contributes a prime of
-\(X_I\).
+The distinguished sets \(\mathcal P\) and \(\mathcal Q\) consist of
+primes at most \(T^{1/3}\), the latter since \(a<1/3\). Each has
+reciprocal sum \(\lambda+o(1)\) with \(\lambda\ge4\) fixed
+(Section~\ref{sec:gap-selected}). The last assertion of
+Lemma~\ref{lem:small-part}, applied with \(\mathcal R=\mathcal P\) and
+with \(\mathcal R=\mathcal Q\), bounds the probability that either set
+has no prime dividing \(n+I\) by \(2/\lambda+o(1)\). A prime of either
+set dividing \(n+I\) is called a hit. All these primes are below \(T\), so
+a hit contributes a prime of \(X_I\).
 
 Consider a row \(i\notin E\) with \(g_i\le KA\), \(\log s_i\le RA\),
 no repeated mark, and at least one hit in each distinguished prime

@@ -797,7 +797,7 @@ most one. Take
 \[0<\eta<10^{-6}\min(\delta,\tau,\epsilon,c_0),
 \qquad \alpha=c_0/3.\]
 Use the mesh starting at an integer \(j_0\to\infty\)
-with \(j_0\le\lceil\sqrt W\rceil\), with successor
+with \(j_0\le\sqrt W\), with successor
 \(\lceil(1+\eta/100)j\rceil\), stopping before exceeding \((1-\tau)W\). At
 \(j\) put \(D=e^j\). Count distinct actual marks with \(1\le x<D\). Call
 the row weakly dense at \(j\) if this count is at least \((1+\delta/2)j\)
@@ -1099,8 +1099,9 @@ absolute signed sum can be made at most \(B/10\).
 
 On any mesh of \(j\) values beginning at \(j_{\min}\) and increasing at
 least by a fixed factor greater than one, the failure probabilities sum to
-\(O(j_{\min}^{-a})\) by a geometric sum. This applies to the late case
-starting at \(\lceil\sqrt W\rceil\) with ratio at least \(1+\eta/100\), and
+\(O(j_{\min}^{-a})\) by a geometric sum. This applies to the late case on
+the mesh of Appendix~\ref{app:sparse}, which starts at \(j_0\to\infty\)
+and has ratio at least \(1+\eta/100\), and
 to the upper case with \(B=(L/A)e^{-j}\) decreasing as \(j\) increases. No
 independence across the mesh is needed.
 
@@ -1341,7 +1342,7 @@ Take \(\tau=10^{-6}\), \(\delta=10^{-8}\) and \(\kappa=\tau/10\). Use
 \(\eta\) and the other parameters of the
 crowding estimate (Section~\ref{app:crowding-setup}), taking also
 \(\eta<10^{-8}\kappa\). Start the mesh at an integer \(j_0\to\infty\) with
-\(j_0\le\lceil\sqrt W\rceil\), take successive \(\lceil(1+\eta/100)j\rceil\)
+\(j_0\le\sqrt W\), take successive \(\lceil(1+\eta/100)j\rceil\)
 and stop before exceeding \((1-\tau)W\). The onset is the first mesh point
 \(j\) at which at least \((1+\delta)j\) actual marks have \(x<e^j\). Use the
 failed tests \(F\) of that estimate.
@@ -1365,33 +1366,14 @@ For any such choice the following incidences on \(E\) have mass \(o(1)\).
 \end{enumerate}
 \end{theorem}
 
-The choice of \(j_0\) is also Lemma~\ref{lem:sparse-prefix}; we recall the
-argument in the present notation. Parts~1 and~2 are proved in
+The first assertion of Theorem~\ref{thm:sparse} is
+Lemma~\ref{lem:sparse-prefix}. Its hypotheses are \eqref{eq:sp-1}, and its
+counts \(B_i(a,b)\) and set \(E\) are those defined here. Under
+\eqref{eq:sp-1} it supplies an integer \(j_0\to\infty\) with
+\(j_0\le\sqrt W\) satisfying \eqref{eq:sp-2}. Parts~1 and~2 are proved in
 Sections~\ref{app:sparse-5}--\ref{app:sparse-6} and
 Section~\ref{app:sparse-4}, after the counting tools of
 Sections~\ref{app:sparse-2}--\ref{app:sparse-3}.
-
-\begin{proof}[Proof of the choice of \(j_0\)]
-A repeated value of \(X_i\) divides
-a nonzero difference of positions, so \(\Prob(I\in E)\le f(n,T)/T=o(1)\). It
-suffices to consider \(0<a,b<1\). Each candidate divisor \(d\) for
-\(B_I(a,b)\) has hit probability \(1/d+O(1/T)\) for \(T\) large. The same
-holds for a uniform integer in \([1,T]\). Thus the two expectations differ
-by \(O(T^{-b})\). By the large-prime comparison of Lemma~\ref{lem:large-parts}, the laws
-of the products of the prime powers above the prime cutoff \(T^a\) in \(X_I\) and in a uniform integer have total variation
-distance \(o(1)\). Indeed, take the logarithmic cutoff \(aL\) and gap
-threshold \(\xi L\), first letting \(T\) grow and then \(\xi\downarrow0\),
-using \eqref{eq:sp-1}.
-
-On \(I\notin E\) and on the uniform integer, the count is bounded by
-\(2^{\lceil1/a\rceil}\). Truncating there gives a bounded function of the
-large prime factors. Consequently the contribution on \(I\notin E\) already
-matches the uniform integer expectation up to \(o(1)\). The contribution on
-\(E\) tends to zero. Apply this to \(a=b=1/m\) for integers \(m\ge2\). By
-taking \(j_0\) to increase sufficiently slowly the first \(j_0\) of these
-expectations can each be made at most \(e^{-11j_0}\). Monotonicity gives
-\eqref{eq:sp-2}.
-\end{proof}
 
 \subsection{Counting tools}\label{app:sparse-2}
 
@@ -1834,7 +1816,7 @@ We use the following inputs.
   By propagation of activity (Proposition~\ref{prop:crowding}) on \(H\),
   outside mass \(o(1)\) all red bins in the shells used below are active. These
   shells have indices between \(0.0001 W\) and \(0.02 W\), inside the
-  propagation range since \(j_0\le\lceil\sqrt W\rceil\). We use the
+  propagation range since \(j_0\le\sqrt W\). We use the
   early case of the sign estimate (Theorem~\ref{thm:signs}) in the form
   specified in Section~\ref{app:shifts-2}.
 \end{itemize}

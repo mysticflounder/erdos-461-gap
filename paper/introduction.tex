@@ -55,11 +55,77 @@ In particular, a failure of the uniform linear bound would produce
 intervals with both gap limits.
 \end{corollary}
 
-\begin{proof}
-Theorem~\ref{thm:normalization} supplies the quotient intervals and
-convergence of \(\log s_M(m+J)/\log M\) to \(1\) in probability.
-This gives the first limit. Apply Theorem~\ref{thm:main} to the selected
-intervals for the second.
+\begin{remark}[Indexing]
+Here \(T\) runs through an infinite set of positive integers, \(n=n(T)\) is
+a function on that set, and limits are taken as \(T\to\infty\) in it. The
+results also hold along an index sequence \((n_k,T_k)_{k\ge1}\) of integers
+\(n_k\ge0\) and \(T_k\ge1\) with \(T_k\to\infty\), in which \(T_k=T_l\) is
+allowed for \(k\ne l\). Hypotheses and conclusions are then limits as
+\(k\to\infty\).
+
+For Theorem~\ref{thm:main} and Corollary~\ref{cor:multiplicity} we pass
+to a subsequence. Each conclusion states that, for every fixed \(K>0\), a
+sequence of probabilities \(\pi_k\) tends to \(0\) (to \(1\) for
+Corollary~\ref{cor:multiplicity}). If a conclusion failed, there would be
+fixed \(K,\varepsilon>0\) and an infinite set \(\mathcal K\) of indices with
+\(\pi_k\ge\varepsilon\) (with \(\pi_k\le1-\varepsilon\) for
+Corollary~\ref{cor:multiplicity}) for every \(k\in\mathcal K\). Choose
+\(k_1\in\mathcal K\). Given \(k_j\), choose \(k_{j+1}\in\mathcal K\) with
+\(k_{j+1}>k_j\) and \(T_{k_{j+1}}>T_{k_j}\). Such an index exists because
+\(\mathcal K\) is infinite and, as \(T_k\to\infty\), only finitely many
+indices \(l\) satisfy \(T_l\le T_{k_j}\). The values \(T_{k_j}\) are
+strictly increasing, so \(n(T_{k_j})=n_{k_j}\) defines a sequence of
+intervals in the sense above. Each hypothesis is a limit along the index
+sequence, so it also holds along the subsequence. The conclusion fails
+along the subsequence, contradicting Theorem~\ref{thm:main} or
+Corollary~\ref{cor:multiplicity} applied to it.
+
+Corollary~\ref{cor:normalized} asserts the existence of a selection, so
+the subsequence argument enters through Theorem~\ref{thm:main}. The
+selection in the proof of Theorem~\ref{thm:normalization} is made at each
+sufficiently late index, with thresholds on the index
+(Appendix~\ref{app:norm-select}), and its estimates use only
+\(T_k\to\infty\) and limits along the sequence. It therefore applies to an
+index sequence. Even when the \(T_k\) are distinct, the selected quotient
+lengths can coincide for different indices. The proof below applies
+Theorem~\ref{thm:main} to the quotient intervals in the index form just
+established.
+
+The subsequence argument does not use the internal structure of the
+proof. In addition, the constructions made along the sequence in the
+proof of Theorem~\ref{thm:main} use only \(T\to\infty\) and limits along
+the sequence, and none uses that distinct members of the sequence have
+distinct values of \(T\). These are the choice of \(j_0\) by thresholds in
+Lemma~\ref{lem:sparse-prefix}, the uniformity in \(d\) of the restricted
+sets \(\mathcal P_d^*\) in Appendix~\ref{app:transfer-restriction}, and
+the extractions of subsequences in the proofs of
+Proposition~\ref{prop:polynomial-progression-criterion} (used by
+Lemma~\ref{lem:inverse-sieve}) and
+Proposition~\ref{prop:exceptional-exhaustion}.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:normalized}]
+Apply Theorem~\ref{thm:normalization} to the given sequence. For each
+sufficiently late interval \([n+1,n+T]\) it selects a squarefree \(d\). Put
+\(m=\lfloor n/d\rfloor\) and \(M=\lfloor T/d\rfloor\). Along the sequence,
+\(\log M/\log T\to1/2\), \(f(m,M)/M\to0\), and
+\(\log s_M(m+J)/\log M\to1\) in probability. Here \(s_M\) uses the strict
+prime cutoff \(p<M\), as in Theorem~\ref{thm:main}. Since
+\(G/\log M=1-\log s_M(m+J)/\log M\), the last limit gives the first limit
+of the corollary.
+
+Since \(\log M/\log T\to1/2\) and \(T\to\infty\), we have
+\(\log M\ge(\log T)/4\) for all sufficiently late intervals, so
+\(M\to\infty\). The quotient intervals therefore satisfy the hypotheses of
+Theorem~\ref{thm:main} with \((n,T,I)\) replaced by \((m,M,J)\): \(m\ge0\)
+and \(M\) are integers, \(M\to\infty\), \(f(m,M)/M\to0\), and
+\(\log s_M(m+J)/\log M\to1\) in probability for \(J\) uniform on
+\(\{1,\ldots,M\}\). They are indexed by the original intervals, and
+distinct original intervals can have the same \(M\). By the preceding
+remark, Theorem~\ref{thm:main} holds along this index sequence. With
+\(G\) in the role of \(g_I\), it gives
+\(\Prob\bigl(G\le K(\log\log M)^2\bigr)\to0\) for every fixed \(K>0\),
+which is the second limit.
 \end{proof}
 
 \subsection*{What the results say}

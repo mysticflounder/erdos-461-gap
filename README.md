@@ -25,7 +25,7 @@ the new length. The uniform linear bound itself remains open.
 
 ## The paper
 
-[`paper/erdos-461-gap.pdf`](paper/erdos-461-gap.pdf) (60 pages). The LaTeX source is
+[`paper/erdos-461-gap.pdf`](paper/erdos-461-gap.pdf) (61 pages). The LaTeX source is
 [`paper/erdos-461-gap.tex`](paper/erdos-461-gap.tex) with the files it inputs. To rebuild:
 
 ```bash

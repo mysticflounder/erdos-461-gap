@@ -7,7 +7,8 @@ squarefree \(d\) and the
 quotient interval of length \(\lfloor T/d\rfloor\), on which both
 hypotheses of Theorem~\ref{thm:main} hold.
 Section~\ref{app:norm-cover} proves prime estimates and a covering lemma,
-Section~\ref{app:norm-select} makes the selection, and
+Section~\ref{app:norm-select} proves a weighted estimate over quotient
+intervals and makes the selection, and
 Section~\ref{app:norm-transfer} proves the last assertion of the theorem,
 the transfer of both properties, in reciprocal-weighted mean, to the
 quotient intervals of the minimal rough divisors.
@@ -272,6 +273,37 @@ reciprocal sum is bounded and $\sum_{p>T^a,\,p\le T^{a'}}p^{-2}$
 is at most $T^{-a}$ times that sum. The remaining tuples count each
 $d$ exactly $h!$ times.
 
+The selection rests on the following weighted estimate over the
+quotient intervals of the members of $\mathcal A$.
+
+\phantomsection\label{lem:norm-weighted}
+\begin{lemma*}[Weighted quotient estimate]
+Let $T\to\infty$ along a sequence with $f(n,T)/T\to0$. Fix
+$0<\delta<1/8$, an integer $h\ge1$ and reals $0<a<a'$ with
+$\tfrac12-2\delta<ha<ha'<\tfrac12-\delta$ and $(2h+1)a'<1$, and let
+$\mathcal A$ be the set of products of $h$ distinct primes in
+$(T^a,T^{a'}]$. Then every $d\in\mathcal A$ is squarefree with
+\[
+ \tfrac12+\delta<\frac{\log(T/d)}{\log T}<\tfrac12+2\delta,
+\]
+the set $\mathcal A$ is nonempty for all sufficiently large $T$, and,
+with $M_d=\lfloor T/d\rfloor$ and $n_d=\lfloor n/d\rfloor$,
+\[
+ \sum_{d\in\mathcal A}M_d\left(\frac{f(n_d,M_d)}{M_d}+\Delta(n_d,M_d)\right)
+   \le(4\delta+o(1))\sum_{d\in\mathcal A}M_d .
+\]
+Here $o(1)$ tends to zero along the sequence for fixed
+$\delta,h,a,a'$.
+\end{lemma*}
+
+\begin{proof}
+Each $d\in\mathcal A$ is a product of $h$ distinct primes, so it is
+squarefree, and $T^{ha}<d\le T^{ha'}$. Hence $\log(T/d)/\log T$ lies in
+$[1-ha',1-ha)$, and the constraints on $ha,ha'$ place this interval
+inside $(\tfrac12+\delta,\tfrac12+2\delta)$. The reciprocal sum of
+$\mathcal A$ tends to $\lambda>0$, so $\mathcal A$ is nonempty for large
+$T$.
+
 For $m\in I$, let $Q(m)$ count the primes in $(T^a,T^{a'}]$ that
 divide $m$, let $H(m)=\#\{d\in\mathcal A:d\mid m\}$, and put
 \[
@@ -328,13 +360,27 @@ large $T$, the local positive deficit at such a pair is bounded by
 $2(1/2+2\delta-Z(v))$. On pairs above $E$ it is bounded by one.
 Thus the pair average of $\Delta(n_d,M_d)$ is at most $4\delta+o(1)$.
 
-Some $d$ therefore satisfies
+Each $d\in\mathcal A$ contributes $M_d$ pairs, so the pair average of a
+quantity depending only on $d$ is its mean over $\mathcal A$ with
+weights $M_d$. Adding the pair averages of $f(n_d,M_d)/M_d$ and of
+$\Delta(n_d,M_d)$ proves the displayed inequality of the lemma.
+\end{proof}
+
+For large $T$ the set $\mathcal A$ is nonempty, and a mean with positive
+weights is at least the least of the averaged values. By the
+\hyperref[lem:norm-weighted]{weighted quotient estimate}, some
+$d\in\mathcal A$ therefore satisfies
 $\Delta(n_d,M_d)+f(n_d,M_d)/M_d\le4\delta+o(1)$.
 Take $\delta_j\downarrow0$ and strictly increasing indices $N_j$ such
-that for $\delta=\delta_j$ the error is at most $\delta_j$ on all
-original intervals of index at least $N_j$. Use this choice of
-$\delta$ from $N_j$ through $N_{j+1}-1$. The selected lengths tend to
-infinity and $\log M_d/\log T\to1/2$ by the constraints on $ha,ha'$.
+that for $\delta=\delta_j$ the set $\mathcal A$ is nonempty and the
+error is at most $\delta_j$ on all original intervals of index at least
+$N_j$. Use this choice of $\delta$ from $N_j$ through $N_{j+1}-1$.
+There the weighted quotient estimate gives
+$\tfrac12+\delta_j<\log(T/d)/\log T<\tfrac12+2\delta_j$. For large $T$
+this gives $T/d\ge2$, hence $T/(2d)\le M_d\le T/d$ and
+$|\log M_d/\log T-\tfrac12|<2\delta_j+\log2/\log T$. Thus
+$\log M_d/\log T\to1/2$, and the selected lengths
+$M_d\ge T/(2d)>\sqrt T/2$ tend to infinity.
 Both summands tend to zero, proving the selection in
 Theorem~\ref{thm:normalization}.
 

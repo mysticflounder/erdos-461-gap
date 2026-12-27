@@ -11,9 +11,9 @@ Appendices~\ref{app:transfer}--\ref{app:shifts} use
 Lemma~\ref{lem:prime-sums}, and Appendix~\ref{app:crowding} uses
 Lemma~\ref{lem:rough-window};
 Lemma~\ref{lem:large-parts} gives Lemma~\ref{lem:sparse-prefix}, which
-fixes \(j_0\) in Section~\ref{sec:gap-partition}.
-Section~\ref{sec:gap-capture} repeats the estimates of
-Lemma~\ref{lem:small-part} in the form used there.
+fixes \(j_0\) in Section~\ref{sec:gap-partition} and
+Appendix~\ref{app:sparse}. Section~\ref{sec:gap-capture} uses
+Lemma~\ref{lem:small-part}.
 
 % The prime estimates are those audited for gap-dispersion.md, Lemma 2,
 % and gap-escape-profile.md, (8). The rough window bound is the audited
@@ -295,21 +295,32 @@ $\lambda^{-1}+o(1)$.
 
 \begin{proof}
 If $X_i\le T$ and $p^k\mid X_i$, then $p^k\le T$ and $p^k\mid n+i$.
-Counting multiples of $p^k$ gives
+The number of multiples of any $b\ge1$ in $[n+1,n+T]$ differs from
+$T/b$ by at most one. Counting multiples of $p^k$ gives
 \[
  \Exp\log s_I
  \le\sum_{p<e^A}\sum_{\substack{k\ge1\\p^k\le T}}
           \log p\left(\frac1{p^k}+\frac1T\right)
  \le A+O(1).
 \]
-The main sum is bounded by \eqref{eq:prime-weighted}, and the errors
-from $1/T$ sum to at most $e^A L/T=o(1)$. For the repeated primes use
-the union bound on $p\ge e^A$ with $p^2\le T$. Their total probability
-is at most $\sum_{p\ge e^A}2/p^2=o(1)$.
+In the main sum, \eqref{eq:prime-weighted} at $s=A$ bounds the first
+powers by $A+O(1)$, and the higher powers contribute at most
+$\sum_p(\log p)/(p(p-1))<\infty$. For the $1/T$ terms there are at most
+$L/\log p$ powers of each prime and at most $e^A$ primes, giving
+$e^A L/T=o(1)$. For the repeated primes use the union bound on
+$p\ge e^A$ with $p^2\le T$. For each such $p$ the event $p^2\mid n+I$
+has probability at most $1/p^2+1/T\le2/p^2$, so the total is at most
+$\sum_{p\ge e^A}2/p^2=o(1)$.
 
-The expected number of hits from $\mathcal R$ is $\lambda+o(1)$.
-For distinct $p,q\in\mathcal R$ the probability of a joint hit differs
-from $1/(pq)$ by at most $1/T$. Expanding the variance therefore
-bounds it by $\sum_{p\in\mathcal R}1/p+O(T^{2/3}/T)=\lambda+o(1)$.
-Chebyshev's inequality at the event of no hit proves the last assertion.
+Let $N$ count the primes of $\mathcal R$ dividing $n+I$; each such
+prime is a hit. Each $p\in\mathcal R$ is a hit with probability
+$1/p+O(1/T)$ by the multiple count, and $|\mathcal R|\le T^{1/3}$, so
+$\Exp N=\lambda+o(1)$. For distinct $p,q\in\mathcal R$ the probability
+of a joint hit differs from $1/(pq)$ by at most $1/T$. Each indicator
+has variance at most its mean. The covariance of two distinct
+indicators is $O(1/T)$, by subtracting the product of the two means
+from the probability of a joint hit. Hence
+$\Var N\le\Exp N+O(|\mathcal R|^2/T)=\lambda+o(1)$, and Chebyshev's
+inequality gives
+$\Prob(N=0)\le\Var N/(\Exp N)^2=\lambda^{-1}+o(1)$.
 \end{proof}
