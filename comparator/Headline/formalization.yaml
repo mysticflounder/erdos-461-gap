@@ -75,17 +75,19 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["OpenAI gpt-6.3-astra", "OpenAI gpt-6.2-sol", "Claude Opus 5.5 (packaging only)"]
+      models: ["OpenAI gpt-6.3-astra", "OpenAI gpt-6.2-sol", "OpenAI codex-auto-review (Codex automatic reviews)", "Claude Opus 5.5 (packaging only)"]
       framework: "OpenAI Codex (ChatGPT) for the mathematics and Lean; Claude Code for the packaging"
       tool_setup: >
         AI agents wrote the pen-and-paper arguments, the manuscript and the Lean development
-        (25-27 December 2026), and the packaging in this repository (2026-12-27, Claude Opus 5.5).
-        The Codex logs record gpt-6.3-astra for most turns and gpt-6.2-sol for the rest.
+        (26-27 December 2026, in one Codex session and its subagents), and the packaging in this
+        repository (2026-12-27, Claude Opus 5.5). The Codex logs record gpt-6.3-astra for most
+        turns of the session and its subagents and gpt-6.2-sol for the rest; the automatic reviews
+        that Codex ran on agent actions used codex-auto-review.
       cost:
-        wall_time: "about 27 hours (2026-12-25 21:14 to 2026-12-27 00:15 PST), first to last logged turn of the Codex session"
+        wall_time: "about 11 hours (2026-12-26 21:09 to 2026-12-27 08:16 UTC), from the first turn of the #461 work to the last logged event of the Codex session and its subagents"
         spend_usd: "not recorded (subscription plans)"
         hardware: "Apple M3 Ultra, 256 GB RAM; GitHub Actions ubuntu-latest for CI"
-        tokens: "362.6M total in the Codex session (361.7M input, 358.0M of them cached; 0.97M output)"
+        tokens: "1,422.5M total in 145 Codex threads, namely the session, 66 subagents and 78 automatic reviews (1,417.5M input, 1,396.6M of them cached; 5.07M output), counted over the wall_time window; earlier turns of the session were unrelated work"
 
 fidelity:
   divergences: >

@@ -101,9 +101,10 @@ with two kernels (nanoda and Lean). The commands and the pinned tool versions ar
 
 ## How this was produced and checked
 
-- AI agents wrote the pen-and-paper arguments, the manuscript and the Lean development in December
-  2026, in one OpenAI Codex (ChatGPT) session that ran from 25 to 27 December. Its log records
-  `gpt-6.3-astra` for most turns and `gpt-6.2-sol` for the rest.
+- AI agents wrote the pen-and-paper arguments, the manuscript and the Lean development on 26 and
+  27 December 2026, in one OpenAI Codex (ChatGPT) session and the subagents it started. The logs
+  record `gpt-6.3-astra` for most of their turns and `gpt-6.2-sol` for the rest; the automatic
+  reviews that Codex ran on agent actions used `codex-auto-review`.
 - AI review passes, recorded in [`notes/reviews/`](notes/reviews/), checked the pen-and-paper arguments. Lean checks the formal deductions;
   whether the definitions say what they should is for the reader to judge from `Challenge.lean`.
 - An AI agent (Claude Opus 5.5) assembled this repository on 2026-12-27 from the development
